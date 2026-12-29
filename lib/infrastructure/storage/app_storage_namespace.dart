@@ -14,6 +14,9 @@ enum AppStorageNamespace implements StorageNamespace {
   /// The counter feature.
   counter,
 
+  /// The places feature: visit records.
+  places,
+
   /// App-wide settings.
   settings,
 
@@ -23,6 +26,7 @@ enum AppStorageNamespace implements StorageNamespace {
   @override
   String get storageName => switch (this) {
     counter => 'counter',
+    places => 'places',
     settings => 'settings',
     offlineCache => 'offline_cache',
   };
@@ -32,6 +36,7 @@ enum AppStorageNamespace implements StorageNamespace {
   @override
   StorageScope get scope => switch (this) {
     counter => StorageScope.user,
+    places => StorageScope.user,
     settings => StorageScope.device,
     offlineCache => StorageScope.user,
   };
@@ -42,6 +47,7 @@ enum AppStorageNamespace implements StorageNamespace {
   @override
   List<StorageMigration> get migrations => switch (this) {
     counter => const [],
+    places => const [],
     settings => const [],
     offlineCache => const [],
   };

@@ -10,6 +10,7 @@ void main() {
       {for (final n in AppStorageNamespace.values) n: n.storageName},
       {
         AppStorageNamespace.counter: 'counter',
+        AppStorageNamespace.places: 'places',
         AppStorageNamespace.settings: 'settings',
         AppStorageNamespace.offlineCache: 'offline_cache',
       },
@@ -33,6 +34,7 @@ void main() {
       {for (final n in AppStorageNamespace.values) n: n.scope},
       {
         AppStorageNamespace.counter: StorageScope.user,
+        AppStorageNamespace.places: StorageScope.user,
         AppStorageNamespace.settings: StorageScope.device,
         AppStorageNamespace.offlineCache: StorageScope.user,
       },
