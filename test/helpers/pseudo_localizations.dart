@@ -2,6 +2,7 @@
 // ignore_for_file: type=lint, always_use_package_imports
 
 import 'package:wherelog/l10n/gen/app_localizations_en.dart';
+
 import 'pseudo.dart';
 
 /// English, pseudo-localized. Used by tests only.
@@ -21,13 +22,16 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String counterValue(int value) => pseudoLocalize(super.counterValue(value));
 
   @override
-  String counterValueSemanticLabel(int value) => pseudoLocalize(super.counterValueSemanticLabel(value));
+  String counterValueSemanticLabel(int value) =>
+      pseudoLocalize(super.counterValueSemanticLabel(value));
 
   @override
-  String get counterIncrementTooltip => pseudoLocalize(super.counterIncrementTooltip);
+  String get counterIncrementTooltip =>
+      pseudoLocalize(super.counterIncrementTooltip);
 
   @override
-  String get counterDecrementTooltip => pseudoLocalize(super.counterDecrementTooltip);
+  String get counterDecrementTooltip =>
+      pseudoLocalize(super.counterDecrementTooltip);
 
   @override
   String get counterKeyboardHint => pseudoLocalize(super.counterKeyboardHint);
@@ -36,13 +40,16 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get counterErrorStorage => pseudoLocalize(super.counterErrorStorage);
 
   @override
-  String get counterErrorCorruptedData => pseudoLocalize(super.counterErrorCorruptedData);
+  String get counterErrorCorruptedData =>
+      pseudoLocalize(super.counterErrorCorruptedData);
 
   @override
-  String counterErrorBelowMinimum(int min) => pseudoLocalize(super.counterErrorBelowMinimum(min));
+  String counterErrorBelowMinimum(int min) =>
+      pseudoLocalize(super.counterErrorBelowMinimum(min));
 
   @override
-  String counterErrorAboveMaximum(int max) => pseudoLocalize(super.counterErrorAboveMaximum(max));
+  String counterErrorAboveMaximum(int max) =>
+      pseudoLocalize(super.counterErrorAboveMaximum(max));
 
   @override
   String get loadingSemanticLabel => pseudoLocalize(super.loadingSemanticLabel);
@@ -69,37 +76,45 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get errorScreenMessage => pseudoLocalize(super.errorScreenMessage);
 
   @override
-  String get networkErrorNoConnection => pseudoLocalize(super.networkErrorNoConnection);
+  String get networkErrorNoConnection =>
+      pseudoLocalize(super.networkErrorNoConnection);
 
   @override
   String get networkErrorTimeout => pseudoLocalize(super.networkErrorTimeout);
 
   @override
-  String get networkErrorUnauthorized => pseudoLocalize(super.networkErrorUnauthorized);
+  String get networkErrorUnauthorized =>
+      pseudoLocalize(super.networkErrorUnauthorized);
 
   @override
-  String get networkErrorForbidden => pseudoLocalize(super.networkErrorForbidden);
+  String get networkErrorForbidden =>
+      pseudoLocalize(super.networkErrorForbidden);
 
   @override
   String get networkErrorNotFound => pseudoLocalize(super.networkErrorNotFound);
 
   @override
-  String get networkErrorRequestRejected => pseudoLocalize(super.networkErrorRequestRejected);
+  String get networkErrorRequestRejected =>
+      pseudoLocalize(super.networkErrorRequestRejected);
 
   @override
   String get networkErrorServer => pseudoLocalize(super.networkErrorServer);
 
   @override
-  String get networkErrorBadResponse => pseudoLocalize(super.networkErrorBadResponse);
+  String get networkErrorBadResponse =>
+      pseudoLocalize(super.networkErrorBadResponse);
 
   @override
-  String get networkErrorCancelled => pseudoLocalize(super.networkErrorCancelled);
+  String get networkErrorCancelled =>
+      pseudoLocalize(super.networkErrorCancelled);
 
   @override
-  String get networkErrorBadCertificate => pseudoLocalize(super.networkErrorBadCertificate);
+  String get networkErrorBadCertificate =>
+      pseudoLocalize(super.networkErrorBadCertificate);
 
   @override
-  String get networkErrorUnexpected => pseudoLocalize(super.networkErrorUnexpected);
+  String get networkErrorUnexpected =>
+      pseudoLocalize(super.networkErrorUnexpected);
 
   @override
   String get languageName => pseudoLocalize(super.languageName);
@@ -123,16 +138,19 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get settingsThemeDark => pseudoLocalize(super.settingsThemeDark);
 
   @override
-  String get settingsLanguageSection => pseudoLocalize(super.settingsLanguageSection);
+  String get settingsLanguageSection =>
+      pseudoLocalize(super.settingsLanguageSection);
 
   @override
-  String get settingsLanguageSystem => pseudoLocalize(super.settingsLanguageSystem);
+  String get settingsLanguageSystem =>
+      pseudoLocalize(super.settingsLanguageSystem);
 
   @override
   String get settingsErrorStorage => pseudoLocalize(super.settingsErrorStorage);
 
   @override
-  String get settingsErrorCorruptedData => pseudoLocalize(super.settingsErrorCorruptedData);
+  String get settingsErrorCorruptedData =>
+      pseudoLocalize(super.settingsErrorCorruptedData);
 
   @override
   String get postsTitle => pseudoLocalize(super.postsTitle);
@@ -144,20 +162,24 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get postsOpenTooltip => pseudoLocalize(super.postsOpenTooltip);
 
   @override
-  String postsOfflineNotice(DateTime date) => pseudoLocalize(super.postsOfflineNotice(date));
+  String postsOfflineNotice(DateTime date) =>
+      pseudoLocalize(super.postsOfflineNotice(date));
 
   @override
   String get offlineDataSection => pseudoLocalize(super.offlineDataSection);
 
   @override
-  String get offlineDataDescription => pseudoLocalize(super.offlineDataDescription);
+  String get offlineDataDescription =>
+      pseudoLocalize(super.offlineDataDescription);
 
   @override
-  String get offlineDataClearButton => pseudoLocalize(super.offlineDataClearButton);
+  String get offlineDataClearButton =>
+      pseudoLocalize(super.offlineDataClearButton);
 
   @override
   String get offlineDataCleared => pseudoLocalize(super.offlineDataCleared);
 
   @override
-  String get offlineDataClearFailed => pseudoLocalize(super.offlineDataClearFailed);
+  String get offlineDataClearFailed =>
+      pseudoLocalize(super.offlineDataClearFailed);
 }
