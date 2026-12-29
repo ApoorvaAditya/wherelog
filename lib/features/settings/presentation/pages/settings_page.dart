@@ -2,17 +2,17 @@ import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_segmented_control.dart';
-import 'package:template/features/offline_data/presentation/widgets/offline_data_section.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/value_objects/app_language.dart';
-import 'package:template/features/settings/domain/value_objects/locale_preference.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/l10n/settings_presentation.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wherelog/design_system/adaptive_segmented_control.dart';
+import 'package:wherelog/features/offline_data/presentation/widgets/offline_data_section.dart';
+import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
+import 'package:wherelog/features/settings/domain/failures/settings_failure.dart';
+import 'package:wherelog/features/settings/domain/value_objects/app_language.dart';
+import 'package:wherelog/features/settings/domain/value_objects/locale_preference.dart';
+import 'package:wherelog/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wherelog/features/settings/presentation/l10n/settings_presentation.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/theme_context.dart';
 
 /// Theme and language preferences. Uses the app-wide [SettingsBloc] provided
 /// above `MaterialApp`.

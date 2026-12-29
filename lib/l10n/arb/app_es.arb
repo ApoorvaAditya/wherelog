@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "Plantilla DDD",
+  "appTitle": "Wherelog",
   "counterAppBarTitle": "Contador",
   "counterValueLabel": "Valor actual",
   "counterValue": "{value}",

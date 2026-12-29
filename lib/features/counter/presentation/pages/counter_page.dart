@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
+import 'package:wherelog/di/injection.dart';
+import 'package:wherelog/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:wherelog/features/counter/presentation/pages/counter_view.dart';
 
 /// Route entry for the counter feature: creates the [CounterBloc] and shows
 /// [CounterView].

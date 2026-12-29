@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/app_icon.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wherelog/design_system/app_icon.dart';
+import 'package:wherelog/theme/theme_context.dart';
 
 /// Rows that belong together, on one rounded card, like the lists of Apple's
 /// settings. For settings and forms.
