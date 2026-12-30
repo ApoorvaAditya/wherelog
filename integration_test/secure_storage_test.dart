@@ -18,10 +18,6 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     final SecureStorage storage = FlutterSecureStorageImpl.create();
     const key = 'integration_test/secret';
-    addTearDown(() async {
-      final _ = await storage.delete(key);
-    });
-
     expect(
       await storage.read(key),
       right<StorageFailure, Option<String>>(const None()),
