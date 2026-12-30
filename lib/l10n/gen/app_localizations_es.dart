@@ -304,4 +304,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get placeShowRegions => 'Ver regiones';
+
+  @override
+  String get mapViewCities => 'Ciudades';
+
+  @override
+  String placesCitiesVisitedSummary(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString ciudades visitadas',
+      one: '1 ciudad visitada',
+    );
+    return '$_temp0';
+  }
 }

@@ -19,6 +19,7 @@ void main() {
       'assets/maps/world.json',
       'assets/maps/us_states.json',
       'assets/maps/us_counties.json',
+      'assets/maps/cities.json',
     ]);
   });
 
@@ -97,5 +98,19 @@ void main() {
       final raw = File(BundleMapAssetSource.regionIndexPath).readAsStringSync();
       expect(jsonDecode(raw), isA<Map<String, dynamic>>());
     });
+  });
+
+  test('the city list has every city once, filed where it lies', () {
+    final cities = bundledMap(MapView.cities).shapes;
+    final places = cities.map((shape) => shape.place).toList();
+    expect(places.toSet(), hasLength(places.length));
+    expect(cities.length, greaterThan(6000));
+    expect(places, containsAll([chicago, toronto, monaco]));
+    final chicagoShape = cities.firstWhere((shape) => shape.place == chicago);
+    expect(
+      chicagoShape.where,
+      const Some(PlaceName(en: 'Cook, Illinois', es: 'Cook, Illinois')),
+    );
+    expect(cities.every((shape) => shape.polygons.isEmpty), isTrue);
   });
 }

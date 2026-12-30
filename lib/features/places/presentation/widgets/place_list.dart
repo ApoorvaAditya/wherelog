@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
@@ -64,40 +65,45 @@ class PlaceList extends HookWidget {
       for (final entry in sorted)
         if (wanted.finds(SearchText.of(entry.$2.$1))) entry,
     ];
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.all(spacing.md),
-          child: TextField(
-            controller: search,
-            decoration: InputDecoration(labelText: l10n.placesSearchLabel),
-          ),
-        ),
-        Expanded(
-          child: shown.isEmpty
-              ? Center(child: Text(l10n.placesNoMatches))
-              : Material(
-                  type: MaterialType.transparency,
-                  child: ListView.builder(
-                    itemCount: shown.length,
-                    itemBuilder: (context, index) {
-                      final (shape, (name, nameLocale)) = shown[index];
-                      final level = log.levelOf(shape.place);
-                      return ListTile(
-                        title: Text(name, locale: nameLocale),
-                        subtitle: Text(
-                          level.match(
-                            () => l10n.placeNotMarked,
-                            (level) => level.label(l10n),
-                          ),
-                        ),
-                        onTap: () => onSelected(shape),
-                      );
-                    },
-                  ),
+    final field = Padding(
+      padding: EdgeInsets.all(spacing.md),
+      child: TextField(
+        controller: search,
+        decoration: InputDecoration(labelText: l10n.placesSearchLabel),
+      ),
+    );
+    // The field scrolls with the list, so a short screen with large text
+    // still fits.
+    return Material(
+      type: MaterialType.transparency,
+      child: ListView.builder(
+        itemCount: 1 + (shown.isEmpty ? 1 : shown.length),
+        itemBuilder: (context, index) {
+          if (index == 0) return field;
+          if (shown.isEmpty) {
+            return Padding(
+              padding: EdgeInsets.all(spacing.md),
+              child: Text(l10n.placesNoMatches, textAlign: TextAlign.center),
+            );
+          }
+          final (shape, (name, nameLocale)) = shown[index - 1];
+          final level = log.levelOf(shape.place);
+          return ListTile(
+            title: Text(name, locale: nameLocale),
+            subtitle: Text(
+              [
+                if (shape.where case Some(:final value))
+                  value.inLocale(locale).$1,
+                level.match(
+                  () => l10n.placeNotMarked,
+                  (level) => level.label(l10n),
                 ),
-        ),
-      ],
+              ].join(' · '),
+            ),
+            onTap: () => onSelected(shape),
+          );
+        },
+      ),
     );
   }
 }

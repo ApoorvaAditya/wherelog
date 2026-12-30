@@ -21,6 +21,9 @@ sealed class MapView with _$MapView {
   /// The US counties. Use [usCounties].
   const factory usCountiesMap() = UsCountiesView;
 
+  /// Every city, as a list. Use [cities].
+  const factory citiesList() = CitiesView;
+
   /// The first-level regions of [country], called [countryName], such as
   /// Canada's provinces. Never the US, whose states are `usStates`.
   const factory regions(CountryCode country, PlaceName countryName) =
@@ -35,9 +38,12 @@ sealed class MapView with _$MapView {
   /// The US counties.
   static const MapView usCounties = MapView.usCountiesMap();
 
+  /// Every city the app knows, as a list: cities have no outlines.
+  static const MapView cities = MapView.citiesList();
+
   /// The maps the screen offers side by side. A country's regions open from
   /// that country.
-  static const List<MapView> values = [world, usStates, usCounties];
+  static const List<MapView> values = [world, usStates, usCounties, cities];
 
   /// The kind of place each shape of this map is.
   PlaceKind get kind => switch (this) {
@@ -45,6 +51,7 @@ sealed class MapView with _$MapView {
     UsStatesView() => PlaceKind.usState,
     UsCountiesView() => PlaceKind.usCounty,
     RegionsView() => PlaceKind.region,
+    CitiesView() => PlaceKind.city,
   };
 
   /// A short name for logs, such as `world` or `regions-CA`.
@@ -53,5 +60,6 @@ sealed class MapView with _$MapView {
     UsStatesView() => 'usStates',
     UsCountiesView() => 'usCounties',
     RegionsView(:final country) => 'regions-${country.value}',
+    CitiesView() => 'cities',
   };
 }

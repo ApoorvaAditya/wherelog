@@ -28,6 +28,7 @@ extension MapViewLabel on MapView {
     WorldView() => l10n.mapViewWorld,
     UsStatesView() => l10n.mapViewUsStates,
     UsCountiesView() => l10n.mapViewUsCounties,
+    CitiesView() => l10n.mapViewCities,
     RegionsView(:final countryName) => l10n.mapViewRegionsOf(
       countryName.inLocale(Locale(l10n.localeName)).$1,
     ),

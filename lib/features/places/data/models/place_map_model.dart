@@ -85,6 +85,8 @@ abstract class MapShapeModel with _$MapShapeModel {
       Option.fromNullable(fips)
           .flatMap((fips) => UsCountyFips.create(fips).toOption())
           .map((fips) => Some(PlaceRef.usCounty(fips))),
+    // Cities are a list of their own: see CityListModel.
+    CitiesView() => const None(),
     RegionsView(:final country) => switch (code) {
       final String code =>
         RegionCode.create(code)
@@ -99,7 +101,10 @@ abstract class MapShapeModel with _$MapShapeModel {
   List<MapPolygon> decodedPolygons(MapView view) {
     final scale = switch (view) {
       WorldView() => 100.0,
-      UsStatesView() || UsCountiesView() || RegionsView() => 10.0,
+      UsStatesView() ||
+      UsCountiesView() ||
+      RegionsView() ||
+      CitiesView() => 10.0,
     };
     MapRing decode(List<int> ring) {
       final out = List<double>.filled(ring.length - ring.length % 2, 0);

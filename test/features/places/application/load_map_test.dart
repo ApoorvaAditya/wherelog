@@ -36,12 +36,14 @@ void main() {
       PlaceKind.country,
       PlaceKind.usState,
       PlaceKind.usCounty,
+      PlaceKind.city,
       PlaceKind.region,
     ]);
     expect([...MapView.values, canada].map((v) => v.name), [
       'world',
       'usStates',
       'usCounties',
+      'cities',
       'regions-CA',
     ]);
   });

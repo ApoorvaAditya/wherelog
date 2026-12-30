@@ -76,5 +76,7 @@
   "statsCount": "{count}",
   "mapViewRegionsOf": "Regiones de {country}",
   "mapViewBackToWorld": "Mundo",
-  "placeShowRegions": "Ver regiones"
+  "placeShowRegions": "Ver regiones",
+  "mapViewCities": "Ciudades",
+  "placesCitiesVisitedSummary": "{count, plural, =1{1 ciudad visitada} other{{count} ciudades visitadas}}"
 }

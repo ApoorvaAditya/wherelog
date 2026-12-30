@@ -44,6 +44,7 @@ void main() {
       'World',
       'US states',
       'US counties',
+      'Cities',
     ]);
   });
 

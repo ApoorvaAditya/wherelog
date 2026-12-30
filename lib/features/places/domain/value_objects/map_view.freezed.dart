@@ -53,13 +53,14 @@ extension MapViewPatterns on MapView {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( WorldView value)?  worldMap,TResult Function( UsStatesView value)?  usStatesMap,TResult Function( UsCountiesView value)?  usCountiesMap,TResult Function( RegionsView value)?  regions,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( WorldView value)?  worldMap,TResult Function( UsStatesView value)?  usStatesMap,TResult Function( UsCountiesView value)?  usCountiesMap,TResult Function( CitiesView value)?  citiesList,TResult Function( RegionsView value)?  regions,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case WorldView() when worldMap != null:
 return worldMap(_that);case UsStatesView() when usStatesMap != null:
 return usStatesMap(_that);case UsCountiesView() when usCountiesMap != null:
-return usCountiesMap(_that);case RegionsView() when regions != null:
+return usCountiesMap(_that);case CitiesView() when citiesList != null:
+return citiesList(_that);case RegionsView() when regions != null:
 return regions(_that);case _:
   return orElse();
 
@@ -78,13 +79,14 @@ return regions(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( WorldView value)  worldMap,required TResult Function( UsStatesView value)  usStatesMap,required TResult Function( UsCountiesView value)  usCountiesMap,required TResult Function( RegionsView value)  regions,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( WorldView value)  worldMap,required TResult Function( UsStatesView value)  usStatesMap,required TResult Function( UsCountiesView value)  usCountiesMap,required TResult Function( CitiesView value)  citiesList,required TResult Function( RegionsView value)  regions,}){
 final _that = this;
 switch (_that) {
 case WorldView():
 return worldMap(_that);case UsStatesView():
 return usStatesMap(_that);case UsCountiesView():
-return usCountiesMap(_that);case RegionsView():
+return usCountiesMap(_that);case CitiesView():
+return citiesList(_that);case RegionsView():
 return regions(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -99,13 +101,14 @@ return regions(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( WorldView value)?  worldMap,TResult? Function( UsStatesView value)?  usStatesMap,TResult? Function( UsCountiesView value)?  usCountiesMap,TResult? Function( RegionsView value)?  regions,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( WorldView value)?  worldMap,TResult? Function( UsStatesView value)?  usStatesMap,TResult? Function( UsCountiesView value)?  usCountiesMap,TResult? Function( CitiesView value)?  citiesList,TResult? Function( RegionsView value)?  regions,}){
 final _that = this;
 switch (_that) {
 case WorldView() when worldMap != null:
 return worldMap(_that);case UsStatesView() when usStatesMap != null:
 return usStatesMap(_that);case UsCountiesView() when usCountiesMap != null:
-return usCountiesMap(_that);case RegionsView() when regions != null:
+return usCountiesMap(_that);case CitiesView() when citiesList != null:
+return citiesList(_that);case RegionsView() when regions != null:
 return regions(_that);case _:
   return null;
 
@@ -123,12 +126,13 @@ return regions(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  worldMap,TResult Function()?  usStatesMap,TResult Function()?  usCountiesMap,TResult Function( CountryCode country,  PlaceName countryName)?  regions,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  worldMap,TResult Function()?  usStatesMap,TResult Function()?  usCountiesMap,TResult Function()?  citiesList,TResult Function( CountryCode country,  PlaceName countryName)?  regions,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case WorldView() when worldMap != null:
 return worldMap();case UsStatesView() when usStatesMap != null:
 return usStatesMap();case UsCountiesView() when usCountiesMap != null:
-return usCountiesMap();case RegionsView() when regions != null:
+return usCountiesMap();case CitiesView() when citiesList != null:
+return citiesList();case RegionsView() when regions != null:
 return regions(_that.country,_that.countryName);case _:
   return orElse();
 
@@ -147,12 +151,13 @@ return regions(_that.country,_that.countryName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  worldMap,required TResult Function()  usStatesMap,required TResult Function()  usCountiesMap,required TResult Function( CountryCode country,  PlaceName countryName)  regions,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  worldMap,required TResult Function()  usStatesMap,required TResult Function()  usCountiesMap,required TResult Function()  citiesList,required TResult Function( CountryCode country,  PlaceName countryName)  regions,}) {final _that = this;
 switch (_that) {
 case WorldView():
 return worldMap();case UsStatesView():
 return usStatesMap();case UsCountiesView():
-return usCountiesMap();case RegionsView():
+return usCountiesMap();case CitiesView():
+return citiesList();case RegionsView():
 return regions(_that.country,_that.countryName);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -167,12 +172,13 @@ return regions(_that.country,_that.countryName);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  worldMap,TResult? Function()?  usStatesMap,TResult? Function()?  usCountiesMap,TResult? Function( CountryCode country,  PlaceName countryName)?  regions,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  worldMap,TResult? Function()?  usStatesMap,TResult? Function()?  usCountiesMap,TResult? Function()?  citiesList,TResult? Function( CountryCode country,  PlaceName countryName)?  regions,}) {final _that = this;
 switch (_that) {
 case WorldView() when worldMap != null:
 return worldMap();case UsStatesView() when usStatesMap != null:
 return usStatesMap();case UsCountiesView() when usCountiesMap != null:
-return usCountiesMap();case RegionsView() when regions != null:
+return usCountiesMap();case CitiesView() when citiesList != null:
+return citiesList();case RegionsView() when regions != null:
 return regions(_that.country,_that.countryName);case _:
   return null;
 
@@ -269,6 +275,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'MapView.usCountiesMap()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CitiesView extends MapView {
+  const CitiesView(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CitiesView);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'MapView.citiesList()';
 }
 
 

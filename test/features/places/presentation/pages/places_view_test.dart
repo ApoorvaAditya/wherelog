@@ -217,6 +217,52 @@ void main() {
     expect(find.byType(PlaceSheet), findsNothing);
   });
 
+  group('cities', () {
+    final cities = PlaceMap(
+      view: MapView.cities,
+      shapes: [
+        MapShape(
+          place: chicago,
+          name: const PlaceName(en: 'Chicago', es: 'Chicago'),
+          polygons: const [],
+          where: const Some(
+            PlaceName(en: 'Cook, Illinois', es: 'Cook, Illinois'),
+          ),
+        ),
+      ],
+      backdrop: const [],
+    );
+
+    testWidgets('lists cities with where they are, and no map to switch to', (
+      tester,
+    ) async {
+      await pumpView(
+        tester,
+        _loaded(cities, PlaceLog.of([recordOf(chicago, VisitLevel.lived)])),
+      );
+      expect(find.text('1 city visited'), findsOneWidget);
+      expect(find.text('Cook, Illinois · Lived'), findsOneWidget);
+      expect(find.byTooltip('Show list'), findsNothing);
+      await tester.tap(find.text('Chicago'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PlaceSheet), findsOneWidget);
+    });
+
+    testWidgets('the Cities segment opens the list', (tester) async {
+      await pumpView(tester, _loaded(_states, PlaceLog.empty));
+      await tester.tap(find.text('Cities'));
+      verify(() => bloc.add(const PlacesEvent.viewChanged(MapView.cities)))
+          .called(1);
+    });
+
+    testWidgets('while the list loads there is no map to switch to', (
+      tester,
+    ) async {
+      await pumpView(tester, const PlacesState.loading(MapView.cities));
+      expect(find.byTooltip('Show list'), findsNothing);
+    });
+  });
+
   group('regions', () {
     testWidgets('a country with regions offers to show them', (tester) async {
       await pumpView(

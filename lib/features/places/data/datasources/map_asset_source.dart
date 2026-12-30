@@ -31,6 +31,7 @@ final class BundleMapAssetSource implements MapAssetSource {
     UsStatesView() => 'assets/maps/us_states.json',
     UsCountiesView() => 'assets/maps/us_counties.json',
     RegionsView(:final country) => 'assets/maps/regions/${country.value}.json',
+    CitiesView() => 'assets/maps/cities.json',
   };
 
   /// The asset path of the list of countries with a regions map, written by
