@@ -457,4 +457,73 @@ class AppLocalizationsEs extends AppLocalizations {
   String printSemanticLabel(String map) {
     return 'Lámina del mapa $map';
   }
+
+  @override
+  String get reviewOpenTooltip => 'Lugares según tu ubicación';
+
+  @override
+  String get reviewTitle => 'Lugares según tu ubicación';
+
+  @override
+  String get reviewSwitch => 'Encontrar lugares mientras viajo';
+
+  @override
+  String get reviewSwitchHint =>
+      'Revisa más o menos dónde estás cuando te mueves unos kilómetros. No se marca nada hasta que lo confirmes aquí.';
+
+  @override
+  String get reviewAccessWhileOpen =>
+      'Solo se encuentran lugares con Wherelog abierto. Para encontrarlos en segundo plano, permite la ubicación siempre en los ajustes del teléfono.';
+
+  @override
+  String get reviewAccessDenied =>
+      'El acceso a la ubicación está desactivado. Puedes permitirlo en los ajustes del teléfono.';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'La ubicación no está disponible en este dispositivo ahora.';
+
+  @override
+  String get reviewWaiting => 'Por revisar';
+
+  @override
+  String get reviewNothing => 'Nada por revisar.';
+
+  @override
+  String reviewSeenOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Visto el $dateString';
+  }
+
+  @override
+  String reviewWhereSeen(String where, String seen) {
+    return '$where · $seen';
+  }
+
+  @override
+  String reviewDismiss(String place) {
+    return 'Descartar $place';
+  }
+
+  @override
+  String reviewBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lugares por revisar',
+      one: '1 lugar por revisar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewBannerAction => 'Revisar';
+
+  @override
+  String get reviewNoticeTitle => 'Wherelog está buscando lugares';
+
+  @override
+  String get reviewNoticeText => 'Desactívalo en Lugares según tu ubicación.';
 }

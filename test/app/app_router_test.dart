@@ -10,6 +10,7 @@ import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/di/injection.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/print_bloc.dart';
@@ -26,6 +27,8 @@ import 'package:wherelog/features/settings/presentation/pages/settings_page.dart
 import 'package:wherelog/infrastructure/session/no_session_status.dart';
 import 'package:wherelog/l10n/l10n.dart';
 import 'package:wherelog/theme/app_theme.dart';
+
+import '../helpers/detection.dart';
 
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
     implements PlacesBloc;
@@ -53,6 +56,7 @@ void main() {
     when(() => settingsBloc.state)
         .thenReturn(const SettingsState.ready(AppSettings.defaults));
     getIt
+      ..registerFactory<DetectionBloc>(detectionBlocIn)
       ..registerFactory<PlacesBloc>(() {
         final places = _MockPlacesBloc();
         when(() => places.state).thenReturn(const PlacesState.initial());

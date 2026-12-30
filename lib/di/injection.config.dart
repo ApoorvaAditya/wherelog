@@ -22,6 +22,10 @@ import 'package:wherelog/features/offline_data/application/clear_offline_data.da
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart'
     as _i804;
 import 'package:wherelog/features/places/application/clear_place.dart' as _i608;
+import 'package:wherelog/features/places/application/detect_place.dart'
+    as _i741;
+import 'package:wherelog/features/places/application/detection_use_cases.dart'
+    as _i843;
 import 'package:wherelog/features/places/application/get_place_log.dart'
     as _i211;
 import 'package:wherelog/features/places/application/get_place_milestones.dart'
@@ -31,8 +35,12 @@ import 'package:wherelog/features/places/application/get_place_stats.dart'
 import 'package:wherelog/features/places/application/load_map.dart' as _i952;
 import 'package:wherelog/features/places/application/load_region_countries.dart'
     as _i166;
+import 'package:wherelog/features/places/application/locate_place.dart'
+    as _i1073;
 import 'package:wherelog/features/places/application/mark_place.dart' as _i555;
 import 'package:wherelog/features/places/application/share_print.dart' as _i783;
+import 'package:wherelog/features/places/data/datasources/geolocator_location_source.dart'
+    as _i841;
 import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
     as _i729;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source.dart'
@@ -40,14 +48,22 @@ import 'package:wherelog/features/places/data/datasources/visit_local_data_sourc
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source_impl.dart'
     as _i598;
 import 'package:wherelog/features/places/data/places_data_module.dart' as _i12;
+import 'package:wherelog/features/places/data/repositories/detection_repository_impl.dart'
+    as _i205;
 import 'package:wherelog/features/places/data/repositories/map_repository_impl.dart'
     as _i345;
 import 'package:wherelog/features/places/data/repositories/visit_repository_impl.dart'
     as _i171;
+import 'package:wherelog/features/places/domain/repositories/i_detection_repository.dart'
+    as _i945;
+import 'package:wherelog/features/places/domain/repositories/i_location_source.dart'
+    as _i22;
 import 'package:wherelog/features/places/domain/repositories/i_map_repository.dart'
     as _i863;
 import 'package:wherelog/features/places/domain/repositories/i_visit_repository.dart'
     as _i611;
+import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart'
+    as _i812;
 import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart'
     as _i321;
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart'
@@ -61,7 +77,7 @@ import 'package:wherelog/features/settings/application/get_settings.dart'
 import 'package:wherelog/features/settings/application/update_locale_preference.dart'
     as _i969;
 import 'package:wherelog/features/settings/application/update_theme_preference.dart'
-    as _i843;
+    as _i844;
 import 'package:wherelog/features/settings/data/datasources/settings_local_data_source.dart'
     as _i491;
 import 'package:wherelog/features/settings/data/datasources/settings_local_data_source_impl.dart'
@@ -156,6 +172,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i130.AppLifecycle>(
       () => _i218.FlutterAppLifecycle.create(),
     );
+    gh.lazySingleton<_i22.ILocationSource>(
+      () => _i841.GeolocatorLocationSource(),
+    );
     await gh.singletonAsync<_i130.CrashReporter>(
       () => reportingModule.crashReporter(
         gh<_i784.AppConfig>(),
@@ -190,6 +209,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i130.AccessTokenProvider>(
       () => _i641.SecureStorageAccessTokenProvider(gh<_i130.SecureStorage>()),
+    );
+    gh.factory<_i843.RequestLocationAccess>(
+      () => _i843.RequestLocationAccess(gh<_i22.ILocationSource>()),
     );
     gh.lazySingleton<_i491.SettingsLocalDataSource>(
       () => _i1045.SettingsLocalDataSourceImpl(
@@ -226,6 +248,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i211.GetPlaceLog>(
       () => _i211.GetPlaceLog(gh<_i611.IVisitRepository>()),
     );
+    gh.lazySingleton<_i945.IDetectionRepository>(
+      () => _i205.DetectionRepositoryImpl(
+        gh<_i130.KeyValueStorage>(instanceName: 'places'),
+        gh<_i130.AppLogger>(),
+      ),
+    );
     gh.factory<_i655.ClearOfflineData>(
       () => _i655.ClearOfflineData(gh<_i130.OfflineCache>()),
     );
@@ -235,6 +263,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
       instanceName: 'user_data_eraser',
+    );
+    gh.factory<_i843.GetDetection>(
+      () => _i843.GetDetection(gh<_i945.IDetectionRepository>()),
+    );
+    gh.factory<_i843.SetDetecting>(
+      () => _i843.SetDetecting(gh<_i945.IDetectionRepository>()),
+    );
+    gh.factory<_i843.DismissDetectedPlace>(
+      () => _i843.DismissDetectedPlace(gh<_i945.IDetectionRepository>()),
     );
     gh.factory<_i249.GetPlaceMilestones>(
       () => _i249.GetPlaceMilestones(gh<_i211.GetPlaceLog>()),
@@ -281,8 +318,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i969.UpdateLocalePreference>(
       () => _i969.UpdateLocalePreference(gh<_i918.ISettingsRepository>()),
     );
-    gh.factory<_i843.UpdateThemePreference>(
-      () => _i843.UpdateThemePreference(gh<_i918.ISettingsRepository>()),
+    gh.factory<_i844.UpdateThemePreference>(
+      () => _i844.UpdateThemePreference(gh<_i918.ISettingsRepository>()),
+    );
+    gh.factory<_i1073.LocatePlace>(
+      () => _i1073.LocatePlace(gh<_i863.IMapRepository>()),
+    );
+    gh.factory<_i741.DetectPlace>(
+      () => _i741.DetectPlace(
+        gh<_i1073.LocatePlace>(),
+        gh<_i211.GetPlaceLog>(),
+        gh<_i945.IDetectionRepository>(),
+        gh<_i130.Clock>(),
+      ),
     );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dio(
@@ -303,6 +351,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i968.StatsBloc>(
       () => _i968.StatsBloc(gh<_i917.GetPlaceStats>()),
+    );
+    gh.factory<_i843.ConfirmDetectedPlace>(
+      () => _i843.ConfirmDetectedPlace(
+        gh<_i555.MarkPlace>(),
+        gh<_i945.IDetectionRepository>(),
+      ),
     );
     gh.factory<_i321.MilestonesBloc>(
       () => _i321.MilestonesBloc(gh<_i249.GetPlaceMilestones>()),
@@ -326,8 +380,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i815.SettingsBloc>(
       () => _i815.SettingsBloc(
         gh<_i845.GetSettings>(),
-        gh<_i843.UpdateThemePreference>(),
+        gh<_i844.UpdateThemePreference>(),
         gh<_i969.UpdateLocalePreference>(),
+      ),
+    );
+    gh.factory<_i843.WatchDetectedPlaces>(
+      () => _i843.WatchDetectedPlaces(
+        gh<_i22.ILocationSource>(),
+        gh<_i741.DetectPlace>(),
+      ),
+    );
+    gh.factory<_i812.DetectionBloc>(
+      () => _i812.DetectionBloc(
+        gh<_i843.GetDetection>(),
+        gh<_i843.SetDetecting>(),
+        gh<_i843.RequestLocationAccess>(),
+        gh<_i843.WatchDetectedPlaces>(),
+        gh<_i843.ConfirmDetectedPlace>(),
+        gh<_i843.DismissDetectedPlace>(),
       ),
     );
     return this;

@@ -222,6 +222,14 @@ void main() {
   );
 
   blocTest<PlacesBloc, PlacesState>(
+    'shows marks made elsewhere',
+    build: build,
+    seed: () => loaded(world, PlaceLog.empty),
+    act: (bloc) => bloc.add(PlacesEvent.logChanged(marked)),
+    expect: () => [loaded(world, marked)],
+  );
+
+  blocTest<PlacesBloc, PlacesState>(
     'keeps the levels and reports a change that could not be saved',
     build: build,
     seed: () => loaded(world, marked),

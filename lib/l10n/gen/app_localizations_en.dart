@@ -458,4 +458,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String printSemanticLabel(String map) {
     return 'Print of the $map map';
   }
+
+  @override
+  String get reviewOpenTooltip => 'Places from your location';
+
+  @override
+  String get reviewTitle => 'Places from your location';
+
+  @override
+  String get reviewSwitch => 'Find places as I travel';
+
+  @override
+  String get reviewSwitchHint =>
+      'Checks roughly where you are after you move a few kilometers. Nothing is marked until you confirm it here.';
+
+  @override
+  String get reviewAccessWhileOpen =>
+      'Places are found only while Wherelog is open. To find them in the background, allow location all the time in your phone\'s settings.';
+
+  @override
+  String get reviewAccessDenied =>
+      'Location access is off. You can allow it in your phone\'s settings.';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Location isn\'t available on this device right now.';
+
+  @override
+  String get reviewWaiting => 'To review';
+
+  @override
+  String get reviewNothing => 'Nothing to review.';
+
+  @override
+  String reviewSeenOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Seen $dateString';
+  }
+
+  @override
+  String reviewWhereSeen(String where, String seen) {
+    return '$where · $seen';
+  }
+
+  @override
+  String reviewDismiss(String place) {
+    return 'Dismiss $place';
+  }
+
+  @override
+  String reviewBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places to review',
+      one: '1 place to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewBannerAction => 'Review';
+
+  @override
+  String get reviewNoticeTitle => 'Wherelog is finding places';
+
+  @override
+  String get reviewNoticeText =>
+      'Turn this off under Places from your location.';
 }

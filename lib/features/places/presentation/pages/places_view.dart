@@ -10,6 +10,7 @@ import 'package:wherelog/features/places/domain/services/place_log.dart';
 import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
+import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
 import 'package:wherelog/features/places/presentation/l10n/places_failure_message.dart';
@@ -20,6 +21,7 @@ import 'package:wherelog/features/places/presentation/widgets/globe_place_map.da
 import 'package:wherelog/features/places/presentation/widgets/map_ink.dart';
 import 'package:wherelog/features/places/presentation/widgets/place_list.dart';
 import 'package:wherelog/features/places/presentation/widgets/place_sheet.dart';
+import 'package:wherelog/features/places/presentation/widgets/review_sheet.dart';
 import 'package:wherelog/features/settings/presentation/routes/settings_route.dart';
 import 'package:wherelog/l10n/l10n.dart';
 import 'package:wherelog/theme/theme_context.dart';
@@ -34,6 +36,12 @@ class PlacesView extends HookWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final showList = useState(false);
+    final notice = locationNoticeOf(l10n);
+    final detection = context.read<DetectionBloc>();
+    useEffect(() {
+      detection.add(DetectionEvent.started(notice));
+      return null;
+    }, [detection]);
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appTitle),
@@ -45,6 +53,12 @@ class PlacesView extends HookWidget {
               emphasis: ButtonEmphasis.subtle,
               onPressed: () => showList.value = !showList.value,
             ),
+          AdaptiveIconButton(
+            icon: AppIcons.location,
+            label: l10n.reviewOpenTooltip,
+            emphasis: ButtonEmphasis.subtle,
+            onPressed: () => openReview(context),
+          ),
           AdaptiveIconButton(
             icon: AppIcons.stats,
             label: l10n.statsOpenTooltip,
@@ -66,35 +80,91 @@ class PlacesView extends HookWidget {
         ],
       ),
       body: SafeArea(
-        child: BlocConsumer<PlacesBloc, PlacesState>(
-          listenWhen: (before, after) => switch ((before, after)) {
-            (_, PlacesLoaded(saveFailure: Some())) => before != after,
-            _ => false,
+        child: BlocListener<DetectionBloc, DetectionState>(
+          listenWhen: (before, after) =>
+              _logOf(after).isSome() && _logOf(before) != _logOf(after),
+          listener: (context, state) {
+            if (state case DetectionReady(log: Some(value: final log))) {
+              context.read<PlacesBloc>().add(PlacesEvent.logChanged(log));
+            }
           },
-          listener: (context, _) =>
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(l10n.placesSaveError))),
-          builder: (context, state) => switch (state) {
-            PlacesInitial() || PlacesLoading() => const _Loading(),
-            PlacesError(:final failure) => _Error(
-              message: failure.message(l10n),
-            ),
-            PlacesLoaded(
-              :final view,
-              :final map,
-              :final log,
-              :final regionCountries,
-            ) =>
-              _Loaded(
-                view: view,
-                map: map,
-                log: log,
-                regionCountries: regionCountries,
-                showList: showList.value,
+          child: BlocConsumer<PlacesBloc, PlacesState>(
+            listenWhen: (before, after) => switch ((before, after)) {
+              (_, PlacesLoaded(saveFailure: Some())) => before != after,
+              _ => false,
+            },
+            listener: (context, _) => ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(l10n.placesSaveError))),
+            builder: (context, state) => switch (state) {
+              PlacesInitial() || PlacesLoading() => const _Loading(),
+              PlacesError(:final failure) => _Error(
+                message: failure.message(l10n),
               ),
-          },
+              PlacesLoaded(
+                :final view,
+                :final map,
+                :final log,
+                :final regionCountries,
+              ) =>
+                _Loaded(
+                  view: view,
+                  map: map,
+                  log: log,
+                  regionCountries: regionCountries,
+                  showList: showList.value,
+                ),
+            },
+          ),
         ),
       ),
+    );
+  }
+}
+
+Option<PlaceLog> _logOf(DetectionState state) => switch (state) {
+  DetectionReady(:final log) => log,
+  DetectionLoading() || DetectionError() => const None(),
+};
+
+/// Opens the places found from the phone's location.
+void openReview(BuildContext context) {
+  final bloc = context.read<DetectionBloc>();
+  final _ = showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => BlocProvider.value(value: bloc, child: const ReviewSheet()),
+  );
+}
+
+class _ReviewBanner extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = context.spacing;
+    return BlocBuilder<DetectionBloc, DetectionState>(
+      builder: (context, state) => switch (state) {
+        DetectionReady(:final pending) when pending.isNotEmpty => Padding(
+          padding: EdgeInsets.fromLTRB(spacing.md, 0, spacing.md, spacing.sm),
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: spacing.sm,
+            children: [
+              Text(
+                context.l10n.reviewBanner(pending.length),
+                style: context.textTheme.bodyMedium,
+              ),
+              AdaptiveButton(
+                label: context.l10n.reviewBannerAction,
+                emphasis: ButtonEmphasis.standard,
+                onPressed: () => openReview(context),
+              ),
+            ],
+          ),
+        ),
+        _ => const SizedBox.shrink(),
+      },
     );
   }
 }
@@ -255,6 +325,7 @@ class _Loaded extends StatelessWidget {
             ),
           ),
         ),
+        const _ReviewBanner(),
         Expanded(
           child: showList || view == MapView.cities
               ? PlaceList(map: map, log: log, onSelected: open)

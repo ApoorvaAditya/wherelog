@@ -361,4 +361,57 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String printSemanticLabel(String map) =>
       pseudoLocalize(super.printSemanticLabel(map));
+
+  @override
+  String get reviewOpenTooltip => pseudoLocalize(super.reviewOpenTooltip);
+
+  @override
+  String get reviewTitle => pseudoLocalize(super.reviewTitle);
+
+  @override
+  String get reviewSwitch => pseudoLocalize(super.reviewSwitch);
+
+  @override
+  String get reviewSwitchHint => pseudoLocalize(super.reviewSwitchHint);
+
+  @override
+  String get reviewAccessWhileOpen =>
+      pseudoLocalize(super.reviewAccessWhileOpen);
+
+  @override
+  String get reviewAccessDenied => pseudoLocalize(super.reviewAccessDenied);
+
+  @override
+  String get reviewAccessUnavailable =>
+      pseudoLocalize(super.reviewAccessUnavailable);
+
+  @override
+  String get reviewWaiting => pseudoLocalize(super.reviewWaiting);
+
+  @override
+  String get reviewNothing => pseudoLocalize(super.reviewNothing);
+
+  @override
+  String reviewSeenOn(DateTime date) =>
+      pseudoLocalize(super.reviewSeenOn(date));
+
+  @override
+  String reviewWhereSeen(String where, String seen) =>
+      pseudoLocalize(super.reviewWhereSeen(where, seen));
+
+  @override
+  String reviewDismiss(String place) =>
+      pseudoLocalize(super.reviewDismiss(place));
+
+  @override
+  String reviewBanner(int count) => pseudoLocalize(super.reviewBanner(count));
+
+  @override
+  String get reviewBannerAction => pseudoLocalize(super.reviewBannerAction);
+
+  @override
+  String get reviewNoticeTitle => pseudoLocalize(super.reviewNoticeTitle);
+
+  @override
+  String get reviewNoticeText => pseudoLocalize(super.reviewNoticeText);
 }

@@ -43,7 +43,7 @@ void main() {
     when(() => source.read(MapView.cities)).thenAnswer(
       (_) async => const Some(
         '{"cities":[{"id":4887398,"en":"Chicago","in":"17031",'
-        '"where_en":"Cook, Illinois"}]}',
+        '"where_en":"Cook, Illinois","lat":41.85,"lon":-87.64}]}',
       ),
     );
     final cities = await repository.load(MapView.cities);

@@ -62,6 +62,20 @@ abstract final class AppIcons {
     sfSymbol: 'square.and.arrow.up',
   );
 
+  /// Places found from the phone's location.
+  static const AppIcon location = AppIcon._(
+    material: Icons.near_me_outlined,
+    cupertino: CupertinoIcons.location,
+    sfSymbol: 'location',
+  );
+
+  /// Dismiss without acting.
+  static const AppIcon dismiss = AppIcon._(
+    material: Icons.close,
+    cupertino: CupertinoIcons.xmark,
+    sfSymbol: 'xmark',
+  );
+
   /// Counts and percentages.
   static const AppIcon stats = AppIcon._(
     material: Icons.bar_chart,

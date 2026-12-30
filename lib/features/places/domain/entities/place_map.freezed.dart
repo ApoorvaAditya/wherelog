@@ -282,7 +282,7 @@ as String,
 /// @nodoc
 mixin _$MapShape {
 
- PlaceRef get place; PlaceName get name; List<MapPolygon> get polygons; Option<PlaceName> get where;
+ PlaceRef get place; PlaceName get name; List<MapPolygon> get polygons; Option<PlaceName> get where; Option<GeoPoint> get point;
 /// Create a copy of MapShape
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -294,20 +294,20 @@ $MapShapeCopyWith<MapShape> get copyWith => _$MapShapeCopyWithImpl<MapShape>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as MapShape;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MapShape&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.polygons, _this.polygons)&&(identical(other.where, _this.where) || other.where == _this.where));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MapShape&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.polygons, _this.polygons)&&(identical(other.where, _this.where) || other.where == _this.where)&&(identical(other.point, _this.point) || other.point == _this.point));
 }
 
 
 @override
 int get hashCode {
   final _this = this as MapShape;
-  return Object.hash(runtimeType,_this.place,_this.name,const DeepCollectionEquality().hash(_this.polygons),_this.where);
+  return Object.hash(runtimeType,_this.place,_this.name,const DeepCollectionEquality().hash(_this.polygons),_this.where,_this.point);
 }
 
 @override
 String toString() {
   final _this = this as MapShape;
-  return 'MapShape(place: ${_this.place}, name: ${_this.name}, polygons: ${_this.polygons}, where: ${_this.where})';
+  return 'MapShape(place: ${_this.place}, name: ${_this.name}, polygons: ${_this.polygons}, where: ${_this.where}, point: ${_this.point})';
 }
 
 
@@ -318,7 +318,7 @@ abstract mixin class $MapShapeCopyWith<$Res>  {
   factory $MapShapeCopyWith(MapShape value, $Res Function(MapShape) _then) = _$MapShapeCopyWithImpl;
 @useResult
 $Res call({
- PlaceRef place, PlaceName name, List<MapPolygon> polygons, Option<PlaceName> where
+ PlaceRef place, PlaceName name, List<MapPolygon> polygons, Option<PlaceName> where, Option<GeoPoint> point
 });
 
 
@@ -335,13 +335,14 @@ class _$MapShapeCopyWithImpl<$Res>
 
 /// Create a copy of MapShape
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? place = null,Object? name = null,Object? polygons = null,Object? where = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? place = null,Object? name = null,Object? polygons = null,Object? where = null,Object? point = null,}) {
   return _then(MapShape(
 place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as PlaceRef,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as PlaceName,polygons: null == polygons ? _self.polygons : polygons // ignore: cast_nullable_to_non_nullable
 as List<MapPolygon>,where: null == where ? _self.where : where // ignore: cast_nullable_to_non_nullable
-as Option<PlaceName>,
+as Option<PlaceName>,point: null == point ? _self.point : point // ignore: cast_nullable_to_non_nullable
+as Option<GeoPoint>,
   ));
 }
 /// Create a copy of MapShape
@@ -444,10 +445,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PlaceRef place,  PlaceName name,  List<MapPolygon> polygons,  Option<PlaceName> where)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PlaceRef place,  PlaceName name,  List<MapPolygon> polygons,  Option<PlaceName> where,  Option<GeoPoint> point)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MapShape() when $default != null:
-return $default(_that.place,_that.name,_that.polygons,_that.where);case _:
+return $default(_that.place,_that.name,_that.polygons,_that.where,_that.point);case _:
   return orElse();
 
 }
@@ -465,10 +466,10 @@ return $default(_that.place,_that.name,_that.polygons,_that.where);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PlaceRef place,  PlaceName name,  List<MapPolygon> polygons,  Option<PlaceName> where)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PlaceRef place,  PlaceName name,  List<MapPolygon> polygons,  Option<PlaceName> where,  Option<GeoPoint> point)  $default,) {final _that = this;
 switch (_that) {
 case _MapShape():
-return $default(_that.place,_that.name,_that.polygons,_that.where);case _:
+return $default(_that.place,_that.name,_that.polygons,_that.where,_that.point);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -485,10 +486,10 @@ return $default(_that.place,_that.name,_that.polygons,_that.where);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PlaceRef place,  PlaceName name,  List<MapPolygon> polygons,  Option<PlaceName> where)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PlaceRef place,  PlaceName name,  List<MapPolygon> polygons,  Option<PlaceName> where,  Option<GeoPoint> point)?  $default,) {final _that = this;
 switch (_that) {
 case _MapShape() when $default != null:
-return $default(_that.place,_that.name,_that.polygons,_that.where);case _:
+return $default(_that.place,_that.name,_that.polygons,_that.where,_that.point);case _:
   return null;
 
 }
@@ -500,7 +501,7 @@ return $default(_that.place,_that.name,_that.polygons,_that.where);case _:
 
 
 class _MapShape implements MapShape {
-  const _MapShape({required this.place, required this.name, required  List<MapPolygon> polygons, this.where = const None()}): _polygons = polygons;
+  const _MapShape({required this.place, required this.name, required  List<MapPolygon> polygons, this.where = const None(), this.point = const None()}): _polygons = polygons;
   
 
 @override final  PlaceRef place;
@@ -513,6 +514,7 @@ class _MapShape implements MapShape {
 }
 
 @override@JsonKey() final  Option<PlaceName> where;
+@override@JsonKey() final  Option<GeoPoint> point;
 
 /// Create a copy of MapShape
 /// with the given fields replaced by the non-null parameter values.
@@ -524,18 +526,18 @@ _$MapShapeCopyWith<_MapShape> get copyWith => __$MapShapeCopyWithImpl<_MapShape>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MapShape&&(identical(other.place, place) || other.place == place)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.polygons, _polygons)&&(identical(other.where, where) || other.where == where));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MapShape&&(identical(other.place, place) || other.place == place)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.polygons, _polygons)&&(identical(other.where, where) || other.where == where)&&(identical(other.point, point) || other.point == point));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,place,name,const DeepCollectionEquality().hash(_polygons),where);
+    return Object.hash(runtimeType,place,name,const DeepCollectionEquality().hash(_polygons),where,point);
 }
 
 @override
 String toString() {
-    return 'MapShape(place: $place, name: $name, polygons: $polygons, where: $where)';
+    return 'MapShape(place: $place, name: $name, polygons: $polygons, where: $where, point: $point)';
 }
 
 
@@ -546,7 +548,7 @@ abstract mixin class _$MapShapeCopyWith<$Res> implements $MapShapeCopyWith<$Res>
   factory _$MapShapeCopyWith(_MapShape value, $Res Function(_MapShape) _then) = __$MapShapeCopyWithImpl;
 @override @useResult
 $Res call({
- PlaceRef place, PlaceName name, List<MapPolygon> polygons, Option<PlaceName> where
+ PlaceRef place, PlaceName name, List<MapPolygon> polygons, Option<PlaceName> where, Option<GeoPoint> point
 });
 
 
@@ -563,13 +565,14 @@ class __$MapShapeCopyWithImpl<$Res>
 
 /// Create a copy of MapShape
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? place = null,Object? name = null,Object? polygons = null,Object? where = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? place = null,Object? name = null,Object? polygons = null,Object? where = null,Object? point = null,}) {
   return _then(_MapShape(
 place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as PlaceRef,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as PlaceName,polygons: null == polygons ? _self._polygons : polygons // ignore: cast_nullable_to_non_nullable
 as List<MapPolygon>,where: null == where ? _self.where : where // ignore: cast_nullable_to_non_nullable
-as Option<PlaceName>,
+as Option<PlaceName>,point: null == point ? _self.point : point // ignore: cast_nullable_to_non_nullable
+as Option<GeoPoint>,
   ));
 }
 

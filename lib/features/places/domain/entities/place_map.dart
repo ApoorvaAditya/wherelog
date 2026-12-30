@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:wherelog/features/places/domain/value_objects/geo_point.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 
@@ -22,8 +23,9 @@ abstract class PlaceName with _$PlaceName {
   const factory({required String en, required String es}) = _PlaceName;
 }
 
-/// One markable place on a map, with its outline. A city has no outline,
-/// and [where] names what it is filed under, such as "Cook, Illinois".
+/// One markable place on a map, with its outline. A city has no outline:
+/// [where] names what it is filed under, such as "Cook, Illinois", and
+/// [point] is where it is.
 @freezed
 abstract class MapShape with _$MapShape {
   /// Creates a shape.
@@ -32,6 +34,7 @@ abstract class MapShape with _$MapShape {
     required PlaceName name,
     required List<MapPolygon> polygons,
     @Default(None()) Option<PlaceName> where,
+    @Default(None()) Option<GeoPoint> point,
   }) = _MapShape;
 }
 

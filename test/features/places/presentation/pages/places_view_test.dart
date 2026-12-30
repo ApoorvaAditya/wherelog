@@ -11,15 +11,19 @@ import 'package:wherelog/features/places/domain/services/place_log.dart';
 import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
+import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/features/places/presentation/widgets/flat_place_map.dart';
 import 'package:wherelog/features/places/presentation/widgets/globe_place_map.dart';
 import 'package:wherelog/features/places/presentation/widgets/place_sheet.dart';
+import 'package:wherelog/features/places/presentation/widgets/review_sheet.dart';
 import 'package:wherelog/theme/app_theme.dart';
 
+import '../../../../helpers/detection.dart';
 import '../../../../helpers/places_fixtures.dart';
 import '../../../../helpers/pump_app.dart';
+import '../widgets/review_sheet_test.dart' show sampleReview;
 
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
     implements PlacesBloc;
@@ -124,10 +128,14 @@ void main() {
     Stream<PlacesState> changes = const Stream.empty(),
     ThemeData? theme,
     Locale locale = const Locale('en'),
+    DetectionBloc? detection,
   }) async {
     whenListen(bloc, changes, initialState: state);
     await tester.pumpApp(
-      BlocProvider<PlacesBloc>.value(value: bloc, child: const PlacesView()),
+      withDetection(
+        BlocProvider<PlacesBloc>.value(value: bloc, child: const PlacesView()),
+        bloc: detection,
+      ),
       theme: theme,
       locale: locale,
     );
@@ -394,6 +402,76 @@ void main() {
     );
     await tester.pump();
     expect(find.text('That change could not be saved.'), findsOneWidget);
+  });
+
+  group('places from your location', () {
+    testWidgets('starts finding places, with the notice in the app language', (
+      tester,
+    ) async {
+      final detection = detectionBlocIn();
+      await pumpView(
+        tester,
+        _loaded(_states, PlaceLog.of(const [])),
+        detection: detection,
+        locale: const Locale('es'),
+      );
+      verify(
+        () => detection.add(
+          const DetectionEvent.started((
+            title: 'Wherelog está buscando lugares',
+            text: 'Desactívalo en Lugares según tu ubicación.',
+          )),
+        ),
+      ).called(1);
+    });
+
+    testWidgets('the app bar opens the review list', (tester) async {
+      await pumpView(tester, _loaded(_states, PlaceLog.of(const [])));
+      expect(find.text('Review'), findsNothing);
+      await tester.tap(find.byTooltip('Places from your location'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ReviewSheet), findsOneWidget);
+    });
+
+    testWidgets('a banner counts the places waiting and opens them', (
+      tester,
+    ) async {
+      await pumpView(
+        tester,
+        _loaded(_states, PlaceLog.of(const [])),
+        detection: detectionBlocIn(sampleReview),
+      );
+      expect(find.text('2 places to review'), findsOneWidget);
+      await tester.tap(find.text('Review'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ReviewSheet), findsOneWidget);
+    });
+
+    testWidgets('a confirmed place updates the map', (tester) async {
+      final log = PlaceLog.of([recordOf(illinois, VisitLevel.visited)]);
+      final detection = MockDetectionBloc();
+      whenListen(
+        detection,
+        Stream.fromIterable([
+          const DetectionState.loading(),
+          DetectionState.ready(
+            on: false,
+            pending: const [],
+            access: const None(),
+            failure: const None(),
+            log: Some(log),
+          ),
+        ]),
+        initialState: const DetectionState.loading(),
+      );
+      await pumpView(
+        tester,
+        _loaded(_states, PlaceLog.of(const [])),
+        detection: detection,
+      );
+      await tester.pump();
+      verify(() => bloc.add(PlacesEvent.logChanged(log))).called(1);
+    });
   });
 
   group('accessibility guidelines', () {

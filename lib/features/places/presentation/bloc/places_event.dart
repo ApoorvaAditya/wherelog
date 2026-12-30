@@ -17,4 +17,7 @@ sealed class PlacesEvent with _$PlacesEvent {
 
   /// A place's mark was removed.
   const factory cleared(PlaceRef place) = PlacesCleared;
+
+  /// The marks changed elsewhere (a detected place was confirmed).
+  const factory logChanged(PlaceLog log) = PlacesLogChanged;
 }

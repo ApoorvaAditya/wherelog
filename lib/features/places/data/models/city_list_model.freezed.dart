@@ -292,7 +292,7 @@ as List<CityModel>,
 /// @nodoc
 mixin _$CityModel {
 
- int get id; String get en;@JsonKey(name: 'in') String get filedUnder;@JsonKey(name: 'where_en') String get whereEn; String? get es;@JsonKey(name: 'where_es') String? get whereEs;
+ int get id; String get en;@JsonKey(name: 'in') String get filedUnder;@JsonKey(name: 'where_en') String get whereEn; double get lat; double get lon; String? get es;@JsonKey(name: 'where_es') String? get whereEs;
 /// Create a copy of CityModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -306,20 +306,20 @@ $CityModelCopyWith<CityModel> get copyWith => _$CityModelCopyWithImpl<CityModel>
 @override
 bool operator ==(Object other) {
   final _this = this as CityModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CityModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.en, _this.en) || other.en == _this.en)&&(identical(other.filedUnder, _this.filedUnder) || other.filedUnder == _this.filedUnder)&&(identical(other.whereEn, _this.whereEn) || other.whereEn == _this.whereEn)&&(identical(other.es, _this.es) || other.es == _this.es)&&(identical(other.whereEs, _this.whereEs) || other.whereEs == _this.whereEs));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CityModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.en, _this.en) || other.en == _this.en)&&(identical(other.filedUnder, _this.filedUnder) || other.filedUnder == _this.filedUnder)&&(identical(other.whereEn, _this.whereEn) || other.whereEn == _this.whereEn)&&(identical(other.lat, _this.lat) || other.lat == _this.lat)&&(identical(other.lon, _this.lon) || other.lon == _this.lon)&&(identical(other.es, _this.es) || other.es == _this.es)&&(identical(other.whereEs, _this.whereEs) || other.whereEs == _this.whereEs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CityModel;
-  return Object.hash(runtimeType,_this.id,_this.en,_this.filedUnder,_this.whereEn,_this.es,_this.whereEs);
+  return Object.hash(runtimeType,_this.id,_this.en,_this.filedUnder,_this.whereEn,_this.lat,_this.lon,_this.es,_this.whereEs);
 }
 
 @override
 String toString() {
   final _this = this as CityModel;
-  return 'CityModel(id: ${_this.id}, en: ${_this.en}, filedUnder: ${_this.filedUnder}, whereEn: ${_this.whereEn}, es: ${_this.es}, whereEs: ${_this.whereEs})';
+  return 'CityModel(id: ${_this.id}, en: ${_this.en}, filedUnder: ${_this.filedUnder}, whereEn: ${_this.whereEn}, lat: ${_this.lat}, lon: ${_this.lon}, es: ${_this.es}, whereEs: ${_this.whereEs})';
 }
 
 
@@ -330,7 +330,7 @@ abstract mixin class $CityModelCopyWith<$Res>  {
   factory $CityModelCopyWith(CityModel value, $Res Function(CityModel) _then) = _$CityModelCopyWithImpl;
 @useResult
 $Res call({
- int id, String en,@JsonKey(name: 'in') String filedUnder,@JsonKey(name: 'where_en') String whereEn, String? es,@JsonKey(name: 'where_es') String? whereEs
+ int id, String en,@JsonKey(name: 'in') String filedUnder,@JsonKey(name: 'where_en') String whereEn, double lat, double lon, String? es,@JsonKey(name: 'where_es') String? whereEs
 });
 
 
@@ -347,13 +347,15 @@ class _$CityModelCopyWithImpl<$Res>
 
 /// Create a copy of CityModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? en = null,Object? filedUnder = null,Object? whereEn = null,Object? es = freezed,Object? whereEs = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? en = null,Object? filedUnder = null,Object? whereEn = null,Object? lat = null,Object? lon = null,Object? es = freezed,Object? whereEs = freezed,}) {
   return _then(CityModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,en: null == en ? _self.en : en // ignore: cast_nullable_to_non_nullable
 as String,filedUnder: null == filedUnder ? _self.filedUnder : filedUnder // ignore: cast_nullable_to_non_nullable
 as String,whereEn: null == whereEn ? _self.whereEn : whereEn // ignore: cast_nullable_to_non_nullable
-as String,es: freezed == es ? _self.es : es // ignore: cast_nullable_to_non_nullable
+as String,lat: null == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as double,lon: null == lon ? _self.lon : lon // ignore: cast_nullable_to_non_nullable
+as double,es: freezed == es ? _self.es : es // ignore: cast_nullable_to_non_nullable
 as String?,whereEs: freezed == whereEs ? _self.whereEs : whereEs // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -440,10 +442,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String en, @JsonKey(name: 'in')  String filedUnder, @JsonKey(name: 'where_en')  String whereEn,  String? es, @JsonKey(name: 'where_es')  String? whereEs)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String en, @JsonKey(name: 'in')  String filedUnder, @JsonKey(name: 'where_en')  String whereEn,  double lat,  double lon,  String? es, @JsonKey(name: 'where_es')  String? whereEs)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CityModel() when $default != null:
-return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.es,_that.whereEs);case _:
+return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.lat,_that.lon,_that.es,_that.whereEs);case _:
   return orElse();
 
 }
@@ -461,10 +463,10 @@ return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.es,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String en, @JsonKey(name: 'in')  String filedUnder, @JsonKey(name: 'where_en')  String whereEn,  String? es, @JsonKey(name: 'where_es')  String? whereEs)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String en, @JsonKey(name: 'in')  String filedUnder, @JsonKey(name: 'where_en')  String whereEn,  double lat,  double lon,  String? es, @JsonKey(name: 'where_es')  String? whereEs)  $default,) {final _that = this;
 switch (_that) {
 case _CityModel():
-return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.es,_that.whereEs);case _:
+return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.lat,_that.lon,_that.es,_that.whereEs);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -481,10 +483,10 @@ return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.es,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String en, @JsonKey(name: 'in')  String filedUnder, @JsonKey(name: 'where_en')  String whereEn,  String? es, @JsonKey(name: 'where_es')  String? whereEs)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String en, @JsonKey(name: 'in')  String filedUnder, @JsonKey(name: 'where_en')  String whereEn,  double lat,  double lon,  String? es, @JsonKey(name: 'where_es')  String? whereEs)?  $default,) {final _that = this;
 switch (_that) {
 case _CityModel() when $default != null:
-return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.es,_that.whereEs);case _:
+return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.lat,_that.lon,_that.es,_that.whereEs);case _:
   return null;
 
 }
@@ -496,13 +498,15 @@ return $default(_that.id,_that.en,_that.filedUnder,_that.whereEn,_that.es,_that.
 @JsonSerializable()
 
 class _CityModel extends CityModel {
-  const _CityModel({required this.id, required this.en, @JsonKey(name: 'in') required this.filedUnder, @JsonKey(name: 'where_en') required this.whereEn, this.es, @JsonKey(name: 'where_es') this.whereEs}): super._();
+  const _CityModel({required this.id, required this.en, @JsonKey(name: 'in') required this.filedUnder, @JsonKey(name: 'where_en') required this.whereEn, required this.lat, required this.lon, this.es, @JsonKey(name: 'where_es') this.whereEs}): super._();
   factory _CityModel.fromJson(Map<String, dynamic> json) => _$CityModelFromJson(json);
 
 @override final  int id;
 @override final  String en;
 @override@JsonKey(name: 'in') final  String filedUnder;
 @override@JsonKey(name: 'where_en') final  String whereEn;
+@override final  double lat;
+@override final  double lon;
 @override final  String? es;
 @override@JsonKey(name: 'where_es') final  String? whereEs;
 
@@ -519,18 +523,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CityModel&&(identical(other.id, id) || other.id == id)&&(identical(other.en, en) || other.en == en)&&(identical(other.filedUnder, filedUnder) || other.filedUnder == filedUnder)&&(identical(other.whereEn, whereEn) || other.whereEn == whereEn)&&(identical(other.es, es) || other.es == es)&&(identical(other.whereEs, whereEs) || other.whereEs == whereEs));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CityModel&&(identical(other.id, id) || other.id == id)&&(identical(other.en, en) || other.en == en)&&(identical(other.filedUnder, filedUnder) || other.filedUnder == filedUnder)&&(identical(other.whereEn, whereEn) || other.whereEn == whereEn)&&(identical(other.lat, lat) || other.lat == lat)&&(identical(other.lon, lon) || other.lon == lon)&&(identical(other.es, es) || other.es == es)&&(identical(other.whereEs, whereEs) || other.whereEs == whereEs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,en,filedUnder,whereEn,es,whereEs);
+    return Object.hash(runtimeType,id,en,filedUnder,whereEn,lat,lon,es,whereEs);
 }
 
 @override
 String toString() {
-    return 'CityModel(id: $id, en: $en, filedUnder: $filedUnder, whereEn: $whereEn, es: $es, whereEs: $whereEs)';
+    return 'CityModel(id: $id, en: $en, filedUnder: $filedUnder, whereEn: $whereEn, lat: $lat, lon: $lon, es: $es, whereEs: $whereEs)';
 }
 
 
@@ -541,7 +545,7 @@ abstract mixin class _$CityModelCopyWith<$Res> implements $CityModelCopyWith<$Re
   factory _$CityModelCopyWith(_CityModel value, $Res Function(_CityModel) _then) = __$CityModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String en,@JsonKey(name: 'in') String filedUnder,@JsonKey(name: 'where_en') String whereEn, String? es,@JsonKey(name: 'where_es') String? whereEs
+ int id, String en,@JsonKey(name: 'in') String filedUnder,@JsonKey(name: 'where_en') String whereEn, double lat, double lon, String? es,@JsonKey(name: 'where_es') String? whereEs
 });
 
 
@@ -558,13 +562,15 @@ class __$CityModelCopyWithImpl<$Res>
 
 /// Create a copy of CityModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? en = null,Object? filedUnder = null,Object? whereEn = null,Object? es = freezed,Object? whereEs = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? en = null,Object? filedUnder = null,Object? whereEn = null,Object? lat = null,Object? lon = null,Object? es = freezed,Object? whereEs = freezed,}) {
   return _then(_CityModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,en: null == en ? _self.en : en // ignore: cast_nullable_to_non_nullable
 as String,filedUnder: null == filedUnder ? _self.filedUnder : filedUnder // ignore: cast_nullable_to_non_nullable
 as String,whereEn: null == whereEn ? _self.whereEn : whereEn // ignore: cast_nullable_to_non_nullable
-as String,es: freezed == es ? _self.es : es // ignore: cast_nullable_to_non_nullable
+as String,lat: null == lat ? _self.lat : lat // ignore: cast_nullable_to_non_nullable
+as double,lon: null == lon ? _self.lon : lon // ignore: cast_nullable_to_non_nullable
+as double,es: freezed == es ? _self.es : es // ignore: cast_nullable_to_non_nullable
 as String?,whereEs: freezed == whereEs ? _self.whereEs : whereEs // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

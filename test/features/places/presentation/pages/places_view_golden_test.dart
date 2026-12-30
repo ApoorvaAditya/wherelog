@@ -12,6 +12,7 @@ import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/theme/app_theme.dart';
 
+import '../../../../helpers/detection.dart';
 import '../../../../helpers/golden.dart';
 import '../../../../helpers/places_fixtures.dart';
 import '../../../../helpers/places_maps.dart';
@@ -43,7 +44,9 @@ Widget _view(
   final bloc = _MockPlacesBloc();
   whenListen(bloc, const Stream<PlacesState>.empty(), initialState: state);
   return goldenScreen(
-    BlocProvider<PlacesBloc>.value(value: bloc, child: const PlacesView()),
+    withDetection(
+      BlocProvider<PlacesBloc>.value(value: bloc, child: const PlacesView()),
+    ),
     theme: theme,
     textDirection: textDirection,
   );

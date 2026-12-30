@@ -56,7 +56,7 @@ extension PlacesEventPatterns on PlacesEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( PlacesStarted value)?  started,TResult Function( PlacesViewChanged value)?  viewChanged,TResult Function( PlacesRetried value)?  retried,TResult Function( PlacesMarked value)?  marked,TResult Function( PlacesCleared value)?  cleared,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( PlacesStarted value)?  started,TResult Function( PlacesViewChanged value)?  viewChanged,TResult Function( PlacesRetried value)?  retried,TResult Function( PlacesMarked value)?  marked,TResult Function( PlacesCleared value)?  cleared,TResult Function( PlacesLogChanged value)?  logChanged,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case PlacesStarted() when started != null:
@@ -64,7 +64,8 @@ return started(_that);case PlacesViewChanged() when viewChanged != null:
 return viewChanged(_that);case PlacesRetried() when retried != null:
 return retried(_that);case PlacesMarked() when marked != null:
 return marked(_that);case PlacesCleared() when cleared != null:
-return cleared(_that);case _:
+return cleared(_that);case PlacesLogChanged() when logChanged != null:
+return logChanged(_that);case _:
   return orElse();
 
 }
@@ -82,7 +83,7 @@ return cleared(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( PlacesStarted value)  started,required TResult Function( PlacesViewChanged value)  viewChanged,required TResult Function( PlacesRetried value)  retried,required TResult Function( PlacesMarked value)  marked,required TResult Function( PlacesCleared value)  cleared,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( PlacesStarted value)  started,required TResult Function( PlacesViewChanged value)  viewChanged,required TResult Function( PlacesRetried value)  retried,required TResult Function( PlacesMarked value)  marked,required TResult Function( PlacesCleared value)  cleared,required TResult Function( PlacesLogChanged value)  logChanged,}){
 final _that = this;
 switch (_that) {
 case PlacesStarted():
@@ -90,7 +91,8 @@ return started(_that);case PlacesViewChanged():
 return viewChanged(_that);case PlacesRetried():
 return retried(_that);case PlacesMarked():
 return marked(_that);case PlacesCleared():
-return cleared(_that);}
+return cleared(_that);case PlacesLogChanged():
+return logChanged(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -104,7 +106,7 @@ return cleared(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( PlacesStarted value)?  started,TResult? Function( PlacesViewChanged value)?  viewChanged,TResult? Function( PlacesRetried value)?  retried,TResult? Function( PlacesMarked value)?  marked,TResult? Function( PlacesCleared value)?  cleared,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( PlacesStarted value)?  started,TResult? Function( PlacesViewChanged value)?  viewChanged,TResult? Function( PlacesRetried value)?  retried,TResult? Function( PlacesMarked value)?  marked,TResult? Function( PlacesCleared value)?  cleared,TResult? Function( PlacesLogChanged value)?  logChanged,}){
 final _that = this;
 switch (_that) {
 case PlacesStarted() when started != null:
@@ -112,7 +114,8 @@ return started(_that);case PlacesViewChanged() when viewChanged != null:
 return viewChanged(_that);case PlacesRetried() when retried != null:
 return retried(_that);case PlacesMarked() when marked != null:
 return marked(_that);case PlacesCleared() when cleared != null:
-return cleared(_that);case _:
+return cleared(_that);case PlacesLogChanged() when logChanged != null:
+return logChanged(_that);case _:
   return null;
 
 }
@@ -129,14 +132,15 @@ return cleared(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( MapView view)?  viewChanged,TResult Function()?  retried,TResult Function( PlaceRef place,  VisitLevel level)?  marked,TResult Function( PlaceRef place)?  cleared,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( MapView view)?  viewChanged,TResult Function()?  retried,TResult Function( PlaceRef place,  VisitLevel level)?  marked,TResult Function( PlaceRef place)?  cleared,TResult Function( PlaceLog log)?  logChanged,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PlacesStarted() when started != null:
 return started();case PlacesViewChanged() when viewChanged != null:
 return viewChanged(_that.view);case PlacesRetried() when retried != null:
 return retried();case PlacesMarked() when marked != null:
 return marked(_that.place,_that.level);case PlacesCleared() when cleared != null:
-return cleared(_that.place);case _:
+return cleared(_that.place);case PlacesLogChanged() when logChanged != null:
+return logChanged(_that.log);case _:
   return orElse();
 
 }
@@ -154,14 +158,15 @@ return cleared(_that.place);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( MapView view)  viewChanged,required TResult Function()  retried,required TResult Function( PlaceRef place,  VisitLevel level)  marked,required TResult Function( PlaceRef place)  cleared,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( MapView view)  viewChanged,required TResult Function()  retried,required TResult Function( PlaceRef place,  VisitLevel level)  marked,required TResult Function( PlaceRef place)  cleared,required TResult Function( PlaceLog log)  logChanged,}) {final _that = this;
 switch (_that) {
 case PlacesStarted():
 return started();case PlacesViewChanged():
 return viewChanged(_that.view);case PlacesRetried():
 return retried();case PlacesMarked():
 return marked(_that.place,_that.level);case PlacesCleared():
-return cleared(_that.place);}
+return cleared(_that.place);case PlacesLogChanged():
+return logChanged(_that.log);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -175,14 +180,15 @@ return cleared(_that.place);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( MapView view)?  viewChanged,TResult? Function()?  retried,TResult? Function( PlaceRef place,  VisitLevel level)?  marked,TResult? Function( PlaceRef place)?  cleared,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( MapView view)?  viewChanged,TResult? Function()?  retried,TResult? Function( PlaceRef place,  VisitLevel level)?  marked,TResult? Function( PlaceRef place)?  cleared,TResult? Function( PlaceLog log)?  logChanged,}) {final _that = this;
 switch (_that) {
 case PlacesStarted() when started != null:
 return started();case PlacesViewChanged() when viewChanged != null:
 return viewChanged(_that.view);case PlacesRetried() when retried != null:
 return retried();case PlacesMarked() when marked != null:
 return marked(_that.place,_that.level);case PlacesCleared() when cleared != null:
-return cleared(_that.place);case _:
+return cleared(_that.place);case PlacesLogChanged() when logChanged != null:
+return logChanged(_that.log);case _:
   return null;
 
 }
@@ -476,6 +482,74 @@ $PlaceRefCopyWith<$Res> get place {
     return _then(_self.copyWith(place: value));
   });
 }
+}
+
+/// @nodoc
+
+
+class PlacesLogChanged implements PlacesEvent {
+  const PlacesLogChanged(this.log);
+  
+
+ final  PlaceLog log;
+
+/// Create a copy of PlacesEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PlacesLogChangedCopyWith<PlacesLogChanged> get copyWith => _$PlacesLogChangedCopyWithImpl<PlacesLogChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PlacesLogChanged&&(identical(other.log, log) || other.log == log));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,log);
+}
+
+@override
+String toString() {
+    return 'PlacesEvent.logChanged(log: $log)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PlacesLogChangedCopyWith<$Res> implements $PlacesEventCopyWith<$Res> {
+  factory $PlacesLogChangedCopyWith(PlacesLogChanged value, $Res Function(PlacesLogChanged) _then) = _$PlacesLogChangedCopyWithImpl;
+@useResult
+$Res call({
+ PlaceLog log
+});
+
+
+
+
+}
+/// @nodoc
+class _$PlacesLogChangedCopyWithImpl<$Res>
+    implements $PlacesLogChangedCopyWith<$Res> {
+  _$PlacesLogChangedCopyWithImpl(this._self, this._then);
+
+  final PlacesLogChanged _self;
+  final $Res Function(PlacesLogChanged) _then;
+
+/// Create a copy of PlacesEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? log = null,}) {
+  return _then(PlacesLogChanged(
+null == log ? _self.log : log // ignore: cast_nullable_to_non_nullable
+as PlaceLog,
+  ));
+}
+
+
 }
 
 /// @nodoc

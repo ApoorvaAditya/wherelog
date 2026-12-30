@@ -11,6 +11,8 @@ Map<String, dynamic> _city(String filedUnder, {int id = 1}) => {
   'en': 'Somewhere',
   'in': filedUnder,
   'where_en': 'There',
+  'lat': 41.88,
+  'lon': -87.63,
 };
 
 void main() {
@@ -22,12 +24,16 @@ void main() {
           'en': 'Chicago',
           'in': '17031',
           'where_en': 'Cook, Illinois',
+          'lat': 41.88,
+          'lon': -87.63,
         },
         {
           'id': 6167865,
           'en': 'Toronto',
           'in': 'CA-ON',
           'where_en': 'Ontario, Canada',
+          'lat': 41.88,
+          'lon': -87.63,
           'where_es': 'Ontario, Canadá',
         },
         {
@@ -36,6 +42,8 @@ void main() {
           'es': 'Mónaco',
           'in': 'MC',
           'where_en': 'Monaco',
+          'lat': 41.88,
+          'lon': -87.63,
           'where_es': 'Mónaco',
         },
       ],
@@ -66,4 +74,18 @@ void main() {
       );
     });
   }
+
+  test('keeps where a city is, when it is on Earth', () {
+    final map = CityListModel.fromJson({
+      'cities': [
+        _city('17031'),
+        {..._city('17031', id: 2), 'lat': 91.0},
+      ],
+    }).toDomain().getOrElse(() => fail('decodes'));
+    expect(
+      map.shapes.first.point.map((point) => (point.latitude, point.longitude)),
+      const Some((41.88, -87.63)),
+    );
+    expect(map.shapes.last.point, const None());
+  });
 }
