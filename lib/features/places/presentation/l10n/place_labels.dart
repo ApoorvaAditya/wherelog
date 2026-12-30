@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
+import 'package:wherelog/features/places/domain/services/place_milestones.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_kind.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
@@ -44,6 +45,24 @@ extension PlaceKindLabel on PlaceKind {
     PlaceKind.usCounty => l10n.placeKindUsCounties,
     PlaceKind.region => l10n.placeKindRegions,
     PlaceKind.city => l10n.placeKindCities,
+  };
+}
+
+/// The words for a milestone.
+extension MilestoneGoalLabel on MilestoneGoal {
+  /// What the milestone is called.
+  String label(AppLocalizations l10n) => switch (this) {
+    CountriesGoal(:final count) => l10n.milestoneCountries(count),
+    ContinentsGoal(count: 6) => l10n.milestoneEveryContinent,
+    ContinentsGoal(:final count) => l10n.milestoneContinents(count),
+    UsStatesGoal(count: 25) => l10n.milestoneHalfTheStates,
+    UsStatesGoal(count: 50) => l10n.milestoneAllStates,
+    UsStatesGoal(:final count) => l10n.milestoneUsStates(count),
+    StateGroupGoal(group: StateGroup.greatLakes) => l10n.milestoneGreatLakes,
+    StateGroupGoal(group: StateGroup.westCoast) => l10n.milestoneWestCoast,
+    StateGroupGoal(group: StateGroup.fourCorners) => l10n.milestoneFourCorners,
+    UsCountiesGoal(:final count) => l10n.milestoneUsCounties(count),
+    EveryCountyOfAStateGoal() => l10n.milestoneEveryCountyOfAState,
   };
 }
 

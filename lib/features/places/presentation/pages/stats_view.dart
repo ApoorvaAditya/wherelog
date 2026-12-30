@@ -2,9 +2,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/design_system/adaptive_buttons.dart';
+import 'package:wherelog/design_system/app_icon.dart';
 import 'package:wherelog/features/places/domain/services/place_stats.dart';
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
 import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
+import 'package:wherelog/features/places/presentation/routes/milestones_route.dart';
 import 'package:wherelog/l10n/l10n.dart';
 import 'package:wherelog/theme/theme_context.dart';
 
@@ -16,7 +18,17 @@ class StatsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(context.l10n.statsTitle)),
+    appBar: AppBar(
+      title: Text(context.l10n.statsTitle),
+      actions: [
+        AdaptiveIconButton(
+          icon: AppIcons.milestones,
+          label: context.l10n.milestonesOpenTooltip,
+          emphasis: ButtonEmphasis.subtle,
+          onPressed: () => const MilestonesRoute().push<void>(context),
+        ),
+      ],
+    ),
     body: SafeArea(
       child: BlocBuilder<StatsBloc, StatsState>(
         builder: (context, state) => switch (state) {
@@ -94,6 +106,7 @@ class _TallyRow extends StatelessWidget {
       padding: EdgeInsets.only(bottom: context.spacing.lg),
       child: MergeSemantics(
         child: Semantics(
+          container: true,
           label: l10n.statsRowSemanticLabel(kind, tally.visited, total),
           excludeSemantics: true,
           child: Column(

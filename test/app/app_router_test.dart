@@ -9,8 +9,10 @@ import 'package:wherelog/app/app_router.dart';
 import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/di/injection.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
+import 'package:wherelog/features/places/presentation/pages/milestones_view.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
 import 'package:wherelog/features/places/presentation/routes/places_route.dart';
@@ -27,6 +29,9 @@ class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
 
 class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
     implements StatsBloc;
+
+class _MockMilestonesBloc extends MockBloc<MilestonesEvent, MilestonesState>
+    implements MilestonesBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -51,6 +56,12 @@ void main() {
         final stats = _MockStatsBloc();
         when(() => stats.state).thenReturn(const StatsState.loading());
         return stats;
+      })
+      ..registerFactory<MilestonesBloc>(() {
+        final milestones = _MockMilestonesBloc();
+        when(() => milestones.state)
+            .thenReturn(const MilestonesState.loading());
+        return milestones;
       })
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
@@ -85,6 +96,16 @@ void main() {
   test('the places screen is at the root, stats below it', () {
     expect(const PlacesRoute().location, '/');
     expect(const StatsRoute().location, '/stats');
+  });
+
+  testWidgets("the stats screen's milestones button opens milestones", (
+    tester,
+  ) async {
+    await pumpRouter(tester, initialLocation: '/stats');
+    await tester.tap(find.byTooltip('Open milestones'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(MilestonesView), findsOneWidget);
   });
 
   testWidgets('the stats button opens the stats screen', (tester) async {

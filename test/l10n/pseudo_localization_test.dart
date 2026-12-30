@@ -12,12 +12,15 @@ import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
 import 'package:wherelog/features/places/domain/failures/visit_failure.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/services/place_milestones.dart';
 import 'package:wherelog/features/places/domain/services/place_stats.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
+import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
+import 'package:wherelog/features/places/presentation/pages/milestones_view.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
@@ -26,10 +29,11 @@ import 'package:wherelog/features/settings/presentation/pages/settings_page.dart
 import 'package:wherelog/l10n/l10n.dart';
 import 'package:wherelog/theme/app_theme.dart';
 
-// The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';
 import '../helpers/places_fixtures.dart';
 import '../helpers/pseudo.dart';
+
+// The generator lives in tool/, outside this package's lib.
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -39,6 +43,9 @@ class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
 
 class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
     implements StatsBloc;
+
+class _MockMilestonesBloc extends MockBloc<MilestonesEvent, MilestonesState>
+    implements MilestonesBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -252,6 +259,30 @@ void main() {
             expect(_unlocalized(tester), isEmpty);
           });
         }
+
+        testWidgets('MilestonesView', (tester) async {
+          final bloc = _MockMilestonesBloc();
+          whenListen(
+            bloc,
+            const Stream<MilestonesState>.empty(),
+            initialState: MilestonesState.loaded(
+              PlaceMilestones.of(
+                PlaceLog.of([recordOf(chicago, VisitLevel.lived)]),
+              ),
+            ),
+          );
+          await _pump(
+            tester,
+            BlocProvider<MilestonesBloc>.value(
+              value: bloc,
+              child: const MilestonesView(),
+            ),
+            scale: 2,
+            direction: direction,
+          );
+          expect(tester.takeException(), isNull, reason: 'no overflow');
+          expect(_unlocalized(tester), isEmpty);
+        });
 
         testWidgets('SettingsPage', (tester) async {
           final settings = _MockSettingsBloc();
