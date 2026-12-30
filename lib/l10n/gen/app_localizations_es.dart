@@ -214,4 +214,83 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get placesSaveError => 'No se pudo guardar el cambio.';
+
+  @override
+  String get statsTitle => 'Estadísticas';
+
+  @override
+  String get statsOpenTooltip => 'Abrir estadísticas';
+
+  @override
+  String get placeKindCountries => 'Países';
+
+  @override
+  String get placeKindUsStates => 'Estados de EE. UU.';
+
+  @override
+  String get placeKindUsCounties => 'Condados de EE. UU.';
+
+  @override
+  String get placeKindRegions => 'Regiones';
+
+  @override
+  String get placeKindCities => 'Ciudades';
+
+  @override
+  String statsOfTotal(int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'de $totalString';
+  }
+
+  @override
+  String get statsMarked => 'marcados';
+
+  @override
+  String statsShare(double share) {
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$shareString';
+  }
+
+  @override
+  String statsNotCounted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString más de paso o solo en el aeropuerto',
+      one: '1 más de paso o solo en el aeropuerto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsRowSemanticLabel(String kind, int count, String total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$kind: $countString visitados $total';
+  }
+
+  @override
+  String get statsFootnote =>
+      'Cuentan Viví allí, Pasé la noche y Visité. Los territorios como Groenlandia y Washington D. C. se quedan en el mapa, pero no cuentan.';
+
+  @override
+  String statsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
 }

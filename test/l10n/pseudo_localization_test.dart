@@ -10,11 +10,16 @@ import 'package:wherelog/design_system/adaptive_buttons.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
+import 'package:wherelog/features/places/domain/failures/visit_failure.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/services/place_stats.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
+import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
 import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wherelog/features/settings/presentation/pages/settings_page.dart';
@@ -31,6 +36,9 @@ class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
 
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
     implements PlacesBloc;
+
+class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
+    implements StatsBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -184,6 +192,46 @@ void main() {
               await tester.tap(find.byType(AdaptiveIconButton).first);
               await tester.pump();
             }
+            expect(tester.takeException(), isNull, reason: 'no overflow');
+            expect(_unlocalized(tester), isEmpty);
+          });
+        }
+
+        for (final (name, state) in [
+          (
+            'loaded',
+            StatsState.loaded(
+              PlaceStats.of(
+                PlaceLog.of([
+                  recordOf(chicago, VisitLevel.lived),
+                  recordOf(toronto, VisitLevel.visited, n: 2),
+                  recordOf(
+                    PlaceRef.country(countryOf('IS')),
+                    VisitLevel.airportOnly,
+                    n: 3,
+                  ),
+                ]),
+              ),
+            ),
+          ),
+          ('error', const StatsState.error(VisitFailure.storage())),
+        ]) {
+          testWidgets('StatsView ($name)', (tester) async {
+            final bloc = _MockStatsBloc();
+            whenListen(
+              bloc,
+              const Stream<StatsState>.empty(),
+              initialState: state,
+            );
+            await _pump(
+              tester,
+              BlocProvider<StatsBloc>.value(
+                value: bloc,
+                child: const StatsView(),
+              ),
+              scale: 2,
+              direction: direction,
+            );
             expect(tester.takeException(), isNull, reason: 'no overflow');
             expect(_unlocalized(tester), isEmpty);
           });

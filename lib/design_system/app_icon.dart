@@ -48,6 +48,13 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
+  /// Counts and percentages.
+  static const AppIcon stats = AppIcon._(
+    material: Icons.bar_chart,
+    cupertino: CupertinoIcons.chart_bar,
+    sfSymbol: 'chart.bar',
+  );
+
   /// Settings.
   static const AppIcon settings = AppIcon._(
     material: Icons.settings_outlined,

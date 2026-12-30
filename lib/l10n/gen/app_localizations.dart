@@ -454,6 +454,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That change could not be saved.'**
   String get placesSaveError;
+
+  /// Title of the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get statsTitle;
+
+  /// Button on the places screen that opens the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open stats'**
+  String get statsOpenTooltip;
+
+  /// Stats row for countries.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries'**
+  String get placeKindCountries;
+
+  /// Stats row for the 50 US states.
+  ///
+  /// In en, this message translates to:
+  /// **'US states'**
+  String get placeKindUsStates;
+
+  /// Stats row for US counties.
+  ///
+  /// In en, this message translates to:
+  /// **'US counties'**
+  String get placeKindUsCounties;
+
+  /// Stats row for first-level regions of countries other than the US, such as Ontario.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions'**
+  String get placeKindRegions;
+
+  /// Stats row for cities and towns.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get placeKindCities;
+
+  /// Next to a count of visited places: how many there are in all.
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String statsOfTotal(int total);
+
+  /// Next to a count of visited places when there is no total, such as cities.
+  ///
+  /// In en, this message translates to:
+  /// **'marked'**
+  String get statsMarked;
+
+  /// The share of places visited, as a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{share}'**
+  String statsShare(double share);
+
+  /// Under a stats row: places saved at levels that do not count as visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more passed through or airport only} other{{count} more passed through or airport only}}'**
+  String statsNotCounted(int count);
+
+  /// Screen reader text for one stats row, such as 'Countries: 12 visited of 195'.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {count} visited {total}'**
+  String statsRowSemanticLabel(String kind, int count, String total);
+
+  /// Note at the bottom of the stats screen saying which levels and places count.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts lived, stayed overnight and visited. Territories such as Greenland, and Washington, DC, stay on the map but are not counted.'**
+  String get statsFootnote;
+
+  /// How many places of a kind count as visited, set large.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String statsCount(int count);
 }
 
 class _AppLocalizationsDelegate

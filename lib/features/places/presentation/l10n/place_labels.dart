@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/domain/value_objects/place_kind.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
 import 'package:wherelog/l10n/l10n.dart';
 
@@ -27,6 +28,18 @@ extension MapViewLabel on MapView {
     MapView.world => l10n.mapViewWorld,
     MapView.usStates => l10n.mapViewUsStates,
     MapView.usCounties => l10n.mapViewUsCounties,
+  };
+}
+
+/// The words for a kind of place, as a stats row.
+extension PlaceKindLabel on PlaceKind {
+  /// What places of this kind are called, in the plural.
+  String pluralLabel(AppLocalizations l10n) => switch (this) {
+    PlaceKind.country => l10n.placeKindCountries,
+    PlaceKind.usState => l10n.placeKindUsStates,
+    PlaceKind.usCounty => l10n.placeKindUsCounties,
+    PlaceKind.region => l10n.placeKindRegions,
+    PlaceKind.city => l10n.placeKindCities,
   };
 }
 

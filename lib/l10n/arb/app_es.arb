@@ -59,5 +59,19 @@
   "placesMapSemanticLabel": "Mapa: {map}. Para marcar lugares con un lector de pantalla, muestra la lista.",
   "placesLoadError": "No se pudieron cargar tus lugares.",
   "placesRetry": "Reintentar",
-  "placesSaveError": "No se pudo guardar el cambio."
+  "placesSaveError": "No se pudo guardar el cambio.",
+  "statsTitle": "Estadísticas",
+  "statsOpenTooltip": "Abrir estadísticas",
+  "placeKindCountries": "Países",
+  "placeKindUsStates": "Estados de EE. UU.",
+  "placeKindUsCounties": "Condados de EE. UU.",
+  "placeKindRegions": "Regiones",
+  "placeKindCities": "Ciudades",
+  "statsOfTotal": "de {total}",
+  "statsMarked": "marcados",
+  "statsShare": "{share}",
+  "statsNotCounted": "{count, plural, =1{1 más de paso o solo en el aeropuerto} other{{count} más de paso o solo en el aeropuerto}}",
+  "statsRowSemanticLabel": "{kind}: {count} visitados {total}",
+  "statsFootnote": "Cuentan Viví allí, Pasé la noche y Visité. Los territorios como Groenlandia y Washington D. C. se quedan en el mapa, pero no cuentan.",
+  "statsCount": "{count}"
 }

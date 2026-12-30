@@ -216,4 +216,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placesSaveError => 'That change could not be saved.';
+
+  @override
+  String get statsTitle => 'Stats';
+
+  @override
+  String get statsOpenTooltip => 'Open stats';
+
+  @override
+  String get placeKindCountries => 'Countries';
+
+  @override
+  String get placeKindUsStates => 'US states';
+
+  @override
+  String get placeKindUsCounties => 'US counties';
+
+  @override
+  String get placeKindRegions => 'Regions';
+
+  @override
+  String get placeKindCities => 'Cities';
+
+  @override
+  String statsOfTotal(int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'of $totalString';
+  }
+
+  @override
+  String get statsMarked => 'marked';
+
+  @override
+  String statsShare(double share) {
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$shareString';
+  }
+
+  @override
+  String statsNotCounted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString more passed through or airport only',
+      one: '1 more passed through or airport only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsRowSemanticLabel(String kind, int count, String total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$kind: $countString visited $total';
+  }
+
+  @override
+  String get statsFootnote =>
+      'Counts lived, stayed overnight and visited. Territories such as Greenland, and Washington, DC, stay on the map but are not counted.';
+
+  @override
+  String statsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
 }
