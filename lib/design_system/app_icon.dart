@@ -55,6 +55,13 @@ abstract final class AppIcons {
     sfSymbol: 'star',
   );
 
+  /// Share.
+  static const AppIcon share = AppIcon._(
+    material: Icons.ios_share,
+    cupertino: CupertinoIcons.share,
+    sfSymbol: 'square.and.arrow.up',
+  );
+
   /// Counts and percentages.
   static const AppIcon stats = AppIcon._(
     material: Icons.bar_chart,

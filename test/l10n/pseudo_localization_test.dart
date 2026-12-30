@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:app_share/app_share.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,9 +20,11 @@ import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
 import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/print_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/milestones_view.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
+import 'package:wherelog/features/places/presentation/pages/print_view.dart';
 import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
 import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
@@ -31,6 +34,7 @@ import 'package:wherelog/theme/app_theme.dart';
 
 import '../../tool/pseudo_localizations.dart';
 import '../helpers/places_fixtures.dart';
+import '../helpers/places_maps.dart';
 import '../helpers/pseudo.dart';
 
 // The generator lives in tool/, outside this package's lib.
@@ -43,6 +47,9 @@ class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
 
 class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
     implements StatsBloc;
+
+class _MockPrintBloc extends MockBloc<PrintEvent, PrintState>
+    implements PrintBloc;
 
 class _MockMilestonesBloc extends MockBloc<MilestonesEvent, MilestonesState>
     implements MilestonesBloc;
@@ -276,6 +283,31 @@ void main() {
             BlocProvider<MilestonesBloc>.value(
               value: bloc,
               child: const MilestonesView(),
+            ),
+            scale: 2,
+            direction: direction,
+          );
+          expect(tester.takeException(), isNull, reason: 'no overflow');
+          expect(_unlocalized(tester), isEmpty);
+        });
+
+        testWidgets('PrintView', (tester) async {
+          final bloc = _MockPrintBloc();
+          whenListen(
+            bloc,
+            const Stream<PrintState>.empty(),
+            initialState: PrintState.loaded(
+              view: MapView.usStates,
+              map: bundledMap(MapView.usStates),
+              log: PlaceLog.of([recordOf(chicago, VisitLevel.lived)]),
+              shareFailure: const Some(ShareFailure.unavailable()),
+            ),
+          );
+          await _pump(
+            tester,
+            BlocProvider<PrintBloc>.value(
+              value: bloc,
+              child: const PrintView(),
             ),
             scale: 2,
             direction: direction,

@@ -9,11 +9,14 @@ import 'package:wherelog/app/app_router.dart';
 import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/di/injection.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/print_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/milestones_view.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
+import 'package:wherelog/features/places/presentation/pages/print_view.dart';
 import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
 import 'package:wherelog/features/places/presentation/routes/places_route.dart';
 import 'package:wherelog/features/places/presentation/routes/stats_route.dart';
@@ -26,6 +29,9 @@ import 'package:wherelog/theme/app_theme.dart';
 
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
     implements PlacesBloc;
+
+class _MockPrintBloc extends MockBloc<PrintEvent, PrintState>
+    implements PrintBloc;
 
 class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
     implements StatsBloc;
@@ -62,6 +68,12 @@ void main() {
         when(() => milestones.state)
             .thenReturn(const MilestonesState.loading());
         return milestones;
+      })
+      ..registerFactory<PrintBloc>(() {
+        final print = _MockPrintBloc();
+        when(() => print.state)
+            .thenReturn(const PrintState.loading(MapView.world));
+        return print;
       })
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
@@ -106,6 +118,14 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(MilestonesView), findsOneWidget);
+  });
+
+  testWidgets('the share button opens the print screen', (tester) async {
+    await pumpRouter(tester);
+    await tester.tap(find.byTooltip('Share a print'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(PrintView), findsOneWidget);
   });
 
   testWidgets('the stats button opens the stats screen', (tester) async {

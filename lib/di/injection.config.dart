@@ -11,6 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:app_core/app_core.dart' as _i130;
+import 'package:app_share/app_share.dart' as _i288;
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter/services.dart' as _i281;
 import 'package:get_it/get_it.dart' as _i174;
@@ -31,6 +32,7 @@ import 'package:wherelog/features/places/application/load_map.dart' as _i952;
 import 'package:wherelog/features/places/application/load_region_countries.dart'
     as _i166;
 import 'package:wherelog/features/places/application/mark_place.dart' as _i555;
+import 'package:wherelog/features/places/application/share_print.dart' as _i783;
 import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
     as _i729;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source.dart'
@@ -50,6 +52,8 @@ import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart'
     as _i321;
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart'
     as _i1029;
+import 'package:wherelog/features/places/presentation/bloc/print_bloc.dart'
+    as _i283;
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart'
     as _i968;
 import 'package:wherelog/features/settings/application/get_settings.dart'
@@ -104,6 +108,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    await _i288.AppSharePackageModule().init(gh);
     final placesDataModule = _$PlacesDataModule();
     final appInfoModule = _$AppInfoModule();
     final offlineModule = _$OfflineModule();
@@ -131,6 +136,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i130.SessionExpiryListener>(
       () => const _i686.NoSessionExpiryListener(),
+    );
+    gh.factory<_i783.SharePrint>(
+      () => _i783.SharePrint(gh<_i288.ShareService>()),
     );
     gh.lazySingleton<_i130.TokenRefresher>(
       () => const _i686.NoTokenRefresher(),
@@ -306,6 +314,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i555.MarkPlace>(),
         gh<_i608.ClearPlace>(),
         gh<_i166.LoadRegionCountries>(),
+      ),
+    );
+    gh.factory<_i283.PrintBloc>(
+      () => _i283.PrintBloc(
+        gh<_i952.LoadMap>(),
+        gh<_i211.GetPlaceLog>(),
+        gh<_i783.SharePrint>(),
       ),
     );
     gh.factory<_i815.SettingsBloc>(

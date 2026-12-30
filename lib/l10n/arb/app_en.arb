@@ -519,5 +519,39 @@
   "milestoneEveryCountyOfAState": "Every county in a state",
   "@milestoneEveryCountyOfAState": {
     "description": "Milestone: every county of one US state visited."
+  },
+  "printTitle": "Share a print",
+  "@printTitle": {
+    "description": "Title of the screen that previews and shares a map image."
+  },
+  "printOpenTooltip": "Share a print",
+  "@printOpenTooltip": {
+    "description": "Button on the places screen that opens the share print screen."
+  },
+  "printHeadline": "Where I've been",
+  "@printHeadline": {
+    "description": "Headline printed on the shared map image."
+  },
+  "printShare": "Share",
+  "@printShare": {
+    "description": "Button that opens the share sheet with the map image."
+  },
+  "printShareText": "Where I've been, marked in Wherelog",
+  "@printShareText": {
+    "description": "Text shared along with the map image."
+  },
+  "printShareError": "Couldn't open the share sheet. Try again.",
+  "@printShareError": {
+    "description": "Shown when sharing the map image fails."
+  },
+  "printSemanticLabel": "Print of the {map} map",
+  "@printSemanticLabel": {
+    "description": "Screen reader label for the print preview.",
+    "placeholders": {
+      "map": {
+        "type": "String",
+        "example": "World"
+      }
+    }
   }
 }

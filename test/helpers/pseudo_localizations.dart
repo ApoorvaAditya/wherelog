@@ -339,4 +339,26 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String get milestoneEveryCountyOfAState =>
       pseudoLocalize(super.milestoneEveryCountyOfAState);
+
+  @override
+  String get printTitle => pseudoLocalize(super.printTitle);
+
+  @override
+  String get printOpenTooltip => pseudoLocalize(super.printOpenTooltip);
+
+  @override
+  String get printHeadline => pseudoLocalize(super.printHeadline);
+
+  @override
+  String get printShare => pseudoLocalize(super.printShare);
+
+  @override
+  String get printShareText => pseudoLocalize(super.printShareText);
+
+  @override
+  String get printShareError => pseudoLocalize(super.printShareError);
+
+  @override
+  String printSemanticLabel(String map) =>
+      pseudoLocalize(super.printSemanticLabel(map));
 }
