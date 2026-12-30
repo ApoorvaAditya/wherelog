@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VisitRecordModel {
 
- String get id; String get place; String get level; String get source; String get updatedAt; String? get date;
+ String get id; String get place; String get level; String get source; String get updatedAt; String? get date; bool? get removed;
 /// Create a copy of VisitRecordModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $VisitRecordModelCopyWith<VisitRecordModel> get copyWith => _$VisitRecordModelCo
 @override
 bool operator ==(Object other) {
   final _this = this as VisitRecordModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitRecordModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.date, _this.date) || other.date == _this.date));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitRecordModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.removed, _this.removed) || other.removed == _this.removed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as VisitRecordModel;
-  return Object.hash(runtimeType,_this.id,_this.place,_this.level,_this.source,_this.updatedAt,_this.date);
+  return Object.hash(runtimeType,_this.id,_this.place,_this.level,_this.source,_this.updatedAt,_this.date,_this.removed);
 }
 
 @override
 String toString() {
   final _this = this as VisitRecordModel;
-  return 'VisitRecordModel(id: ${_this.id}, place: ${_this.place}, level: ${_this.level}, source: ${_this.source}, updatedAt: ${_this.updatedAt}, date: ${_this.date})';
+  return 'VisitRecordModel(id: ${_this.id}, place: ${_this.place}, level: ${_this.level}, source: ${_this.source}, updatedAt: ${_this.updatedAt}, date: ${_this.date}, removed: ${_this.removed})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $VisitRecordModelCopyWith<$Res>  {
   factory $VisitRecordModelCopyWith(VisitRecordModel value, $Res Function(VisitRecordModel) _then) = _$VisitRecordModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String place, String level, String source, String updatedAt, String? date
+ String id, String place, String level, String source, String updatedAt, String? date, bool? removed
 });
 
 
@@ -71,7 +71,7 @@ class _$VisitRecordModelCopyWithImpl<$Res>
 
 /// Create a copy of VisitRecordModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? place = null,Object? level = null,Object? source = null,Object? updatedAt = null,Object? date = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? place = null,Object? level = null,Object? source = null,Object? updatedAt = null,Object? date = freezed,Object? removed = freezed,}) {
   return _then(VisitRecordModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,8 @@ as String,level: null == level ? _self.level : level // ignore: cast_nullable_to
 as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as String,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String,date: freezed == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,removed: freezed == removed ? _self.removed : removed // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 
@@ -164,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String place,  String level,  String source,  String updatedAt,  String? date)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String place,  String level,  String source,  String updatedAt,  String? date,  bool? removed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VisitRecordModel() when $default != null:
-return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_that.date);case _:
+return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_that.date,_that.removed);case _:
   return orElse();
 
 }
@@ -185,10 +186,10 @@ return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String place,  String level,  String source,  String updatedAt,  String? date)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String place,  String level,  String source,  String updatedAt,  String? date,  bool? removed)  $default,) {final _that = this;
 switch (_that) {
 case _VisitRecordModel():
-return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_that.date);case _:
+return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_that.date,_that.removed);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +206,10 @@ return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String place,  String level,  String source,  String updatedAt,  String? date)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String place,  String level,  String source,  String updatedAt,  String? date,  bool? removed)?  $default,) {final _that = this;
 switch (_that) {
 case _VisitRecordModel() when $default != null:
-return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_that.date);case _:
+return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_that.date,_that.removed);case _:
   return null;
 
 }
@@ -220,7 +221,7 @@ return $default(_that.id,_that.place,_that.level,_that.source,_that.updatedAt,_t
 @JsonSerializable()
 
 class _VisitRecordModel extends VisitRecordModel {
-  const _VisitRecordModel({required this.id, required this.place, required this.level, required this.source, required this.updatedAt, this.date}): super._();
+  const _VisitRecordModel({required this.id, required this.place, required this.level, required this.source, required this.updatedAt, this.date, this.removed}): super._();
   factory _VisitRecordModel.fromJson(Map<String, dynamic> json) => _$VisitRecordModelFromJson(json);
 
 @override final  String id;
@@ -229,6 +230,7 @@ class _VisitRecordModel extends VisitRecordModel {
 @override final  String source;
 @override final  String updatedAt;
 @override final  String? date;
+@override final  bool? removed;
 
 /// Create a copy of VisitRecordModel
 /// with the given fields replaced by the non-null parameter values.
@@ -243,18 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitRecordModel&&(identical(other.id, id) || other.id == id)&&(identical(other.place, place) || other.place == place)&&(identical(other.level, level) || other.level == level)&&(identical(other.source, source) || other.source == source)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.date, date) || other.date == date));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitRecordModel&&(identical(other.id, id) || other.id == id)&&(identical(other.place, place) || other.place == place)&&(identical(other.level, level) || other.level == level)&&(identical(other.source, source) || other.source == source)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.date, date) || other.date == date)&&(identical(other.removed, removed) || other.removed == removed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,place,level,source,updatedAt,date);
+    return Object.hash(runtimeType,id,place,level,source,updatedAt,date,removed);
 }
 
 @override
 String toString() {
-    return 'VisitRecordModel(id: $id, place: $place, level: $level, source: $source, updatedAt: $updatedAt, date: $date)';
+    return 'VisitRecordModel(id: $id, place: $place, level: $level, source: $source, updatedAt: $updatedAt, date: $date, removed: $removed)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$VisitRecordModelCopyWith<$Res> implements $VisitRecordMod
   factory _$VisitRecordModelCopyWith(_VisitRecordModel value, $Res Function(_VisitRecordModel) _then) = __$VisitRecordModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String place, String level, String source, String updatedAt, String? date
+ String id, String place, String level, String source, String updatedAt, String? date, bool? removed
 });
 
 
@@ -282,7 +284,7 @@ class __$VisitRecordModelCopyWithImpl<$Res>
 
 /// Create a copy of VisitRecordModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? place = null,Object? level = null,Object? source = null,Object? updatedAt = null,Object? date = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? place = null,Object? level = null,Object? source = null,Object? updatedAt = null,Object? date = freezed,Object? removed = freezed,}) {
   return _then(_VisitRecordModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
@@ -290,7 +292,8 @@ as String,level: null == level ? _self.level : level // ignore: cast_nullable_to
 as String,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as String,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String,date: freezed == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,removed: freezed == removed ? _self.removed : removed // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

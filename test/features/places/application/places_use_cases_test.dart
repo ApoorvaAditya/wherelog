@@ -123,12 +123,44 @@ void main() {
   });
 
   group('ClearPlace', () {
-    test('removes the records of the place only', () async {
-      final other = recordOf(chicago, VisitLevel.lived);
-      givenRecords([other, recordOf(illinois, VisitLevel.visited, n: 2)]);
-      final result = await ClearPlace(repository)(illinois);
-      expect(saved(), [other]);
-      expect(result, right<VisitFailure, PlaceLog>(PlaceLog.of([other])));
+    test(
+      'clears the records of the place only, keeping them to sync',
+      () async {
+        final other = recordOf(chicago, VisitLevel.lived);
+        final cleared = recordOf(illinois, VisitLevel.visited, n: 2);
+        final before = recordOf(
+          france,
+          VisitLevel.visited,
+          n: 3,
+        ).copyWith(removed: true);
+        givenRecords([other, cleared, before]);
+        final result = await ClearPlace(repository, clock)(illinois);
+        expect(saved(), [
+          other,
+          cleared.copyWith(removed: true, updatedAt: clock.now()),
+          before,
+        ]);
+        expect(result, right<VisitFailure, PlaceLog>(PlaceLog.of([other])));
+      },
+    );
+
+    test('a cleared place marked again keeps its id', () async {
+      final cleared = recordOf(
+        illinois,
+        VisitLevel.visited,
+      ).copyWith(removed: true);
+      givenRecords([cleared]);
+      await MarkPlace(repository, clock, ids)(
+        MarkPlaceParams(
+          place: illinois,
+          level: VisitLevel.lived,
+          date: const None(),
+          source: VisitSource.manual,
+        ),
+      );
+      final record = saved().single;
+      expect(record.id, cleared.id);
+      expect(record.removed, isFalse);
     });
   });
 }

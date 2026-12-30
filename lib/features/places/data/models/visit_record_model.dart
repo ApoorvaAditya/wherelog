@@ -23,6 +23,7 @@ abstract class VisitRecordModel with _$VisitRecordModel {
     required String source,
     required String updatedAt,
     String? date,
+    bool? removed,
   }) = _VisitRecordModel;
 
   const new _();
@@ -35,6 +36,7 @@ abstract class VisitRecordModel with _$VisitRecordModel {
     source: sourceCode(record.source),
     updatedAt: record.updatedAt.toUtc().toIso8601String(),
     date: record.date.map((date) => date.iso).toNullable(),
+    removed: record.removed ? true : null,
   );
 
   /// Decodes a model from JSON.
@@ -88,6 +90,7 @@ abstract class VisitRecordModel with _$VisitRecordModel {
                           date: date,
                           source: source,
                           updatedAt: updatedAt,
+                          removed: removed ?? false,
                         ),
                       ),
                     ),
