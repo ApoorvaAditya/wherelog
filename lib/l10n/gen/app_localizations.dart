@@ -820,6 +820,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn this off under Places from your location.'**
   String get reviewNoticeText;
+
+  /// Settings section about syncing marks across devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get accountSection;
+
+  /// Settings row that opens the sign-in for sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync across devices'**
+  String get accountOpen;
+
+  /// Explains the sync settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep your places on all your devices.'**
+  String get accountOpenHint;
+
+  /// Title of the sign-in for sync screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get accountTitle;
+
+  /// Shown when the build has no sync server.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync isn\'t set up in this version of Wherelog, so your places stay on this device.'**
+  String get accountUnavailable;
+
+  /// Explains signing in, above the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep your places on all your devices. Everything also works without an account.'**
+  String get accountIntro;
+
+  /// Email field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// Password field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPassword;
+
+  /// Below the password field.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get accountPasswordHint;
+
+  /// Button that signs in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get accountSignIn;
+
+  /// Button that makes an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get accountSignUp;
+
+  /// Button that emails a link to choose a new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get accountForgot;
+
+  /// Who is signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String accountSignedInAs(String email);
+
+  /// Shown when the signed-in account has no email.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get accountSignedInNoEmail;
+
+  /// Explains sync when signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Your places sync whenever they change.'**
+  String get accountSyncing;
+
+  /// Button that signs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountSignOut;
+
+  /// Shown after making an account that needs a confirmed email.
+  ///
+  /// In en, this message translates to:
+  /// **'Check {email} for a link to confirm your account, then sign in.'**
+  String accountConfirmSent(String email);
+
+  /// Shown after asking for a password reset.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} has an account, a link to choose a new password is on its way.'**
+  String accountResetSent(String email);
+
+  /// Sign-in failure.
+  ///
+  /// In en, this message translates to:
+  /// **'That email and password don\'t match an account.'**
+  String get accountErrorCredentials;
+
+  /// Sign-in failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email first, using the link we sent.'**
+  String get accountErrorNotConfirmed;
+
+  /// Sign-up failure.
+  ///
+  /// In en, this message translates to:
+  /// **'That email already has an account. Try signing in.'**
+  String get accountErrorTaken;
+
+  /// Sign-up failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a longer password.'**
+  String get accountErrorWeakPassword;
+
+  /// Sign-in failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a minute, then try again.'**
+  String get accountErrorRateLimited;
+
+  /// Sign-in failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync server can\'t be reached right now. Try again later.'**
+  String get accountErrorUnavailable;
+
+  /// Any other sign-in failure.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Try again.'**
+  String get accountErrorFailed;
 }
 
 class _AppLocalizationsDelegate

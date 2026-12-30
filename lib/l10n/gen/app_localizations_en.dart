@@ -528,4 +528,93 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewNoticeText =>
       'Turn this off under Places from your location.';
+
+  @override
+  String get accountSection => 'Sync';
+
+  @override
+  String get accountOpen => 'Sync across devices';
+
+  @override
+  String get accountOpenHint =>
+      'Sign in to keep your places on all your devices.';
+
+  @override
+  String get accountTitle => 'Sync';
+
+  @override
+  String get accountUnavailable =>
+      'Sync isn\'t set up in this version of Wherelog, so your places stay on this device.';
+
+  @override
+  String get accountIntro =>
+      'Sign in to keep your places on all your devices. Everything also works without an account.';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountPasswordHint => 'At least 8 characters';
+
+  @override
+  String get accountSignIn => 'Sign in';
+
+  @override
+  String get accountSignUp => 'Create account';
+
+  @override
+  String get accountForgot => 'Forgot password';
+
+  @override
+  String accountSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get accountSignedInNoEmail => 'Signed in';
+
+  @override
+  String get accountSyncing => 'Your places sync whenever they change.';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String accountConfirmSent(String email) {
+    return 'Check $email for a link to confirm your account, then sign in.';
+  }
+
+  @override
+  String accountResetSent(String email) {
+    return 'If $email has an account, a link to choose a new password is on its way.';
+  }
+
+  @override
+  String get accountErrorCredentials =>
+      'That email and password don\'t match an account.';
+
+  @override
+  String get accountErrorNotConfirmed =>
+      'Confirm your email first, using the link we sent.';
+
+  @override
+  String get accountErrorTaken =>
+      'That email already has an account. Try signing in.';
+
+  @override
+  String get accountErrorWeakPassword => 'Choose a longer password.';
+
+  @override
+  String get accountErrorRateLimited =>
+      'Too many tries. Wait a minute, then try again.';
+
+  @override
+  String get accountErrorUnavailable =>
+      'The sync server can\'t be reached right now. Try again later.';
+
+  @override
+  String get accountErrorFailed => 'That didn\'t work. Try again.';
 }

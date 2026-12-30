@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/design_system/adaptive_segmented_control.dart';
+import 'package:wherelog/features/account/presentation/routes/account_route.dart';
 import 'package:wherelog/features/offline_data/presentation/widgets/offline_data_section.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
 import 'package:wherelog/features/settings/domain/failures/settings_failure.dart';
@@ -99,6 +100,13 @@ class _SettingsList extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+          const Divider(),
+          _SectionHeader(l10n.accountSection),
+          ListTile(
+            title: Text(l10n.accountOpen),
+            subtitle: Text(l10n.accountOpenHint),
+            onTap: () => const AccountRoute().push<void>(context),
           ),
           const Divider(),
           _SectionHeader(l10n.offlineDataSection),

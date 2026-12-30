@@ -4,6 +4,7 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wherelog/app/not_found_page.dart';
+import 'package:wherelog/features/account/presentation/routes/account_route.dart';
 import 'package:wherelog/features/places/presentation/routes/milestones_route.dart';
 import 'package:wherelog/features/places/presentation/routes/places_route.dart';
 import 'package:wherelog/features/places/presentation/routes/print_route.dart';
@@ -36,6 +37,7 @@ GoRouter createAppRouter({
     $milestonesRoute,
     $printRoute,
     $settingsRoute,
+    $accountRoute,
   ],
   errorBuilder: (_, _) => const NotFoundPage(),
   // Keeps native Liquid Glass views below sheets and dialogs pushed on top.

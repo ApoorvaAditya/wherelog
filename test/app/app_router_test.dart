@@ -8,6 +8,8 @@ import 'package:mocktail/mocktail.dart';
 import 'package:wherelog/app/app_router.dart';
 import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/di/injection.dart';
+import 'package:wherelog/features/account/presentation/bloc/account_bloc.dart';
+import 'package:wherelog/features/account/presentation/pages/account_view.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
@@ -15,6 +17,7 @@ import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart'
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/print_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/sync_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/milestones_view.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/features/places/presentation/pages/print_view.dart';
@@ -32,6 +35,9 @@ import '../helpers/detection.dart';
 
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
     implements PlacesBloc;
+
+class _MockAccountBloc extends MockBloc<AccountEvent, AccountState>
+    implements AccountBloc;
 
 class _MockPrintBloc extends MockBloc<PrintEvent, PrintState>
     implements PrintBloc;
@@ -57,6 +63,12 @@ void main() {
         .thenReturn(const SettingsState.ready(AppSettings.defaults));
     getIt
       ..registerFactory<DetectionBloc>(detectionBlocIn)
+      ..registerFactory<SyncBloc>(syncBlocIn)
+      ..registerFactory<AccountBloc>(() {
+        final account = _MockAccountBloc();
+        when(() => account.state).thenReturn(const AccountState.unavailable());
+        return account;
+      })
       ..registerFactory<PlacesBloc>(() {
         final places = _MockPlacesBloc();
         when(() => places.state).thenReturn(const PlacesState.initial());
@@ -156,6 +168,14 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(PlacesView), findsOneWidget);
+  });
+
+  testWidgets('the settings sync row opens the account screen', (tester) async {
+    await pumpRouter(tester, initialLocation: '/settings');
+    await tester.tap(find.text('Sync across devices'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(AccountView), findsOneWidget);
   });
 
   testWidgets('the settings button opens SettingsPage', (tester) async {

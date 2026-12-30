@@ -9,6 +9,7 @@ import 'package:wherelog/app/app.dart';
 import 'package:wherelog/di/injection.dart';
 import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/sync_bloc.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
 import 'package:wherelog/features/settings/domain/value_objects/theme_preference.dart';
 import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
@@ -52,6 +53,7 @@ void main() {
     settingsBloc = _MockSettingsBloc();
     getIt
       ..registerFactory<DetectionBloc>(detectionBlocIn)
+      ..registerFactory<SyncBloc>(syncBlocIn)
       ..registerFactory<PlacesBloc>(() => placesBloc)
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
@@ -73,9 +75,11 @@ void main() {
     var created = 0;
     await getIt.unregister<PlacesBloc>();
     await getIt.unregister<DetectionBloc>();
+    await getIt.unregister<SyncBloc>();
     await getIt.unregister<SessionStatus>();
     getIt
       ..registerFactory<DetectionBloc>(detectionBlocIn)
+      ..registerFactory<SyncBloc>(syncBlocIn)
       ..registerFactory<PlacesBloc>(() {
         created++;
         final bloc = _MockPlacesBloc();

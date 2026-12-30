@@ -13,6 +13,7 @@ import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
 import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/sync_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/features/places/presentation/widgets/flat_place_map.dart';
 import 'package:wherelog/features/places/presentation/widgets/globe_place_map.dart';
@@ -129,12 +130,14 @@ void main() {
     ThemeData? theme,
     Locale locale = const Locale('en'),
     DetectionBloc? detection,
+    SyncBloc? sync,
   }) async {
     whenListen(bloc, changes, initialState: state);
     await tester.pumpApp(
       withDetection(
         BlocProvider<PlacesBloc>.value(value: bloc, child: const PlacesView()),
         bloc: detection,
+        sync: sync,
       ),
       theme: theme,
       locale: locale,
@@ -471,6 +474,38 @@ void main() {
       );
       await tester.pump();
       verify(() => bloc.add(PlacesEvent.logChanged(log))).called(1);
+    });
+  });
+
+  group('sync', () {
+    testWidgets('marks that came in from another device update the map', (
+      tester,
+    ) async {
+      final log = PlaceLog.of([recordOf(illinois, VisitLevel.lived)]);
+      await pumpView(
+        tester,
+        _loaded(_states, PlaceLog.of(const [])),
+        sync: syncBlocIn(
+          idleSync,
+          Stream.value(idleSync.copyWith(signedIn: true, log: Some(log))),
+        ),
+      );
+      await tester.pump();
+      verify(() => bloc.add(PlacesEvent.logChanged(log))).called(1);
+    });
+
+    testWidgets('a mark made here starts a sync', (tester) async {
+      final sync = syncBlocIn();
+      await pumpView(
+        tester,
+        _loaded(_states, PlaceLog.of(const [])),
+        changes: Stream.value(
+          _loaded(_states, PlaceLog.of([recordOf(illinois, VisitLevel.lived)])),
+        ),
+        sync: sync,
+      );
+      await tester.pump();
+      verify(() => sync.add(const SyncEvent.requested())).called(1);
     });
   });
 

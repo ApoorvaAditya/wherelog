@@ -414,4 +414,88 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get reviewNoticeText => pseudoLocalize(super.reviewNoticeText);
+
+  @override
+  String get accountSection => pseudoLocalize(super.accountSection);
+
+  @override
+  String get accountOpen => pseudoLocalize(super.accountOpen);
+
+  @override
+  String get accountOpenHint => pseudoLocalize(super.accountOpenHint);
+
+  @override
+  String get accountTitle => pseudoLocalize(super.accountTitle);
+
+  @override
+  String get accountUnavailable => pseudoLocalize(super.accountUnavailable);
+
+  @override
+  String get accountIntro => pseudoLocalize(super.accountIntro);
+
+  @override
+  String get accountEmail => pseudoLocalize(super.accountEmail);
+
+  @override
+  String get accountPassword => pseudoLocalize(super.accountPassword);
+
+  @override
+  String get accountPasswordHint => pseudoLocalize(super.accountPasswordHint);
+
+  @override
+  String get accountSignIn => pseudoLocalize(super.accountSignIn);
+
+  @override
+  String get accountSignUp => pseudoLocalize(super.accountSignUp);
+
+  @override
+  String get accountForgot => pseudoLocalize(super.accountForgot);
+
+  @override
+  String accountSignedInAs(String email) =>
+      pseudoLocalize(super.accountSignedInAs(email));
+
+  @override
+  String get accountSignedInNoEmail =>
+      pseudoLocalize(super.accountSignedInNoEmail);
+
+  @override
+  String get accountSyncing => pseudoLocalize(super.accountSyncing);
+
+  @override
+  String get accountSignOut => pseudoLocalize(super.accountSignOut);
+
+  @override
+  String accountConfirmSent(String email) =>
+      pseudoLocalize(super.accountConfirmSent(email));
+
+  @override
+  String accountResetSent(String email) =>
+      pseudoLocalize(super.accountResetSent(email));
+
+  @override
+  String get accountErrorCredentials =>
+      pseudoLocalize(super.accountErrorCredentials);
+
+  @override
+  String get accountErrorNotConfirmed =>
+      pseudoLocalize(super.accountErrorNotConfirmed);
+
+  @override
+  String get accountErrorTaken => pseudoLocalize(super.accountErrorTaken);
+
+  @override
+  String get accountErrorWeakPassword =>
+      pseudoLocalize(super.accountErrorWeakPassword);
+
+  @override
+  String get accountErrorRateLimited =>
+      pseudoLocalize(super.accountErrorRateLimited);
+
+  @override
+  String get accountErrorUnavailable =>
+      pseudoLocalize(super.accountErrorUnavailable);
+
+  @override
+  String get accountErrorFailed => pseudoLocalize(super.accountErrorFailed);
 }
