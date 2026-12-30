@@ -382,5 +382,142 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "milestonesTitle": "Milestones",
+  "@milestonesTitle": {
+    "description": "Title of the milestones screen."
+  },
+  "milestonesOpenTooltip": "Open milestones",
+  "@milestonesOpenTooltip": {
+    "description": "Button on the stats screen that opens the milestones screen."
+  },
+  "milestonesEarnedCount": "{count} earned",
+  "@milestonesEarnedCount": {
+    "description": "How many milestones are earned, under the title.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestonesNextUp": "Next up: {milestone}, {have} of {need}",
+  "@milestonesNextUp": {
+    "description": "The milestone closest to being earned.",
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      },
+      "have": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "need": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestonesAllEarned": "Every milestone is earned.",
+  "@milestonesAllEarned": {
+    "description": "Shown when no milestone is left to earn."
+  },
+  "milestoneProgress": "{have} of {need}",
+  "@milestoneProgress": {
+    "description": "How far along a milestone is.",
+    "placeholders": {
+      "have": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "need": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneEarned": "Earned",
+  "@milestoneEarned": {
+    "description": "On a milestone that is earned."
+  },
+  "milestoneSemanticLabel": "{milestone}: {status}",
+  "@milestoneSemanticLabel": {
+    "description": "Screen reader text for one milestone, such as '10 countries: Earned'.",
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneCountries": "{count} countries",
+  "@milestoneCountries": {
+    "description": "Milestone: this many countries visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneContinents": "{count} continents",
+  "@milestoneContinents": {
+    "description": "Milestone: countries visited on this many continents.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneEveryContinent": "Every continent",
+  "@milestoneEveryContinent": {
+    "description": "Milestone: a country visited on each of the six inhabited continents."
+  },
+  "milestoneUsStates": "{count} states",
+  "@milestoneUsStates": {
+    "description": "Milestone: this many US states visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneHalfTheStates": "Half the states",
+  "@milestoneHalfTheStates": {
+    "description": "Milestone: 25 of the 50 US states visited."
+  },
+  "milestoneAllStates": "All 50 states",
+  "@milestoneAllStates": {
+    "description": "Milestone: every US state visited."
+  },
+  "milestoneGreatLakes": "Great Lakes states",
+  "@milestoneGreatLakes": {
+    "description": "Milestone: the 8 US states on the Great Lakes visited."
+  },
+  "milestoneWestCoast": "West Coast",
+  "@milestoneWestCoast": {
+    "description": "Milestone: California, Oregon and Washington visited."
+  },
+  "milestoneFourCorners": "Four Corners",
+  "@milestoneFourCorners": {
+    "description": "Milestone: Arizona, Colorado, New Mexico and Utah visited."
+  },
+  "milestoneUsCounties": "{count} counties",
+  "@milestoneUsCounties": {
+    "description": "Milestone: this many US counties visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneEveryCountyOfAState": "Every county in a state",
+  "@milestoneEveryCountyOfAState": {
+    "description": "Milestone: every county of one US state visited."
   }
 }

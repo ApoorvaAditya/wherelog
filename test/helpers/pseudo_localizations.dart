@@ -270,4 +270,73 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String placesCitiesVisitedSummary(int count) =>
       pseudoLocalize(super.placesCitiesVisitedSummary(count));
+
+  @override
+  String get milestonesTitle => pseudoLocalize(super.milestonesTitle);
+
+  @override
+  String get milestonesOpenTooltip =>
+      pseudoLocalize(super.milestonesOpenTooltip);
+
+  @override
+  String milestonesEarnedCount(int count) =>
+      pseudoLocalize(super.milestonesEarnedCount(count));
+
+  @override
+  String milestonesNextUp(String milestone, int have, int need) =>
+      pseudoLocalize(super.milestonesNextUp(milestone, have, need));
+
+  @override
+  String get milestonesAllEarned => pseudoLocalize(super.milestonesAllEarned);
+
+  @override
+  String milestoneProgress(int have, int need) =>
+      pseudoLocalize(super.milestoneProgress(have, need));
+
+  @override
+  String get milestoneEarned => pseudoLocalize(super.milestoneEarned);
+
+  @override
+  String milestoneSemanticLabel(String milestone, String status) =>
+      pseudoLocalize(super.milestoneSemanticLabel(milestone, status));
+
+  @override
+  String milestoneCountries(int count) =>
+      pseudoLocalize(super.milestoneCountries(count));
+
+  @override
+  String milestoneContinents(int count) =>
+      pseudoLocalize(super.milestoneContinents(count));
+
+  @override
+  String get milestoneEveryContinent =>
+      pseudoLocalize(super.milestoneEveryContinent);
+
+  @override
+  String milestoneUsStates(int count) =>
+      pseudoLocalize(super.milestoneUsStates(count));
+
+  @override
+  String get milestoneHalfTheStates =>
+      pseudoLocalize(super.milestoneHalfTheStates);
+
+  @override
+  String get milestoneAllStates => pseudoLocalize(super.milestoneAllStates);
+
+  @override
+  String get milestoneGreatLakes => pseudoLocalize(super.milestoneGreatLakes);
+
+  @override
+  String get milestoneWestCoast => pseudoLocalize(super.milestoneWestCoast);
+
+  @override
+  String get milestoneFourCorners => pseudoLocalize(super.milestoneFourCorners);
+
+  @override
+  String milestoneUsCounties(int count) =>
+      pseudoLocalize(super.milestoneUsCounties(count));
+
+  @override
+  String get milestoneEveryCountyOfAState =>
+      pseudoLocalize(super.milestoneEveryCountyOfAState);
 }

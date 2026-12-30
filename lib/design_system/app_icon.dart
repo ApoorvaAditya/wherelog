@@ -48,6 +48,13 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
+  /// Milestones earned.
+  static const AppIcon milestones = AppIcon._(
+    material: Icons.emoji_events_outlined,
+    cupertino: CupertinoIcons.star,
+    sfSymbol: 'star',
+  );
+
   /// Counts and percentages.
   static const AppIcon stats = AppIcon._(
     material: Icons.bar_chart,

@@ -568,6 +568,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 city visited} other{{count} cities visited}}'**
   String placesCitiesVisitedSummary(int count);
+
+  /// Title of the milestones screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestonesTitle;
+
+  /// Button on the stats screen that opens the milestones screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open milestones'**
+  String get milestonesOpenTooltip;
+
+  /// How many milestones are earned, under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} earned'**
+  String milestonesEarnedCount(int count);
+
+  /// The milestone closest to being earned.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up: {milestone}, {have} of {need}'**
+  String milestonesNextUp(String milestone, int have, int need);
+
+  /// Shown when no milestone is left to earn.
+  ///
+  /// In en, this message translates to:
+  /// **'Every milestone is earned.'**
+  String get milestonesAllEarned;
+
+  /// How far along a milestone is.
+  ///
+  /// In en, this message translates to:
+  /// **'{have} of {need}'**
+  String milestoneProgress(int have, int need);
+
+  /// On a milestone that is earned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get milestoneEarned;
+
+  /// Screen reader text for one milestone, such as '10 countries: Earned'.
+  ///
+  /// In en, this message translates to:
+  /// **'{milestone}: {status}'**
+  String milestoneSemanticLabel(String milestone, String status);
+
+  /// Milestone: this many countries visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} countries'**
+  String milestoneCountries(int count);
+
+  /// Milestone: countries visited on this many continents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} continents'**
+  String milestoneContinents(int count);
+
+  /// Milestone: a country visited on each of the six inhabited continents.
+  ///
+  /// In en, this message translates to:
+  /// **'Every continent'**
+  String get milestoneEveryContinent;
+
+  /// Milestone: this many US states visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} states'**
+  String milestoneUsStates(int count);
+
+  /// Milestone: 25 of the 50 US states visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Half the states'**
+  String get milestoneHalfTheStates;
+
+  /// Milestone: every US state visited.
+  ///
+  /// In en, this message translates to:
+  /// **'All 50 states'**
+  String get milestoneAllStates;
+
+  /// Milestone: the 8 US states on the Great Lakes visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Great Lakes states'**
+  String get milestoneGreatLakes;
+
+  /// Milestone: California, Oregon and Washington visited.
+  ///
+  /// In en, this message translates to:
+  /// **'West Coast'**
+  String get milestoneWestCoast;
+
+  /// Milestone: Arizona, Colorado, New Mexico and Utah visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Four Corners'**
+  String get milestoneFourCorners;
+
+  /// Milestone: this many US counties visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} counties'**
+  String milestoneUsCounties(int count);
+
+  /// Milestone: every county of one US state visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Every county in a state'**
+  String get milestoneEveryCountyOfAState;
 }
 
 class _AppLocalizationsDelegate

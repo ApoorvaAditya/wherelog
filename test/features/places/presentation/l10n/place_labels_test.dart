@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
 import 'package:wherelog/features/places/domain/failures/visit_failure.dart';
+import 'package:wherelog/features/places/domain/services/place_milestones.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
@@ -37,6 +38,27 @@ void main() {
     );
     expect(canada.label(l10n), 'Regions of Canada');
     expect(canada.label(AppLocalizationsEs()), 'Regiones de Canadá');
+  });
+
+  test('every milestone has a name', () {
+    expect(PlaceMilestones.goals.map((goal) => goal.label(l10n)), [
+      '10 countries',
+      '25 countries',
+      '50 countries',
+      '100 countries',
+      '3 continents',
+      'Every continent',
+      '10 states',
+      'Half the states',
+      'All 50 states',
+      'Great Lakes states',
+      'West Coast',
+      'Four Corners',
+      '100 counties',
+      '500 counties',
+      '1,000 counties',
+      'Every county in a state',
+    ]);
   });
 
   test('every map has a name', () {

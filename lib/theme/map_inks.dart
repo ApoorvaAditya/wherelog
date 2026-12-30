@@ -20,6 +20,7 @@ final class MapInks extends ThemeExtension<MapInks> {
     required this.visited,
     required this.passedThrough,
     required this.airportOnly,
+    required this.night,
     required this.borderWidth,
   });
 
@@ -33,6 +34,7 @@ final class MapInks extends ThemeExtension<MapInks> {
     visited: Color(0xFFFFA8D8),
     passedThrough: Color(0xFFFFE24A),
     airportOnly: Color(0xFFFFF1A6),
+    night: Color(0xFF0B1270),
     borderWidth: 0.6,
   );
 
@@ -60,6 +62,9 @@ final class MapInks extends ThemeExtension<MapInks> {
   /// Airport only.
   final Color airportOnly;
 
+  /// Text printed on the pink and yolk inks, such as a milestone sticker's.
+  final Color night;
+
   /// How wide the lines between places are, in logical pixels on screen.
   final double borderWidth;
 
@@ -73,6 +78,7 @@ final class MapInks extends ThemeExtension<MapInks> {
     Color? visited,
     Color? passedThrough,
     Color? airportOnly,
+    Color? night,
     double? borderWidth,
   }) => MapInks(
     paper: paper ?? this.paper,
@@ -83,6 +89,7 @@ final class MapInks extends ThemeExtension<MapInks> {
     visited: visited ?? this.visited,
     passedThrough: passedThrough ?? this.passedThrough,
     airportOnly: airportOnly ?? this.airportOnly,
+    night: night ?? this.night,
     borderWidth: borderWidth ?? this.borderWidth,
   );
 
@@ -98,6 +105,7 @@ final class MapInks extends ThemeExtension<MapInks> {
       visited: _mix(visited, other.visited, t),
       passedThrough: _mix(passedThrough, other.passedThrough, t),
       airportOnly: _mix(airportOnly, other.airportOnly, t),
+      night: _mix(night, other.night, t),
       borderWidth: lerpDouble(borderWidth, other.borderWidth, t) ?? borderWidth,
     ),
   };

@@ -31,6 +31,7 @@ void main() {
       visited: inks.lived,
       passedThrough: inks.lived,
       airportOnly: inks.lived,
+      night: inks.lived,
       lived: inks.paper,
       borderWidth: 2,
     );

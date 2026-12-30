@@ -322,4 +322,115 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get milestonesTitle => 'Logros';
+
+  @override
+  String get milestonesOpenTooltip => 'Abrir logros';
+
+  @override
+  String milestonesEarnedCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString conseguidos';
+  }
+
+  @override
+  String milestonesNextUp(String milestone, int have, int need) {
+    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String haveString = haveNumberFormat.format(have);
+    final intl.NumberFormat needNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String needString = needNumberFormat.format(need);
+
+    return 'Siguiente: $milestone, $haveString de $needString';
+  }
+
+  @override
+  String get milestonesAllEarned => 'Tienes todos los logros.';
+
+  @override
+  String milestoneProgress(int have, int need) {
+    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String haveString = haveNumberFormat.format(have);
+    final intl.NumberFormat needNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String needString = needNumberFormat.format(need);
+
+    return '$haveString de $needString';
+  }
+
+  @override
+  String get milestoneEarned => 'Conseguido';
+
+  @override
+  String milestoneSemanticLabel(String milestone, String status) {
+    return '$milestone: $status';
+  }
+
+  @override
+  String milestoneCountries(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString países';
+  }
+
+  @override
+  String milestoneContinents(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString continentes';
+  }
+
+  @override
+  String get milestoneEveryContinent => 'Todos los continentes';
+
+  @override
+  String milestoneUsStates(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString estados';
+  }
+
+  @override
+  String get milestoneHalfTheStates => 'La mitad de los estados';
+
+  @override
+  String get milestoneAllStates => 'Los 50 estados';
+
+  @override
+  String get milestoneGreatLakes => 'Estados de los Grandes Lagos';
+
+  @override
+  String get milestoneWestCoast => 'Costa oeste';
+
+  @override
+  String get milestoneFourCorners => 'Four Corners';
+
+  @override
+  String milestoneUsCounties(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString condados';
+  }
+
+  @override
+  String get milestoneEveryCountyOfAState => 'Todos los condados de un estado';
 }
