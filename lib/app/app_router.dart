@@ -4,9 +4,7 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wherelog/app/not_found_page.dart';
-import 'package:wherelog/features/counter/presentation/routes/counter_route.dart';
 import 'package:wherelog/features/places/presentation/routes/places_route.dart';
-import 'package:wherelog/features/posts/presentation/routes/posts_route.dart';
 import 'package:wherelog/features/settings/presentation/routes/settings_route.dart';
 
 /// Builds the app's router.
@@ -29,7 +27,7 @@ GoRouter createAppRouter({
   refreshListenable: refreshListenable,
   redirect: (_, state) =>
       policy.redirect(session.state, state.uri).toNullable(),
-  routes: [$placesRoute, $counterRoute, $settingsRoute, $postsRoute],
+  routes: [$placesRoute, $settingsRoute],
   errorBuilder: (_, _) => const NotFoundPage(),
   // Keeps native Liquid Glass views below sheets and dialogs pushed on top.
   observers: [CNTabBarRouteObserver()],

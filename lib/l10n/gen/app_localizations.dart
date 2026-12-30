@@ -101,72 +101,6 @@ abstract class AppLocalizations {
   /// **'Wherelog'**
   String get appTitle;
 
-  /// Title of the counter screen app bar.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter'**
-  String get counterAppBarTitle;
-
-  /// Caption shown above the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value'**
-  String get counterValueLabel;
-
-  /// The counter number, formatted for the current locale.
-  ///
-  /// In en, this message translates to:
-  /// **'{value}'**
-  String counterValue(int value);
-
-  /// Screen reader text for the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value: {value}'**
-  String counterValueSemanticLabel(int value);
-
-  /// Tooltip and screen reader label for the increase button.
-  ///
-  /// In en, this message translates to:
-  /// **'Increase counter'**
-  String get counterIncrementTooltip;
-
-  /// Tooltip and screen reader label for the decrease button.
-  ///
-  /// In en, this message translates to:
-  /// **'Decrease counter'**
-  String get counterDecrementTooltip;
-
-  /// Screen reader hint describing keyboard shortcuts on the counter screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the arrow keys or + and − to change the value'**
-  String get counterKeyboardHint;
-
-  /// Error shown when local storage fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t access saved data. Please try again.'**
-  String get counterErrorStorage;
-
-  /// Error shown when stored counter data is invalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved counter data couldn\'t be read.'**
-  String get counterErrorCorruptedData;
-
-  /// Error shown when a change would go under the minimum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go below {min}.'**
-  String counterErrorBelowMinimum(int min);
-
-  /// Error shown when a change would go over the maximum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go above {max}.'**
-  String counterErrorAboveMaximum(int max);
-
   /// Screen reader label for loading indicators.
   ///
   /// In en, this message translates to:
@@ -346,30 +280,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your saved settings couldn\'t be read, so defaults are in use.'**
   String get settingsErrorCorruptedData;
-
-  /// Title of the posts screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Posts'**
-  String get postsTitle;
-
-  /// Shown when the posts list is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'There are no posts yet.'**
-  String get postsEmpty;
-
-  /// Tooltip and screen reader label for the posts button.
-  ///
-  /// In en, this message translates to:
-  /// **'Open posts'**
-  String get postsOpenTooltip;
-
-  /// Banner above the posts list when it is a saved copy because the server could not be reached.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re offline. Showing posts saved on {date}.'**
-  String postsOfflineNotice(DateTime date);
 
   /// Section title on the settings screen for saved copies of data.
   ///

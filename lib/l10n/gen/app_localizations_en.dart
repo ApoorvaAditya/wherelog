@@ -13,68 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Wherelog';
 
   @override
-  String get counterAppBarTitle => 'Counter';
-
-  @override
-  String get counterValueLabel => 'Current value';
-
-  @override
-  String counterValue(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return '$valueString';
-  }
-
-  @override
-  String counterValueSemanticLabel(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return 'Current value: $valueString';
-  }
-
-  @override
-  String get counterIncrementTooltip => 'Increase counter';
-
-  @override
-  String get counterDecrementTooltip => 'Decrease counter';
-
-  @override
-  String get counterKeyboardHint =>
-      'Use the arrow keys or + and − to change the value';
-
-  @override
-  String get counterErrorStorage =>
-      'Couldn\'t access saved data. Please try again.';
-
-  @override
-  String get counterErrorCorruptedData =>
-      'Saved counter data couldn\'t be read.';
-
-  @override
-  String counterErrorBelowMinimum(int min) {
-    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String minString = minNumberFormat.format(min);
-
-    return 'The counter can\'t go below $minString.';
-  }
-
-  @override
-  String counterErrorAboveMaximum(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String maxString = maxNumberFormat.format(max);
-
-    return 'The counter can\'t go above $maxString.';
-  }
-
-  @override
   String get loadingSemanticLabel => 'Loading';
 
   @override
@@ -176,23 +114,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsErrorCorruptedData =>
       'Your saved settings couldn\'t be read, so defaults are in use.';
-
-  @override
-  String get postsTitle => 'Posts';
-
-  @override
-  String get postsEmpty => 'There are no posts yet.';
-
-  @override
-  String get postsOpenTooltip => 'Open posts';
-
-  @override
-  String postsOfflineNotice(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'You\'re offline. Showing posts saved on $dateString.';
-  }
 
   @override
   String get offlineDataSection => 'Offline data';

@@ -13,45 +13,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get appTitle => pseudoLocalize(super.appTitle);
 
   @override
-  String get counterAppBarTitle => pseudoLocalize(super.counterAppBarTitle);
-
-  @override
-  String get counterValueLabel => pseudoLocalize(super.counterValueLabel);
-
-  @override
-  String counterValue(int value) => pseudoLocalize(super.counterValue(value));
-
-  @override
-  String counterValueSemanticLabel(int value) =>
-      pseudoLocalize(super.counterValueSemanticLabel(value));
-
-  @override
-  String get counterIncrementTooltip =>
-      pseudoLocalize(super.counterIncrementTooltip);
-
-  @override
-  String get counterDecrementTooltip =>
-      pseudoLocalize(super.counterDecrementTooltip);
-
-  @override
-  String get counterKeyboardHint => pseudoLocalize(super.counterKeyboardHint);
-
-  @override
-  String get counterErrorStorage => pseudoLocalize(super.counterErrorStorage);
-
-  @override
-  String get counterErrorCorruptedData =>
-      pseudoLocalize(super.counterErrorCorruptedData);
-
-  @override
-  String counterErrorBelowMinimum(int min) =>
-      pseudoLocalize(super.counterErrorBelowMinimum(min));
-
-  @override
-  String counterErrorAboveMaximum(int max) =>
-      pseudoLocalize(super.counterErrorAboveMaximum(max));
-
-  @override
   String get loadingSemanticLabel => pseudoLocalize(super.loadingSemanticLabel);
 
   @override
@@ -151,19 +112,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String get settingsErrorCorruptedData =>
       pseudoLocalize(super.settingsErrorCorruptedData);
-
-  @override
-  String get postsTitle => pseudoLocalize(super.postsTitle);
-
-  @override
-  String get postsEmpty => pseudoLocalize(super.postsEmpty);
-
-  @override
-  String get postsOpenTooltip => pseudoLocalize(super.postsOpenTooltip);
-
-  @override
-  String postsOfflineNotice(DateTime date) =>
-      pseudoLocalize(super.postsOfflineNotice(date));
 
   @override
   String get offlineDataSection => pseudoLocalize(super.offlineDataSection);
