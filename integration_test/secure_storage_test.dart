@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:integration_test/integration_test.dart';
@@ -11,7 +12,10 @@ import 'package:wherelog/infrastructure/storage/flutter_secure_storage_impl.dart
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('secrets round-trip through the real keystore', (_) async {
+  testWidgets('secrets round-trip through the real keystore', (tester) async {
+    // A first frame: on desktop the test runner only counts the results of
+    // an app that has drawn one.
+    await tester.pumpWidget(const SizedBox.shrink());
     final SecureStorage storage = FlutterSecureStorageImpl.create();
     const key = 'integration_test/secret';
     addTearDown(() async {
