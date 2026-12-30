@@ -125,6 +125,15 @@ void main() {
     expect(find.byType(PostsPage), findsOneWidget);
   });
 
+  testWidgets("the counter's settings button opens SettingsPage", (
+    tester,
+  ) async {
+    await pumpRouter(tester, initialLocation: '/counter');
+    await tester.tap(find.byTooltip('Open settings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsOneWidget);
+  });
+
   testWidgets('the settings button opens SettingsPage', (tester) async {
     await pumpRouter(tester);
     await tester.tap(find.byTooltip('Open settings'));

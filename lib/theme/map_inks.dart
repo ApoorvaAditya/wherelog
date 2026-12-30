@@ -90,18 +90,18 @@ final class MapInks extends ThemeExtension<MapInks> {
   MapInks lerp(covariant MapInks? other, double t) => switch (other) {
     null => this,
     final MapInks other => MapInks(
-      paper: Color.lerp(paper, other.paper, t) ?? paper,
-      unmarked: Color.lerp(unmarked, other.unmarked, t) ?? unmarked,
-      border: Color.lerp(border, other.border, t) ?? border,
-      lived: Color.lerp(lived, other.lived, t) ?? lived,
-      stayedOvernight:
-          Color.lerp(stayedOvernight, other.stayedOvernight, t) ??
-          stayedOvernight,
-      visited: Color.lerp(visited, other.visited, t) ?? visited,
-      passedThrough:
-          Color.lerp(passedThrough, other.passedThrough, t) ?? passedThrough,
-      airportOnly: Color.lerp(airportOnly, other.airportOnly, t) ?? airportOnly,
+      paper: _mix(paper, other.paper, t),
+      unmarked: _mix(unmarked, other.unmarked, t),
+      border: _mix(border, other.border, t),
+      lived: _mix(lived, other.lived, t),
+      stayedOvernight: _mix(stayedOvernight, other.stayedOvernight, t),
+      visited: _mix(visited, other.visited, t),
+      passedThrough: _mix(passedThrough, other.passedThrough, t),
+      airportOnly: _mix(airportOnly, other.airportOnly, t),
       borderWidth: lerpDouble(borderWidth, other.borderWidth, t) ?? borderWidth,
     ),
   };
 }
+
+/// [a] mixed toward [b] by [t].
+Color _mix(Color a, Color b, double t) => Color.lerp(a, b, t) ?? a;
