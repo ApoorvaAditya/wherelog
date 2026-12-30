@@ -12,6 +12,7 @@ import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/sync_bloc.dart';
 import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
 import 'package:wherelog/features/places/presentation/l10n/places_failure_message.dart';
 import 'package:wherelog/features/places/presentation/routes/print_route.dart';
@@ -80,14 +81,38 @@ class PlacesView extends HookWidget {
         ],
       ),
       body: SafeArea(
-        child: BlocListener<DetectionBloc, DetectionState>(
-          listenWhen: (before, after) =>
-              _logOf(after).isSome() && _logOf(before) != _logOf(after),
-          listener: (context, state) {
-            if (state case DetectionReady(log: Some(value: final log))) {
-              context.read<PlacesBloc>().add(PlacesEvent.logChanged(log));
-            }
-          },
+        child: MultiBlocListener(
+          listeners: [
+            BlocListener<DetectionBloc, DetectionState>(
+              listenWhen: (before, after) =>
+                  _logOf(after).isSome() && _logOf(before) != _logOf(after),
+              listener: (context, state) {
+                if (state case DetectionReady(log: Some(value: final log))) {
+                  context.read<PlacesBloc>().add(PlacesEvent.logChanged(log));
+                }
+              },
+            ),
+            // Marks that came in from another device.
+            BlocListener<SyncBloc, SyncState>(
+              listenWhen: (before, after) =>
+                  after.log.isSome() && before.log != after.log,
+              listener: (context, state) {
+                if (state.log case Some(value: final log)) {
+                  context.read<PlacesBloc>().add(PlacesEvent.logChanged(log));
+                }
+              },
+            ),
+            // Marks changed here.
+            BlocListener<PlacesBloc, PlacesState>(
+              listenWhen: (before, after) => switch ((before, after)) {
+                (PlacesLoaded(log: final was), PlacesLoaded(:final log)) =>
+                  was != log,
+                _ => false,
+              },
+              listener: (context, _) =>
+                  context.read<SyncBloc>().add(const SyncEvent.requested()),
+            ),
+          ],
           child: BlocConsumer<PlacesBloc, PlacesState>(
             listenWhen: (before, after) => switch ((before, after)) {
               (_, PlacesLoaded(saveFailure: Some())) => before != after,

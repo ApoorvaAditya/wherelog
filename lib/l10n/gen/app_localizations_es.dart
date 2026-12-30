@@ -526,4 +526,94 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reviewNoticeText => 'Desactívalo en Lugares según tu ubicación.';
+
+  @override
+  String get accountSection => 'Sincronización';
+
+  @override
+  String get accountOpen => 'Sincronizar entre dispositivos';
+
+  @override
+  String get accountOpenHint =>
+      'Inicia sesión para tener tus lugares en todos tus dispositivos.';
+
+  @override
+  String get accountTitle => 'Sincronización';
+
+  @override
+  String get accountUnavailable =>
+      'La sincronización no está configurada en esta versión de Wherelog, así que tus lugares se quedan en este dispositivo.';
+
+  @override
+  String get accountIntro =>
+      'Inicia sesión para tener tus lugares en todos tus dispositivos. Todo funciona también sin cuenta.';
+
+  @override
+  String get accountEmail => 'Correo electrónico';
+
+  @override
+  String get accountPassword => 'Contraseña';
+
+  @override
+  String get accountPasswordHint => 'Al menos 8 caracteres';
+
+  @override
+  String get accountSignIn => 'Iniciar sesión';
+
+  @override
+  String get accountSignUp => 'Crear cuenta';
+
+  @override
+  String get accountForgot => 'Olvidé la contraseña';
+
+  @override
+  String accountSignedInAs(String email) {
+    return 'Sesión iniciada como $email';
+  }
+
+  @override
+  String get accountSignedInNoEmail => 'Sesión iniciada';
+
+  @override
+  String get accountSyncing =>
+      'Tus lugares se sincronizan cada vez que cambian.';
+
+  @override
+  String get accountSignOut => 'Cerrar sesión';
+
+  @override
+  String accountConfirmSent(String email) {
+    return 'Revisa $email: te enviamos un enlace para confirmar tu cuenta. Después inicia sesión.';
+  }
+
+  @override
+  String accountResetSent(String email) {
+    return 'Si $email tiene una cuenta, te enviamos un enlace para elegir una contraseña nueva.';
+  }
+
+  @override
+  String get accountErrorCredentials =>
+      'Ese correo y esa contraseña no coinciden con ninguna cuenta.';
+
+  @override
+  String get accountErrorNotConfirmed =>
+      'Confirma primero tu correo con el enlace que te enviamos.';
+
+  @override
+  String get accountErrorTaken =>
+      'Ese correo ya tiene una cuenta. Prueba a iniciar sesión.';
+
+  @override
+  String get accountErrorWeakPassword => 'Elige una contraseña más larga.';
+
+  @override
+  String get accountErrorRateLimited =>
+      'Demasiados intentos. Espera un minuto y vuelve a intentarlo.';
+
+  @override
+  String get accountErrorUnavailable =>
+      'No se puede conectar con el servidor ahora. Inténtalo más tarde.';
+
+  @override
+  String get accountErrorFailed => 'No funcionó. Inténtalo de nuevo.';
 }

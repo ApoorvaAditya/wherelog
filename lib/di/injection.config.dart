@@ -18,6 +18,8 @@ import 'package:flutter/services.dart' as _i281;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:wherelog/config/app_config.dart' as _i784;
+import 'package:wherelog/features/account/presentation/bloc/account_bloc.dart'
+    as _i114;
 import 'package:wherelog/features/offline_data/application/clear_offline_data.dart'
     as _i655;
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart'
@@ -76,6 +78,8 @@ import 'package:wherelog/features/places/presentation/bloc/print_bloc.dart'
     as _i283;
 import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart'
     as _i968;
+import 'package:wherelog/features/places/presentation/bloc/sync_bloc.dart'
+    as _i671;
 import 'package:wherelog/features/settings/application/get_settings.dart'
     as _i845;
 import 'package:wherelog/features/settings/application/update_locale_preference.dart'
@@ -393,6 +397,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i166.LoadRegionCountries>(),
       ),
     );
+    gh.factory<_i114.AccountBloc>(
+      () => _i114.AccountBloc(gh<_i267.AuthService>(), gh<_i784.AppConfig>()),
+    );
     gh.factory<_i283.PrintBloc>(
       () => _i283.PrintBloc(
         gh<_i952.LoadMap>(),
@@ -428,6 +435,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i843.ConfirmDetectedPlace>(),
         gh<_i843.DismissDetectedPlace>(),
       ),
+    );
+    gh.factory<_i671.SyncBloc>(
+      () => _i671.SyncBloc(gh<_i914.SyncVisits>(), gh<_i267.AuthService>()),
     );
     return this;
   }

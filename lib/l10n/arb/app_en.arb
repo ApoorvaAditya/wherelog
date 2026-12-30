@@ -644,5 +644,123 @@
   "reviewNoticeText": "Turn this off under Places from your location.",
   "@reviewNoticeText": {
     "description": "Text of the Android notification shown while places are found in the background."
+  },
+  "accountSection": "Sync",
+  "@accountSection": {
+    "description": "Settings section about syncing marks across devices."
+  },
+  "accountOpen": "Sync across devices",
+  "@accountOpen": {
+    "description": "Settings row that opens the sign-in for sync."
+  },
+  "accountOpenHint": "Sign in to keep your places on all your devices.",
+  "@accountOpenHint": {
+    "description": "Explains the sync settings row."
+  },
+  "accountTitle": "Sync",
+  "@accountTitle": {
+    "description": "Title of the sign-in for sync screen."
+  },
+  "accountUnavailable": "Sync isn't set up in this version of Wherelog, so your places stay on this device.",
+  "@accountUnavailable": {
+    "description": "Shown when the build has no sync server."
+  },
+  "accountIntro": "Sign in to keep your places on all your devices. Everything also works without an account.",
+  "@accountIntro": {
+    "description": "Explains signing in, above the form."
+  },
+  "accountEmail": "Email",
+  "@accountEmail": {
+    "description": "Email field label."
+  },
+  "accountPassword": "Password",
+  "@accountPassword": {
+    "description": "Password field label."
+  },
+  "accountPasswordHint": "At least 8 characters",
+  "@accountPasswordHint": {
+    "description": "Below the password field."
+  },
+  "accountSignIn": "Sign in",
+  "@accountSignIn": {
+    "description": "Button that signs in."
+  },
+  "accountSignUp": "Create account",
+  "@accountSignUp": {
+    "description": "Button that makes an account."
+  },
+  "accountForgot": "Forgot password",
+  "@accountForgot": {
+    "description": "Button that emails a link to choose a new password."
+  },
+  "accountSignedInAs": "Signed in as {email}",
+  "@accountSignedInAs": {
+    "description": "Who is signed in.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "apoorva@example.com"
+      }
+    }
+  },
+  "accountSignedInNoEmail": "Signed in",
+  "@accountSignedInNoEmail": {
+    "description": "Shown when the signed-in account has no email."
+  },
+  "accountSyncing": "Your places sync whenever they change.",
+  "@accountSyncing": {
+    "description": "Explains sync when signed in."
+  },
+  "accountSignOut": "Sign out",
+  "@accountSignOut": {
+    "description": "Button that signs out."
+  },
+  "accountConfirmSent": "Check {email} for a link to confirm your account, then sign in.",
+  "@accountConfirmSent": {
+    "description": "Shown after making an account that needs a confirmed email.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "apoorva@example.com"
+      }
+    }
+  },
+  "accountResetSent": "If {email} has an account, a link to choose a new password is on its way.",
+  "@accountResetSent": {
+    "description": "Shown after asking for a password reset.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "apoorva@example.com"
+      }
+    }
+  },
+  "accountErrorCredentials": "That email and password don't match an account.",
+  "@accountErrorCredentials": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorNotConfirmed": "Confirm your email first, using the link we sent.",
+  "@accountErrorNotConfirmed": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorTaken": "That email already has an account. Try signing in.",
+  "@accountErrorTaken": {
+    "description": "Sign-up failure."
+  },
+  "accountErrorWeakPassword": "Choose a longer password.",
+  "@accountErrorWeakPassword": {
+    "description": "Sign-up failure."
+  },
+  "accountErrorRateLimited": "Too many tries. Wait a minute, then try again.",
+  "@accountErrorRateLimited": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorUnavailable": "The sync server can't be reached right now. Try again later.",
+  "@accountErrorUnavailable": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorFailed": "That didn't work. Try again.",
+  "@accountErrorFailed": {
+    "description": "Any other sign-in failure."
   }
 }

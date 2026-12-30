@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:app_auth/app_auth.dart';
 import 'package:app_share/app_share.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +9,8 @@ import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/design_system/adaptive_buttons.dart';
+import 'package:wherelog/features/account/presentation/bloc/account_bloc.dart';
+import 'package:wherelog/features/account/presentation/pages/account_view.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
@@ -51,6 +54,9 @@ class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
 
 class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
     implements StatsBloc;
+
+class _MockAccountBloc extends MockBloc<AccountEvent, AccountState>
+    implements AccountBloc;
 
 class _MockPrintBloc extends MockBloc<PrintEvent, PrintState>
     implements PrintBloc;
@@ -314,6 +320,35 @@ void main() {
             BlocProvider<PrintBloc>.value(
               value: bloc,
               child: const PrintView(),
+            ),
+            scale: 2,
+            direction: direction,
+          );
+          expect(tester.takeException(), isNull, reason: 'no overflow');
+          expect(_unlocalized(tester), isEmpty);
+        });
+
+        testWidgets('AccountView', (tester) async {
+          final bloc = _MockAccountBloc();
+          whenListen(
+            bloc,
+            const Stream<AccountState>.empty(),
+            initialState: AccountState.signedOut(
+              busy: true,
+              failure: const Some(AuthFailure.rateLimited()),
+              notice: Some(
+                AccountNotice.resetSent(
+                  AuthEmail.create('a@example.com')
+                      .getOrElse((f) => fail('$f')),
+                ),
+              ),
+            ),
+          );
+          await _pump(
+            tester,
+            BlocProvider<AccountBloc>.value(
+              value: bloc,
+              child: const AccountView(),
             ),
             scale: 2,
             direction: direction,
