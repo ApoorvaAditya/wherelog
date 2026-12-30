@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/config/config_failure.dart';
+import 'package:wherelog/config/app_config.dart';
+import 'package:wherelog/config/config_failure.dart';
 
 import '../helpers/fixtures.dart';
 

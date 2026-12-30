@@ -10,7 +10,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Plantilla DDD';
+  String get appTitle => 'Wherelog';
 
   @override
   String get counterAppBarTitle => 'Contador';

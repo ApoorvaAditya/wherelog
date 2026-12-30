@@ -2,5 +2,5 @@
 #include "Generated.xcconfig"
 
 ASSET_PREFIX=development
-BUNDLE_NAME=Template Dev
-BUNDLE_DISPLAY_NAME=Template Dev
+BUNDLE_NAME=Wherelog Dev
+BUNDLE_DISPLAY_NAME=Wherelog Dev

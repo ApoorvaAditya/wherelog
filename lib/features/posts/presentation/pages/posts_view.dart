@@ -2,12 +2,12 @@ import 'package:app_core/app_core.dart';
 import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/presentation/bloc/posts_bloc.dart';
-import 'package:template/features/posts/presentation/l10n/posts_failure_message.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wherelog/design_system/adaptive_buttons.dart';
+import 'package:wherelog/features/posts/domain/entities/post.dart';
+import 'package:wherelog/features/posts/presentation/bloc/posts_bloc.dart';
+import 'package:wherelog/features/posts/presentation/l10n/posts_failure_message.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/theme_context.dart';
 
 /// Posts screen UI. Expects a [PostsBloc] above it.
 class PostsView extends StatelessWidget {
