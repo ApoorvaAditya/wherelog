@@ -12,7 +12,7 @@ import 'package:app_update/src/update_policy.dart' as _i402;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppUpdatePackageModule extends _i526.MicroPackageModule {
-  // initializes the registration of main-scope dependencies inside of GetIt
+// initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) async {
     final updateModule = _$UpdateModule();
@@ -21,8 +21,7 @@ class AppUpdatePackageModule extends _i526.MicroPackageModule {
       preResolve: true,
     );
     gh.lazySingleton<_i1013.UpdateChecker>(
-      () => updateModule.updateChecker(gh<_i1013.UpgraderUpdateChecker>()),
-    );
+        () => updateModule.updateChecker(gh<_i1013.UpgraderUpdateChecker>()));
   }
 }
 

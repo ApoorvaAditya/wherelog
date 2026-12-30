@@ -23,6 +23,8 @@ import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bl
 import 'package:wherelog/features/places/application/clear_place.dart' as _i608;
 import 'package:wherelog/features/places/application/get_place_log.dart'
     as _i211;
+import 'package:wherelog/features/places/application/get_place_stats.dart'
+    as _i917;
 import 'package:wherelog/features/places/application/load_map.dart' as _i952;
 import 'package:wherelog/features/places/application/mark_place.dart' as _i555;
 import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
@@ -42,6 +44,8 @@ import 'package:wherelog/features/places/domain/repositories/i_visit_repository.
     as _i611;
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart'
     as _i1029;
+import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart'
+    as _i968;
 import 'package:wherelog/features/settings/application/get_settings.dart'
     as _i845;
 import 'package:wherelog/features/settings/application/update_locale_preference.dart'
@@ -218,6 +222,9 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       instanceName: 'user_data_eraser',
     );
+    gh.factory<_i917.GetPlaceStats>(
+      () => _i917.GetPlaceStats(gh<_i211.GetPlaceLog>()),
+    );
     gh.lazySingleton<_i863.IMapRepository>(
       () => _i345.MapRepositoryImpl(
         gh<_i729.MapAssetSource>(),
@@ -273,6 +280,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
       dispose: (i) => i.dispose(),
+    );
+    gh.factory<_i968.StatsBloc>(
+      () => _i968.StatsBloc(gh<_i917.GetPlaceStats>()),
     );
     gh.factory<_i1029.PlacesBloc>(
       () => _i1029.PlacesBloc(

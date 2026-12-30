@@ -259,5 +259,97 @@
   "placesSaveError": "That change could not be saved.",
   "@placesSaveError": {
     "description": "Shown when marking or clearing a place failed."
+  },
+  "statsTitle": "Stats",
+  "@statsTitle": {
+    "description": "Title of the stats screen."
+  },
+  "statsOpenTooltip": "Open stats",
+  "@statsOpenTooltip": {
+    "description": "Button on the places screen that opens the stats screen."
+  },
+  "placeKindCountries": "Countries",
+  "@placeKindCountries": {
+    "description": "Stats row for countries."
+  },
+  "placeKindUsStates": "US states",
+  "@placeKindUsStates": {
+    "description": "Stats row for the 50 US states."
+  },
+  "placeKindUsCounties": "US counties",
+  "@placeKindUsCounties": {
+    "description": "Stats row for US counties."
+  },
+  "placeKindRegions": "Regions",
+  "@placeKindRegions": {
+    "description": "Stats row for first-level regions of countries other than the US, such as Ontario."
+  },
+  "placeKindCities": "Cities",
+  "@placeKindCities": {
+    "description": "Stats row for cities and towns."
+  },
+  "statsOfTotal": "of {total}",
+  "@statsOfTotal": {
+    "description": "Next to a count of visited places: how many there are in all.",
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMarked": "marked",
+  "@statsMarked": {
+    "description": "Next to a count of visited places when there is no total, such as cities."
+  },
+  "statsShare": "{share}",
+  "@statsShare": {
+    "description": "The share of places visited, as a percentage.",
+    "placeholders": {
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "statsNotCounted": "{count, plural, =1{1 more passed through or airport only} other{{count} more passed through or airport only}}",
+  "@statsNotCounted": {
+    "description": "Under a stats row: places saved at levels that do not count as visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsRowSemanticLabel": "{kind}: {count} visited {total}",
+  "@statsRowSemanticLabel": {
+    "description": "Screen reader text for one stats row, such as 'Countries: 12 visited of 195'.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "statsFootnote": "Counts lived, stayed overnight and visited. Territories such as Greenland, and Washington, DC, stay on the map but are not counted.",
+  "@statsFootnote": {
+    "description": "Note at the bottom of the stats screen saying which levels and places count."
+  },
+  "statsCount": "{count}",
+  "@statsCount": {
+    "description": "How many places of a kind count as visited, set large.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

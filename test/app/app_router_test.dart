@@ -10,8 +10,11 @@ import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/di/injection.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
+import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
 import 'package:wherelog/features/places/presentation/routes/places_route.dart';
+import 'package:wherelog/features/places/presentation/routes/stats_route.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
 import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wherelog/features/settings/presentation/pages/settings_page.dart';
@@ -21,6 +24,9 @@ import 'package:wherelog/theme/app_theme.dart';
 
 class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
     implements PlacesBloc;
+
+class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
+    implements StatsBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -40,6 +46,11 @@ void main() {
         final places = _MockPlacesBloc();
         when(() => places.state).thenReturn(const PlacesState.initial());
         return places;
+      })
+      ..registerFactory<StatsBloc>(() {
+        final stats = _MockStatsBloc();
+        when(() => stats.state).thenReturn(const StatsState.loading());
+        return stats;
       })
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
@@ -71,8 +82,17 @@ void main() {
     );
   }
 
-  test('the places screen is at the root', () {
+  test('the places screen is at the root, stats below it', () {
     expect(const PlacesRoute().location, '/');
+    expect(const StatsRoute().location, '/stats');
+  });
+
+  testWidgets('the stats button opens the stats screen', (tester) async {
+    await pumpRouter(tester);
+    await tester.tap(find.byTooltip('Open stats'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(StatsView), findsOneWidget);
   });
 
   testWidgets('starts on the places screen', (tester) async {

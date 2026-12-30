@@ -209,4 +209,48 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get placesSaveError => pseudoLocalize(super.placesSaveError);
+
+  @override
+  String get statsTitle => pseudoLocalize(super.statsTitle);
+
+  @override
+  String get statsOpenTooltip => pseudoLocalize(super.statsOpenTooltip);
+
+  @override
+  String get placeKindCountries => pseudoLocalize(super.placeKindCountries);
+
+  @override
+  String get placeKindUsStates => pseudoLocalize(super.placeKindUsStates);
+
+  @override
+  String get placeKindUsCounties => pseudoLocalize(super.placeKindUsCounties);
+
+  @override
+  String get placeKindRegions => pseudoLocalize(super.placeKindRegions);
+
+  @override
+  String get placeKindCities => pseudoLocalize(super.placeKindCities);
+
+  @override
+  String statsOfTotal(int total) => pseudoLocalize(super.statsOfTotal(total));
+
+  @override
+  String get statsMarked => pseudoLocalize(super.statsMarked);
+
+  @override
+  String statsShare(double share) => pseudoLocalize(super.statsShare(share));
+
+  @override
+  String statsNotCounted(int count) =>
+      pseudoLocalize(super.statsNotCounted(count));
+
+  @override
+  String statsRowSemanticLabel(String kind, int count, String total) =>
+      pseudoLocalize(super.statsRowSemanticLabel(kind, count, total));
+
+  @override
+  String get statsFootnote => pseudoLocalize(super.statsFootnote);
+
+  @override
+  String statsCount(int count) => pseudoLocalize(super.statsCount(count));
 }

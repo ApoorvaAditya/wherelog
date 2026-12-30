@@ -17,7 +17,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
 
 class AppSupabasePackageModule extends _i526.MicroPackageModule {
-  // initializes the registration of main-scope dependencies inside of GetIt
+// initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) async {
     final supabaseClientModule = _$SupabaseClientModule();
@@ -30,11 +30,9 @@ class AppSupabasePackageModule extends _i526.MicroPackageModule {
       preResolve: true,
     );
     gh.lazySingleton<_i454.PostgrestClient>(
-      () => supabaseClientModule.postgrest(gh<_i267.AuthService>()),
-    );
+        () => supabaseClientModule.postgrest(gh<_i267.AuthService>()));
     gh.lazySingleton<_i568.PushTokenRegistrar>(
-      () => _i750.SupabasePushTokenRegistrar(gh<_i454.PostgrestClient>()),
-    );
+        () => _i750.SupabasePushTokenRegistrar(gh<_i454.PostgrestClient>()));
   }
 }
 
