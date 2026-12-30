@@ -14,6 +14,7 @@ _VisitRecordModel _$VisitRecordModelFromJson(Map<String, dynamic> json) =>
       source: json['source'] as String,
       updatedAt: json['updatedAt'] as String,
       date: json['date'] as String?,
+      removed: json['removed'] as bool?,
     );
 
 Map<String, dynamic> _$VisitRecordModelToJson(_VisitRecordModel instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$VisitRecordModelToJson(_VisitRecordModel instance) =>
       'source': instance.source,
       'updatedAt': instance.updatedAt,
       'date': instance.date,
+      'removed': instance.removed,
     };

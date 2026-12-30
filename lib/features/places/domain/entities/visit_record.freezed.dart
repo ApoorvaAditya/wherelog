@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 mixin _$VisitRecord {
 
  UniqueId get id; PlaceRef get place; VisitLevel get level; Option<CalendarDate> get date; VisitSource get source;/// When the record last changed, for "latest edit wins" sync.
- DateTime get updatedAt;
+ DateTime get updatedAt;/// The mark was cleared. Kept, rather than deleted, so that a clear
+/// syncs to other devices like any other edit.
+ bool get removed;
 /// Create a copy of VisitRecord
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +30,20 @@ $VisitRecordCopyWith<VisitRecord> get copyWith => _$VisitRecordCopyWithImpl<Visi
 @override
 bool operator ==(Object other) {
   final _this = this as VisitRecord;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitRecord&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitRecord&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.removed, _this.removed) || other.removed == _this.removed));
 }
 
 
 @override
 int get hashCode {
   final _this = this as VisitRecord;
-  return Object.hash(runtimeType,_this.id,_this.place,_this.level,_this.date,_this.source,_this.updatedAt);
+  return Object.hash(runtimeType,_this.id,_this.place,_this.level,_this.date,_this.source,_this.updatedAt,_this.removed);
 }
 
 @override
 String toString() {
   final _this = this as VisitRecord;
-  return 'VisitRecord(id: ${_this.id}, place: ${_this.place}, level: ${_this.level}, date: ${_this.date}, source: ${_this.source}, updatedAt: ${_this.updatedAt})';
+  return 'VisitRecord(id: ${_this.id}, place: ${_this.place}, level: ${_this.level}, date: ${_this.date}, source: ${_this.source}, updatedAt: ${_this.updatedAt}, removed: ${_this.removed})';
 }
 
 
@@ -52,7 +54,7 @@ abstract mixin class $VisitRecordCopyWith<$Res>  {
   factory $VisitRecordCopyWith(VisitRecord value, $Res Function(VisitRecord) _then) = _$VisitRecordCopyWithImpl;
 @useResult
 $Res call({
- UniqueId id, PlaceRef place, VisitLevel level, Option<CalendarDate> date, VisitSource source, DateTime updatedAt
+ UniqueId id, PlaceRef place, VisitLevel level, Option<CalendarDate> date, VisitSource source, DateTime updatedAt, bool removed
 });
 
 
@@ -69,7 +71,7 @@ class _$VisitRecordCopyWithImpl<$Res>
 
 /// Create a copy of VisitRecord
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? place = null,Object? level = null,Object? date = null,Object? source = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? place = null,Object? level = null,Object? date = null,Object? source = null,Object? updatedAt = null,Object? removed = null,}) {
   return _then(VisitRecord(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UniqueId,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
@@ -77,7 +79,8 @@ as PlaceRef,level: null == level ? _self.level : level // ignore: cast_nullable_
 as VisitLevel,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as Option<CalendarDate>,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as VisitSource,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,removed: null == removed ? _self.removed : removed // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of VisitRecord
@@ -171,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UniqueId id,  PlaceRef place,  VisitLevel level,  Option<CalendarDate> date,  VisitSource source,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UniqueId id,  PlaceRef place,  VisitLevel level,  Option<CalendarDate> date,  VisitSource source,  DateTime updatedAt,  bool removed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VisitRecord() when $default != null:
-return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.updatedAt);case _:
+return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.updatedAt,_that.removed);case _:
   return orElse();
 
 }
@@ -192,10 +195,10 @@ return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.u
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UniqueId id,  PlaceRef place,  VisitLevel level,  Option<CalendarDate> date,  VisitSource source,  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UniqueId id,  PlaceRef place,  VisitLevel level,  Option<CalendarDate> date,  VisitSource source,  DateTime updatedAt,  bool removed)  $default,) {final _that = this;
 switch (_that) {
 case _VisitRecord():
-return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.updatedAt);case _:
+return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.updatedAt,_that.removed);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +215,10 @@ return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.u
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UniqueId id,  PlaceRef place,  VisitLevel level,  Option<CalendarDate> date,  VisitSource source,  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UniqueId id,  PlaceRef place,  VisitLevel level,  Option<CalendarDate> date,  VisitSource source,  DateTime updatedAt,  bool removed)?  $default,) {final _that = this;
 switch (_that) {
 case _VisitRecord() when $default != null:
-return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.updatedAt);case _:
+return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.updatedAt,_that.removed);case _:
   return null;
 
 }
@@ -227,7 +230,7 @@ return $default(_that.id,_that.place,_that.level,_that.date,_that.source,_that.u
 
 
 class _VisitRecord implements VisitRecord {
-  const _VisitRecord({required this.id, required this.place, required this.level, required this.date, required this.source, required this.updatedAt});
+  const _VisitRecord({required this.id, required this.place, required this.level, required this.date, required this.source, required this.updatedAt, this.removed = false});
   
 
 @override final  UniqueId id;
@@ -237,6 +240,9 @@ class _VisitRecord implements VisitRecord {
 @override final  VisitSource source;
 /// When the record last changed, for "latest edit wins" sync.
 @override final  DateTime updatedAt;
+/// The mark was cleared. Kept, rather than deleted, so that a clear
+/// syncs to other devices like any other edit.
+@override@JsonKey() final  bool removed;
 
 /// Create a copy of VisitRecord
 /// with the given fields replaced by the non-null parameter values.
@@ -248,18 +254,18 @@ _$VisitRecordCopyWith<_VisitRecord> get copyWith => __$VisitRecordCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitRecord&&(identical(other.id, id) || other.id == id)&&(identical(other.place, place) || other.place == place)&&(identical(other.level, level) || other.level == level)&&(identical(other.date, date) || other.date == date)&&(identical(other.source, source) || other.source == source)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitRecord&&(identical(other.id, id) || other.id == id)&&(identical(other.place, place) || other.place == place)&&(identical(other.level, level) || other.level == level)&&(identical(other.date, date) || other.date == date)&&(identical(other.source, source) || other.source == source)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.removed, removed) || other.removed == removed));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,place,level,date,source,updatedAt);
+    return Object.hash(runtimeType,id,place,level,date,source,updatedAt,removed);
 }
 
 @override
 String toString() {
-    return 'VisitRecord(id: $id, place: $place, level: $level, date: $date, source: $source, updatedAt: $updatedAt)';
+    return 'VisitRecord(id: $id, place: $place, level: $level, date: $date, source: $source, updatedAt: $updatedAt, removed: $removed)';
 }
 
 
@@ -270,7 +276,7 @@ abstract mixin class _$VisitRecordCopyWith<$Res> implements $VisitRecordCopyWith
   factory _$VisitRecordCopyWith(_VisitRecord value, $Res Function(_VisitRecord) _then) = __$VisitRecordCopyWithImpl;
 @override @useResult
 $Res call({
- UniqueId id, PlaceRef place, VisitLevel level, Option<CalendarDate> date, VisitSource source, DateTime updatedAt
+ UniqueId id, PlaceRef place, VisitLevel level, Option<CalendarDate> date, VisitSource source, DateTime updatedAt, bool removed
 });
 
 
@@ -287,7 +293,7 @@ class __$VisitRecordCopyWithImpl<$Res>
 
 /// Create a copy of VisitRecord
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? place = null,Object? level = null,Object? date = null,Object? source = null,Object? updatedAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? place = null,Object? level = null,Object? date = null,Object? source = null,Object? updatedAt = null,Object? removed = null,}) {
   return _then(_VisitRecord(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as UniqueId,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
@@ -295,7 +301,8 @@ as PlaceRef,level: null == level ? _self.level : level // ignore: cast_nullable_
 as VisitLevel,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as Option<CalendarDate>,source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as VisitSource,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,removed: null == removed ? _self.removed : removed // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

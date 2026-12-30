@@ -38,7 +38,7 @@ abstract class PlaceLog with _$PlaceLog {
       final VisitLevel current => current.max(to),
       null => to,
     };
-    for (final record in records) {
+    for (final record in records.where((record) => !record.removed)) {
       raise(own, record.place, record.level);
       for (final ancestor in record.place.ancestors) {
         raise(rolledUp, ancestor, record.level);

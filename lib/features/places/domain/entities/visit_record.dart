@@ -31,5 +31,9 @@ abstract class VisitRecord with _$VisitRecord {
 
     /// When the record last changed, for "latest edit wins" sync.
     required DateTime updatedAt,
+
+    /// The mark was cleared. Kept, rather than deleted, so that a clear
+    /// syncs to other devices like any other edit.
+    @Default(false) bool removed,
   }) = _VisitRecord;
 }

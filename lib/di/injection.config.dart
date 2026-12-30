@@ -39,10 +39,13 @@ import 'package:wherelog/features/places/application/locate_place.dart'
     as _i1073;
 import 'package:wherelog/features/places/application/mark_place.dart' as _i555;
 import 'package:wherelog/features/places/application/share_print.dart' as _i783;
+import 'package:wherelog/features/places/application/sync_visits.dart' as _i914;
 import 'package:wherelog/features/places/data/datasources/geolocator_location_source.dart'
     as _i841;
 import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
     as _i729;
+import 'package:wherelog/features/places/data/datasources/no_sync_remote.dart'
+    as _i489;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source.dart'
     as _i903;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source_impl.dart'
@@ -60,6 +63,8 @@ import 'package:wherelog/features/places/domain/repositories/i_location_source.d
     as _i22;
 import 'package:wherelog/features/places/domain/repositories/i_map_repository.dart'
     as _i863;
+import 'package:wherelog/features/places/domain/repositories/i_sync_remote.dart'
+    as _i317;
 import 'package:wherelog/features/places/domain/repositories/i_visit_repository.dart'
     as _i611;
 import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart'
@@ -153,6 +158,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i130.SessionExpiryListener>(
       () => const _i686.NoSessionExpiryListener(),
     );
+    gh.lazySingleton<_i317.ISyncRemote>(() => const _i489.NoSyncRemote());
     gh.factory<_i783.SharePrint>(
       () => _i783.SharePrint(gh<_i288.ShareService>()),
     );
@@ -242,9 +248,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
     );
-    gh.factory<_i608.ClearPlace>(
-      () => _i608.ClearPlace(gh<_i611.IVisitRepository>()),
-    );
     gh.factory<_i211.GetPlaceLog>(
       () => _i211.GetPlaceLog(gh<_i611.IVisitRepository>()),
     );
@@ -292,6 +295,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.IdGenerator>(),
       ),
     );
+    gh.factory<_i608.ClearPlace>(
+      () => _i608.ClearPlace(gh<_i611.IVisitRepository>(), gh<_i130.Clock>()),
+    );
     gh.lazySingleton<_i918.ISettingsRepository>(
       () => _i347.SettingsRepositoryImpl(
         gh<_i491.SettingsLocalDataSource>(),
@@ -300,6 +306,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i804.OfflineDataBloc>(
       () => _i804.OfflineDataBloc(gh<_i655.ClearOfflineData>()),
+    );
+    gh.factory<_i914.SyncVisits>(
+      () => _i914.SyncVisits(
+        gh<_i611.IVisitRepository>(),
+        gh<_i317.ISyncRemote>(),
+      ),
     );
     gh.factory<_i952.LoadMap>(() => _i952.LoadMap(gh<_i863.IMapRepository>()));
     gh.factory<_i166.LoadRegionCountries>(

@@ -39,7 +39,18 @@ void main() {
       'source': 'detected',
       'updatedAt': '2026-12-29T12:00:00.000Z',
       'date': '2026-07-04',
+      'removed': null,
     });
+  });
+
+  test('a cleared record keeps that it was cleared', () {
+    final cleared = recordOf(
+      france,
+      VisitLevel.visited,
+    ).copyWith(removed: true);
+    final json = VisitRecordModel.fromDomain(cleared).toJson();
+    expect(json['removed'], isTrue);
+    expect(VisitRecordModel.fromJson(json).toDomain(), Some(cleared));
   });
 
   test('round-trips a record, with and without a date', () {
