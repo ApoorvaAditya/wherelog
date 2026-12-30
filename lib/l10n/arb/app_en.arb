@@ -4,74 +4,6 @@
   "@appTitle": {
     "description": "Application name shown in the OS task switcher and browser tab."
   },
-  "counterAppBarTitle": "Counter",
-  "@counterAppBarTitle": {
-    "description": "Title of the counter screen app bar."
-  },
-  "counterValueLabel": "Current value",
-  "@counterValueLabel": {
-    "description": "Caption shown above the counter number."
-  },
-  "counterValue": "{value}",
-  "@counterValue": {
-    "description": "The counter number, formatted for the current locale.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterValueSemanticLabel": "Current value: {value}",
-  "@counterValueSemanticLabel": {
-    "description": "Screen reader text for the counter number.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterIncrementTooltip": "Increase counter",
-  "@counterIncrementTooltip": {
-    "description": "Tooltip and screen reader label for the increase button."
-  },
-  "counterDecrementTooltip": "Decrease counter",
-  "@counterDecrementTooltip": {
-    "description": "Tooltip and screen reader label for the decrease button."
-  },
-  "counterKeyboardHint": "Use the arrow keys or + and − to change the value",
-  "@counterKeyboardHint": {
-    "description": "Screen reader hint describing keyboard shortcuts on the counter screen."
-  },
-  "counterErrorStorage": "Couldn't access saved data. Please try again.",
-  "@counterErrorStorage": {
-    "description": "Error shown when local storage fails."
-  },
-  "counterErrorCorruptedData": "Saved counter data couldn't be read.",
-  "@counterErrorCorruptedData": {
-    "description": "Error shown when stored counter data is invalid."
-  },
-  "counterErrorBelowMinimum": "The counter can't go below {min}.",
-  "@counterErrorBelowMinimum": {
-    "description": "Error shown when a change would go under the minimum.",
-    "placeholders": {
-      "min": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterErrorAboveMaximum": "The counter can't go above {max}.",
-  "@counterErrorAboveMaximum": {
-    "description": "Error shown when a change would go over the maximum.",
-    "placeholders": {
-      "max": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "loadingSemanticLabel": "Loading",
   "@loadingSemanticLabel": {
     "description": "Screen reader label for loading indicators."
@@ -191,28 +123,6 @@
   "settingsErrorCorruptedData": "Your saved settings couldn't be read, so defaults are in use.",
   "@settingsErrorCorruptedData": {
     "description": "Shown when stored settings are invalid."
-  },
-  "postsTitle": "Posts",
-  "@postsTitle": {
-    "description": "Title of the posts screen."
-  },
-  "postsEmpty": "There are no posts yet.",
-  "@postsEmpty": {
-    "description": "Shown when the posts list is empty."
-  },
-  "postsOpenTooltip": "Open posts",
-  "@postsOpenTooltip": {
-    "description": "Tooltip and screen reader label for the posts button."
-  },
-  "postsOfflineNotice": "You're offline. Showing posts saved on {date}.",
-  "@postsOfflineNotice": {
-    "description": "Banner above the posts list when it is a saved copy because the server could not be reached.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMMMd"
-      }
-    }
   },
   "offlineDataSection": "Offline data",
   "@offlineDataSection": {

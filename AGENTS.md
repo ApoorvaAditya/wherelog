@@ -91,8 +91,10 @@ lib/
     └── presentation/{bloc,pages,widgets,routes,l10n}/
 ```
 
-Reference features: `counter` (local data, value-object rules) and `settings`
-(app-wide theme/language, consumed by the `App` root).
+Reference features: `places` (local data, value-object rules) and `settings`
+(app-wide theme/language, consumed by the `App` root). The template's
+`counter` and `posts` samples were removed from Wherelog; the snippets below
+that name them come from `flutter_app_template`, where both still live.
 
 ## Layers
 
@@ -662,7 +664,7 @@ fvm flutter test
 
 ## Remote data reference: `posts`
 
-`lib/features/posts` is the pattern for server data: a Retrofit client behind
+`lib/features/posts` in `flutter_app_template` (removed here) is the pattern for server data: a Retrofit client behind
 a data-source interface, `guardNetwork` mapping every error, DTOs that decode
 to `Option`/`Either` (`toDomain()`), a failure wrapping `NetworkFailure`, a
 bloc with explicit loading, empty, loaded and error states with retry, and

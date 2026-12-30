@@ -13,68 +13,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'Wherelog';
 
   @override
-  String get counterAppBarTitle => 'Contador';
-
-  @override
-  String get counterValueLabel => 'Valor actual';
-
-  @override
-  String counterValue(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return '$valueString';
-  }
-
-  @override
-  String counterValueSemanticLabel(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return 'Valor actual: $valueString';
-  }
-
-  @override
-  String get counterIncrementTooltip => 'Aumentar contador';
-
-  @override
-  String get counterDecrementTooltip => 'Disminuir contador';
-
-  @override
-  String get counterKeyboardHint =>
-      'Usa las flechas o + y − para cambiar el valor';
-
-  @override
-  String get counterErrorStorage =>
-      'No se pudo acceder a los datos guardados. Inténtalo de nuevo.';
-
-  @override
-  String get counterErrorCorruptedData =>
-      'No se pudieron leer los datos guardados del contador.';
-
-  @override
-  String counterErrorBelowMinimum(int min) {
-    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String minString = minNumberFormat.format(min);
-
-    return 'El contador no puede bajar de $minString.';
-  }
-
-  @override
-  String counterErrorAboveMaximum(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String maxString = maxNumberFormat.format(max);
-
-    return 'El contador no puede superar $maxString.';
-  }
-
-  @override
   String get loadingSemanticLabel => 'Cargando';
 
   @override
@@ -174,23 +112,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsErrorCorruptedData =>
       'No se pudieron leer tus ajustes guardados; se usan los predeterminados.';
-
-  @override
-  String get postsTitle => 'Publicaciones';
-
-  @override
-  String get postsEmpty => 'Aún no hay publicaciones.';
-
-  @override
-  String get postsOpenTooltip => 'Abrir publicaciones';
-
-  @override
-  String postsOfflineNotice(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'Sin conexión. Se muestran las publicaciones guardadas el $dateString.';
-  }
 
   @override
   String get offlineDataSection => 'Datos sin conexión';

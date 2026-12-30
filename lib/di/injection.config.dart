@@ -16,24 +16,6 @@ import 'package:flutter/services.dart' as _i281;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:wherelog/config/app_config.dart' as _i784;
-import 'package:wherelog/features/counter/application/decrement_counter.dart'
-    as _i270;
-import 'package:wherelog/features/counter/application/get_counter.dart'
-    as _i214;
-import 'package:wherelog/features/counter/application/increment_counter.dart'
-    as _i261;
-import 'package:wherelog/features/counter/data/counter_data_module.dart'
-    as _i489;
-import 'package:wherelog/features/counter/data/datasources/counter_local_data_source.dart'
-    as _i834;
-import 'package:wherelog/features/counter/data/datasources/counter_local_data_source_impl.dart'
-    as _i704;
-import 'package:wherelog/features/counter/data/repositories/counter_repository_impl.dart'
-    as _i55;
-import 'package:wherelog/features/counter/domain/repositories/i_counter_repository.dart'
-    as _i41;
-import 'package:wherelog/features/counter/presentation/bloc/counter_bloc.dart'
-    as _i405;
 import 'package:wherelog/features/offline_data/application/clear_offline_data.dart'
     as _i655;
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart'
@@ -60,20 +42,6 @@ import 'package:wherelog/features/places/domain/repositories/i_visit_repository.
     as _i611;
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart'
     as _i1029;
-import 'package:wherelog/features/posts/application/get_posts.dart' as _i561;
-import 'package:wherelog/features/posts/data/datasources/posts_api.dart'
-    as _i864;
-import 'package:wherelog/features/posts/data/datasources/posts_remote_data_source.dart'
-    as _i60;
-import 'package:wherelog/features/posts/data/datasources/posts_remote_data_source_impl.dart'
-    as _i280;
-import 'package:wherelog/features/posts/data/posts_data_module.dart' as _i58;
-import 'package:wherelog/features/posts/data/repositories/posts_repository_impl.dart'
-    as _i775;
-import 'package:wherelog/features/posts/domain/repositories/i_posts_repository.dart'
-    as _i255;
-import 'package:wherelog/features/posts/presentation/bloc/posts_bloc.dart'
-    as _i83;
 import 'package:wherelog/features/settings/application/get_settings.dart'
     as _i845;
 import 'package:wherelog/features/settings/application/update_locale_preference.dart'
@@ -98,7 +66,7 @@ import 'package:wherelog/infrastructure/app/flutter_app_lifecycle.dart'
 import 'package:wherelog/infrastructure/logging/logging_module.dart' as _i547;
 import 'package:wherelog/infrastructure/network/connectivity_plus_service.dart'
     as _i289;
-import 'package:wherelog/infrastructure/network/network_module.dart' as _i256;
+import 'package:wherelog/infrastructure/network/network_module.dart' as _i255;
 import 'package:wherelog/infrastructure/network/no_token_refresher.dart'
     as _i686;
 import 'package:wherelog/infrastructure/network/secure_storage_access_token_provider.dart'
@@ -134,10 +102,8 @@ extension GetItInjectableX on _i174.GetIt {
     final reportingModule = _$ReportingModule();
     final settingsDataModule = _$SettingsDataModule();
     final loggingModule = _$LoggingModule();
-    final counterDataModule = _$CounterDataModule();
     final dataErasureModule = _$DataErasureModule();
     final networkModule = _$NetworkModule();
-    final postsDataModule = _$PostsDataModule();
     gh.factory<_i281.AssetBundle>(() => placesDataModule.assetBundle);
     await gh.singletonAsync<_i130.AppInfo>(
       () => appInfoModule.appInfo(),
@@ -207,13 +173,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i130.AccessTokenProvider>(
       () => _i641.SecureStorageAccessTokenProvider(gh<_i130.SecureStorage>()),
     );
-    await gh.singletonAsync<_i130.KeyValueStorage>(
-      () => counterDataModule.counterKeyValueStorage(
-        gh<_i130.KeyValueStorageFactory>(),
-      ),
-      instanceName: 'counter',
-      preResolve: true,
-    );
     gh.lazySingleton<_i491.SettingsLocalDataSource>(
       () => _i1045.SettingsLocalDataSourceImpl(
         gh<_i130.KeyValueStorage>(instanceName: 'settings'),
@@ -259,11 +218,6 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       instanceName: 'user_data_eraser',
     );
-    gh.lazySingleton<_i834.CounterLocalDataSource>(
-      () => _i704.CounterLocalDataSourceImpl(
-        gh<_i130.KeyValueStorage>(instanceName: 'counter'),
-      ),
-    );
     gh.lazySingleton<_i863.IMapRepository>(
       () => _i345.MapRepositoryImpl(
         gh<_i729.MapAssetSource>(),
@@ -303,12 +257,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i843.UpdateThemePreference>(
       () => _i843.UpdateThemePreference(gh<_i918.ISettingsRepository>()),
     );
-    gh.lazySingleton<_i41.ICounterRepository>(
-      () => _i55.CounterRepositoryImpl(
-        gh<_i834.CounterLocalDataSource>(),
-        gh<_i130.AppLogger>(),
-      ),
-    );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dio(
         gh<_i784.AppConfig>(),
@@ -341,41 +289,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i969.UpdateLocalePreference>(),
       ),
     );
-    gh.factory<_i270.DecrementCounter>(
-      () => _i270.DecrementCounter(gh<_i41.ICounterRepository>()),
-    );
-    gh.factory<_i214.GetCounter>(
-      () => _i214.GetCounter(gh<_i41.ICounterRepository>()),
-    );
-    gh.factory<_i261.IncrementCounter>(
-      () => _i261.IncrementCounter(gh<_i41.ICounterRepository>()),
-    );
-    gh.lazySingleton<_i864.PostsApi>(
-      () => postsDataModule.postsApi(gh<_i361.Dio>()),
-    );
-    gh.factory<_i405.CounterBloc>(
-      () => _i405.CounterBloc(
-        gh<_i214.GetCounter>(),
-        gh<_i261.IncrementCounter>(),
-        gh<_i270.DecrementCounter>(),
-      ),
-    );
-    gh.lazySingleton<_i60.PostsRemoteDataSource>(
-      () => _i280.PostsRemoteDataSourceImpl(gh<_i864.PostsApi>()),
-    );
-    gh.lazySingleton<_i255.IPostsRepository>(
-      () => _i775.PostsRepositoryImpl(
-        gh<_i60.PostsRemoteDataSource>(),
-        gh<_i130.OfflineCache>(),
-        gh<_i130.OfflinePolicy>(),
-        gh<_i130.AppLogger>(),
-        gh<_i130.Clock>(),
-      ),
-    );
-    gh.factory<_i561.GetPosts>(
-      () => _i561.GetPosts(gh<_i255.IPostsRepository>()),
-    );
-    gh.factory<_i83.PostsBloc>(() => _i83.PostsBloc(gh<_i561.GetPosts>()));
     return this;
   }
 }
@@ -396,10 +309,6 @@ class _$SettingsDataModule extends _i709.SettingsDataModule {}
 
 class _$LoggingModule extends _i547.LoggingModule {}
 
-class _$CounterDataModule extends _i489.CounterDataModule {}
-
 class _$DataErasureModule extends _i1030.DataErasureModule {}
 
-class _$NetworkModule extends _i256.NetworkModule {}
-
-class _$PostsDataModule extends _i58.PostsDataModule {}
+class _$NetworkModule extends _i255.NetworkModule {}

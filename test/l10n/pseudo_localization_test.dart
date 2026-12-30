@@ -7,9 +7,6 @@ import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/design_system/adaptive_buttons.dart';
-import 'package:wherelog/features/counter/domain/failures/counter_failure.dart';
-import 'package:wherelog/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:wherelog/features/counter/presentation/pages/counter_view.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
@@ -26,12 +23,8 @@ import 'package:wherelog/theme/app_theme.dart';
 
 // The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';
-import '../helpers/fixtures.dart';
 import '../helpers/places_fixtures.dart';
 import '../helpers/pseudo.dart';
-
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -125,31 +118,6 @@ void main() {
           expect(tester.takeException(), isNull, reason: 'no overflow');
           expect(_unlocalized(tester), isEmpty);
         });
-
-        for (final entry in {
-          'loaded': CounterState.loaded(counterOf(123456)),
-          'error': const CounterState.error(CounterFailure.storage()),
-        }.entries) {
-          testWidgets('CounterView (${entry.key})', (tester) async {
-            final bloc = _MockCounterBloc();
-            whenListen(
-              bloc,
-              const Stream<CounterState>.empty(),
-              initialState: entry.value,
-            );
-            await _pump(
-              tester,
-              BlocProvider<CounterBloc>.value(
-                value: bloc,
-                child: const CounterView(),
-              ),
-              scale: 2,
-              direction: direction,
-            );
-            expect(tester.takeException(), isNull, reason: 'no overflow');
-            expect(_unlocalized(tester), isEmpty);
-          });
-        }
 
         final states = PlaceMap(
           view: MapView.usStates,
