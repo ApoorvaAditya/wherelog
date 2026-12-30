@@ -56,6 +56,7 @@ void main() {
         appEnv: 'development',
         apiBaseUrl: 'https://api.example.com/v1/',
         sentryDsn: '',
+        syncUrl: '',
       ).getOrElse((f) => fail('$f')),
       tokens,
       const NoTokenRefresher(),

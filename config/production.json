@@ -1,5 +1,6 @@
 {
   "APP_ENV": "production",
   "API_BASE_URL": "https://api.example.com",
-  "SENTRY_DSN": ""
+  "SENTRY_DSN": "",
+  "SYNC_URL": ""
 }

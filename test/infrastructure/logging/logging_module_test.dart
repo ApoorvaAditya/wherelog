@@ -13,6 +13,7 @@ AppConfig configFor(AppEnvironment environment) => AppConfig.parse(
   appEnv: environment.name,
   apiBaseUrl: 'https://api.example.com',
   sentryDsn: '',
+  syncUrl: '',
 ).getOrElse((f) => fail('$f'));
 
 void main() {
