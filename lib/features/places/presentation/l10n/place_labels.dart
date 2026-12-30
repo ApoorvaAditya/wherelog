@@ -1,0 +1,41 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:wherelog/features/places/domain/entities/place_map.dart';
+import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
+import 'package:wherelog/l10n/l10n.dart';
+
+/// The words for a visit level.
+extension VisitLevelLabel on VisitLevel {
+  /// What the level is called.
+  String label(AppLocalizations l10n) => switch (this) {
+    VisitLevel.lived => l10n.visitLevelLived,
+    VisitLevel.stayedOvernight => l10n.visitLevelStayedOvernight,
+    VisitLevel.visited => l10n.visitLevelVisited,
+    VisitLevel.passedThrough => l10n.visitLevelPassedThrough,
+    VisitLevel.airportOnly => l10n.visitLevelAirportOnly,
+  };
+
+  /// Whether the level counts, in words.
+  String countsLabel(AppLocalizations l10n) =>
+      countsAsVisited ? l10n.visitLevelCounts : l10n.visitLevelDoesNotCount;
+}
+
+/// The words for a map.
+extension MapViewLabel on MapView {
+  /// What the map is called.
+  String label(AppLocalizations l10n) => switch (this) {
+    MapView.world => l10n.mapViewWorld,
+    MapView.usStates => l10n.mapViewUsStates,
+    MapView.usCounties => l10n.mapViewUsCounties,
+  };
+}
+
+/// A place's name in the app's language.
+extension PlaceNameIn on PlaceName {
+  /// The name in the language of [locale], and the locale it is written in
+  /// (so screen readers say it right).
+  (String, Locale) inLocale(Locale locale) => switch (locale.languageCode) {
+    'es' => (es, const Locale('es')),
+    _ => (en, const Locale('en')),
+  };
+}

@@ -208,4 +208,89 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get offlineDataClearFailed =>
       'No se pudieron borrar todos los datos sin conexión. Inténtalo de nuevo.';
+
+  @override
+  String get mapViewWorld => 'Mundo';
+
+  @override
+  String get mapViewUsStates => 'Estados de EE. UU.';
+
+  @override
+  String get mapViewUsCounties => 'Condados de EE. UU.';
+
+  @override
+  String get mapViewSemanticLabel => 'Mapa que se muestra';
+
+  @override
+  String get visitLevelLived => 'Viví allí';
+
+  @override
+  String get visitLevelStayedOvernight => 'Pasé la noche';
+
+  @override
+  String get visitLevelVisited => 'Visité';
+
+  @override
+  String get visitLevelPassedThrough => 'Pasé por allí';
+
+  @override
+  String get visitLevelAirportOnly => 'Solo el aeropuerto';
+
+  @override
+  String get visitLevelCounts => 'Cuenta como visitado';
+
+  @override
+  String get visitLevelDoesNotCount => 'Se guarda, pero no cuenta';
+
+  @override
+  String get placeNotMarked => 'Sin marcar';
+
+  @override
+  String placeLevelFromInside(String level) {
+    return '$level, por lugares dentro de él';
+  }
+
+  @override
+  String get placeSheetHeader => '¿Cuánto lo conoces?';
+
+  @override
+  String get placeClearMark => 'Quitar marca';
+
+  @override
+  String get placesShowList => 'Ver lista';
+
+  @override
+  String get placesShowMap => 'Ver mapa';
+
+  @override
+  String get placesSearchLabel => 'Buscar lugares';
+
+  @override
+  String get placesNoMatches => 'Ningún lugar coincide';
+
+  @override
+  String placesVisitedSummary(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString de $totalString visitados';
+  }
+
+  @override
+  String placesMapSemanticLabel(String map) {
+    return 'Mapa: $map. Para marcar lugares con un lector de pantalla, muestra la lista.';
+  }
+
+  @override
+  String get placesLoadError => 'No se pudieron cargar tus lugares.';
+
+  @override
+  String get placesRetry => 'Reintentar';
+
+  @override
+  String get placesSaveError => 'No se pudo guardar el cambio.';
 }

@@ -400,6 +400,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t clear all offline data. Please try again.'**
   String get offlineDataClearFailed;
+
+  /// Map choice: every country, on a globe.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get mapViewWorld;
+
+  /// Map choice: the US states.
+  ///
+  /// In en, this message translates to:
+  /// **'US states'**
+  String get mapViewUsStates;
+
+  /// Map choice: the US counties.
+  ///
+  /// In en, this message translates to:
+  /// **'US counties'**
+  String get mapViewUsCounties;
+
+  /// Screen reader label of the control that picks the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map to show'**
+  String get mapViewSemanticLabel;
+
+  /// Visit level: lived in the place.
+  ///
+  /// In en, this message translates to:
+  /// **'Lived'**
+  String get visitLevelLived;
+
+  /// Visit level: spent at least one night.
+  ///
+  /// In en, this message translates to:
+  /// **'Stayed overnight'**
+  String get visitLevelStayedOvernight;
+
+  /// Visit level: spent time there.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited'**
+  String get visitLevelVisited;
+
+  /// Visit level: drove or rode through. Kept, does not count.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed through'**
+  String get visitLevelPassedThrough;
+
+  /// Visit level: only changed planes there. Kept, does not count.
+  ///
+  /// In en, this message translates to:
+  /// **'Airport only'**
+  String get visitLevelAirportOnly;
+
+  /// Under a visit level that counts toward the totals.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts as visited'**
+  String get visitLevelCounts;
+
+  /// Under a visit level that is saved but not counted.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept, but doesn\'t count'**
+  String get visitLevelDoesNotCount;
+
+  /// A place that has no visit level.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get placeNotMarked;
+
+  /// A place's level that rolls up from places inside it, not marked by hand.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}, from places inside it'**
+  String placeLevelFromInside(String level);
+
+  /// Header above the visit levels in the sheet of one place.
+  ///
+  /// In en, this message translates to:
+  /// **'How well do you know it?'**
+  String get placeSheetHeader;
+
+  /// Button that removes the mark of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear mark'**
+  String get placeClearMark;
+
+  /// Button that shows the places as a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show list'**
+  String get placesShowList;
+
+  /// Button that shows the places on a map.
+  ///
+  /// In en, this message translates to:
+  /// **'Show map'**
+  String get placesShowMap;
+
+  /// Label of the search field above the list of places.
+  ///
+  /// In en, this message translates to:
+  /// **'Search places'**
+  String get placesSearchLabel;
+
+  /// Shown when the search finds no place.
+  ///
+  /// In en, this message translates to:
+  /// **'No places match'**
+  String get placesNoMatches;
+
+  /// How many places of the map count as visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} visited'**
+  String placesVisitedSummary(int count, int total);
+
+  /// Screen reader label of the map drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of {map}. To mark places with a screen reader, show the list.'**
+  String placesMapSemanticLabel(String map);
+
+  /// Shown when the map or the saved places cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Your places could not be loaded.'**
+  String get placesLoadError;
+
+  /// Button that loads the places again.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get placesRetry;
+
+  /// Shown when marking or clearing a place failed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change could not be saved.'**
+  String get placesSaveError;
 }
 
 class _AppLocalizationsDelegate

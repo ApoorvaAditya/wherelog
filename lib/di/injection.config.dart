@@ -58,6 +58,8 @@ import 'package:wherelog/features/places/domain/repositories/i_map_repository.da
     as _i863;
 import 'package:wherelog/features/places/domain/repositories/i_visit_repository.dart'
     as _i611;
+import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart'
+    as _i1029;
 import 'package:wherelog/features/posts/application/get_posts.dart' as _i561;
 import 'package:wherelog/features/posts/data/datasources/posts_api.dart'
     as _i864;
@@ -323,6 +325,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
       dispose: (i) => i.dispose(),
+    );
+    gh.factory<_i1029.PlacesBloc>(
+      () => _i1029.PlacesBloc(
+        gh<_i952.LoadMap>(),
+        gh<_i211.GetPlaceLog>(),
+        gh<_i555.MarkPlace>(),
+        gh<_i608.ClearPlace>(),
+      ),
     );
     gh.factory<_i815.SettingsBloc>(
       () => _i815.SettingsBloc(

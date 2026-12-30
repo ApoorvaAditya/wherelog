@@ -11,7 +11,7 @@ import 'package:app_desktop_shell/src/native_desktop_shell.dart' as _i279;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppDesktopShellPackageModule extends _i526.MicroPackageModule {
-  // initializes the registration of main-scope dependencies inside of GetIt
+// initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) async {
     await gh.singletonAsync<_i112.DesktopShell>(

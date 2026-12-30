@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/features/counter/presentation/routes/counter_route.dart';
+import 'package:wherelog/features/places/presentation/routes/places_route.dart';
 import 'package:wherelog/features/posts/presentation/routes/posts_route.dart';
 import 'package:wherelog/features/settings/presentation/routes/settings_route.dart';
 
@@ -24,11 +25,11 @@ GoRouter createAppRouter({
   Listenable? refreshListenable,
   String? initialLocation,
 }) => GoRouter(
-  initialLocation: initialLocation ?? const CounterRoute().location,
+  initialLocation: initialLocation ?? const PlacesRoute().location,
   refreshListenable: refreshListenable,
   redirect: (_, state) =>
       policy.redirect(session.state, state.uri).toNullable(),
-  routes: [$counterRoute, $settingsRoute, $postsRoute],
+  routes: [$placesRoute, $counterRoute, $settingsRoute, $postsRoute],
   errorBuilder: (_, _) => const NotFoundPage(),
   // Keeps native Liquid Glass views below sheets and dialogs pushed on top.
   observers: [CNTabBarRouteObserver()],

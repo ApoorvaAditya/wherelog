@@ -9,7 +9,7 @@ part of 'counter_route.dart';
 List<RouteBase> get $appRoutes => [$counterRoute];
 
 RouteBase get $counterRoute => GoRouteData.$route(
-  path: '/',
+  path: '/counter',
   hasOverriddenOnExit: false,
   factory: $CounterRoute._fromState,
 );
@@ -18,7 +18,7 @@ mixin $CounterRoute on GoRouteData {
   static CounterRoute _fromState(GoRouterState state) => const CounterRoute();
 
   @override
-  String get location => GoRouteData.$location('/');
+  String get location => GoRouteData.$location('/counter');
 
   @override
   void go(BuildContext context) => context.go(location);

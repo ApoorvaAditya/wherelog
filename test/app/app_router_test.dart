@@ -12,6 +12,9 @@ import 'package:wherelog/features/counter/presentation/bloc/counter_bloc.dart';
 import 'package:wherelog/features/counter/presentation/pages/counter_view.dart';
 import 'package:wherelog/features/counter/presentation/routes/counter_route.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/pages/places_view.dart';
+import 'package:wherelog/features/places/presentation/routes/places_route.dart';
 import 'package:wherelog/features/posts/presentation/bloc/posts_bloc.dart';
 import 'package:wherelog/features/posts/presentation/pages/posts_page.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
@@ -23,6 +26,9 @@ import 'package:wherelog/theme/app_theme.dart';
 
 class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
     implements CounterBloc;
+
+class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
+    implements PlacesBloc;
 
 class _MockPostsBloc extends MockBloc<PostsEvent, PostsState>
     implements PostsBloc;
@@ -44,6 +50,11 @@ void main() {
     when(() => bloc.state).thenReturn(const CounterState.loading());
     getIt
       ..registerFactory<CounterBloc>(() => bloc)
+      ..registerFactory<PlacesBloc>(() {
+        final places = _MockPlacesBloc();
+        when(() => places.state).thenReturn(const PlacesState.initial());
+        return places;
+      })
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
         when(() => offline.state).thenReturn(const OfflineDataState.idle());
@@ -74,12 +85,18 @@ void main() {
     );
   }
 
-  test('CounterRoute resolves to the root path', () {
-    expect(const CounterRoute().location, '/');
+  test('the places screen is at the root, the sample counter below', () {
+    expect(const PlacesRoute().location, '/');
+    expect(const CounterRoute().location, '/counter');
   });
 
-  testWidgets('starts on the counter screen', (tester) async {
+  testWidgets('starts on the places screen', (tester) async {
     await pumpRouter(tester);
+    expect(find.byType(PlacesView), findsOneWidget);
+  });
+
+  testWidgets('the counter sample still opens at its own path', (tester) async {
+    await pumpRouter(tester, initialLocation: '/counter');
     expect(find.byType(CounterView), findsOneWidget);
   });
 
@@ -93,7 +110,7 @@ void main() {
     // Not pumpAndSettle: the loading spinner animates forever.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(CounterView), findsOneWidget);
+    expect(find.byType(PlacesView), findsOneWidget);
   });
 
   testWidgets('the posts button opens PostsPage', (tester) async {
@@ -101,7 +118,7 @@ void main() {
     when(() => postsBloc.state).thenReturn(const PostsState.empty());
     getIt.registerFactory<PostsBloc>(() => postsBloc);
 
-    await pumpRouter(tester);
+    await pumpRouter(tester, initialLocation: '/counter');
     await tester.tap(find.byTooltip('Open posts'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

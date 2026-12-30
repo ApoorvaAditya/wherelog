@@ -13,14 +13,13 @@ import 'package:app_onboarding/src/onboarding_types.dart' as _i1028;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppOnboardingPackageModule extends _i526.MicroPackageModule {
-  // initializes the registration of main-scope dependencies inside of GetIt
+// initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) async {
     final onboardingStorageModule = _$OnboardingStorageModule();
     await gh.singletonAsync<_i130.KeyValueStorage>(
-      () => onboardingStorageModule.openProgress(
-        gh<_i130.KeyValueStorageFactory>(),
-      ),
+      () => onboardingStorageModule
+          .openProgress(gh<_i130.KeyValueStorageFactory>()),
       instanceName: 'onboarding_progress',
       preResolve: true,
     );

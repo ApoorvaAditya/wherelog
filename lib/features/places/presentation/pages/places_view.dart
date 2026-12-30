@@ -1,0 +1,222 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:wherelog/design_system/adaptive_buttons.dart';
+import 'package:wherelog/design_system/adaptive_segmented_control.dart';
+import 'package:wherelog/design_system/app_icon.dart';
+import 'package:wherelog/features/places/domain/entities/place_map.dart';
+import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
+import 'package:wherelog/features/places/presentation/l10n/places_failure_message.dart';
+import 'package:wherelog/features/places/presentation/widgets/flat_place_map.dart';
+import 'package:wherelog/features/places/presentation/widgets/globe_place_map.dart';
+import 'package:wherelog/features/places/presentation/widgets/map_ink.dart';
+import 'package:wherelog/features/places/presentation/widgets/place_list.dart';
+import 'package:wherelog/features/places/presentation/widgets/place_sheet.dart';
+import 'package:wherelog/features/settings/presentation/routes/settings_route.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/theme_context.dart';
+
+/// The places screen: one map (or its list) and the sheet to mark a place.
+/// Expects a [PlacesBloc] above it.
+class PlacesView extends HookWidget {
+  /// Creates the view.
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final showList = useState(false);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.appTitle),
+        actions: [
+          AdaptiveIconButton(
+            icon: showList.value ? AppIcons.map : AppIcons.list,
+            label: showList.value ? l10n.placesShowMap : l10n.placesShowList,
+            emphasis: ButtonEmphasis.subtle,
+            onPressed: () => showList.value = !showList.value,
+          ),
+          AdaptiveIconButton(
+            icon: AppIcons.settings,
+            label: l10n.settingsOpenTooltip,
+            emphasis: ButtonEmphasis.subtle,
+            onPressed: () => const SettingsRoute().push<void>(context),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: BlocConsumer<PlacesBloc, PlacesState>(
+          listenWhen: (before, after) => switch ((before, after)) {
+            (_, PlacesLoaded(saveFailure: Some())) => before != after,
+            _ => false,
+          },
+          listener: (context, _) =>
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(l10n.placesSaveError))),
+          builder: (context, state) => switch (state) {
+            PlacesInitial() || PlacesLoading() => const _Loading(),
+            PlacesError(:final failure) => _Error(
+              message: failure.message(l10n),
+            ),
+            PlacesLoaded(:final view, :final map, :final log) => _Loaded(
+              view: view,
+              map: map,
+              log: log,
+              showList: showList.value,
+            ),
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _Loading extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: CircularProgressIndicator.adaptive(
+      semanticsLabel: context.l10n.loadingSemanticLabel,
+    ),
+  );
+}
+
+class _Error extends StatelessWidget {
+  const new({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SingleChildScrollView(
+      padding: EdgeInsets.all(context.spacing.md),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(message, textAlign: TextAlign.center),
+          SizedBox(height: context.spacing.md),
+          AdaptiveButton(
+            label: context.l10n.placesRetry,
+            onPressed: () =>
+                context.read<PlacesBloc>().add(const PlacesEvent.retried()),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _Loaded extends StatelessWidget {
+  const new({
+    required this.view,
+    required this.map,
+    required this.log,
+    required this.showList,
+  });
+
+  final MapView view;
+  final PlaceMap map;
+  final PlaceLog log;
+  final bool showList;
+
+  void _open(BuildContext context, MapShape shape) {
+    final bloc = context.read<PlacesBloc>();
+    final (name, nameLocale) = displayNameOf(
+      shape,
+      Localizations.localeOf(context),
+    );
+    final _ = showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheet) => PlaceSheet(
+        name: name,
+        nameLocale: nameLocale,
+        level: log.levelOf(shape.place),
+        markedByHand: log.isMarkedByHand(shape.place),
+        onMarked: (level) {
+          bloc.add(PlacesEvent.marked(shape.place, level));
+          Navigator.pop(sheet);
+        },
+        onCleared: () {
+          bloc.add(PlacesEvent.cleared(shape.place));
+          Navigator.pop(sheet);
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final spacing = context.spacing;
+    final inks = context.mapInks;
+    final fills = inksOf(map, log, inks);
+    final visited = map.shapes
+        .where(
+          (shape) => log
+              .levelOf(shape.place)
+              .match(() => false, (level) => level.countsAsVisited),
+        )
+        .length;
+    void open(MapShape shape) => _open(context, shape);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(spacing.md, spacing.sm, spacing.md, 0),
+          child: AdaptiveSegmentedControl<MapView>(
+            values: MapView.values,
+            selected: view,
+            labelOf: (view) => view.label(l10n),
+            semanticLabel: l10n.mapViewSemanticLabel,
+            onChanged: (view) =>
+                context.read<PlacesBloc>().add(PlacesEvent.viewChanged(view)),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.all(spacing.md),
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              l10n.placesVisitedSummary(visited, map.shapes.length),
+              style: context.textTheme.titleMedium,
+            ),
+          ),
+        ),
+        Expanded(
+          child: showList
+              ? PlaceList(map: map, log: log, onSelected: open)
+              : Semantics(
+                  label: l10n.placesMapSemanticLabel(view.label(l10n)),
+                  child: switch (view) {
+                    MapView.world => GlobePlaceMap(
+                      map: map,
+                      fills: fills,
+                      paper: inks.paper,
+                      sea: inks.border,
+                      land: inks.unmarked,
+                      border: inks.border,
+                      borderWidth: inks.borderWidth,
+                      onSelected: open,
+                    ),
+                    MapView.usStates || MapView.usCounties => FlatPlaceMap(
+                      map: map,
+                      fills: fills,
+                      paper: inks.paper,
+                      border: inks.border,
+                      borderWidth: inks.borderWidth,
+                      onSelected: open,
+                    ),
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+}

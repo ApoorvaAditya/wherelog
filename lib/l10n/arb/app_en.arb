@@ -233,5 +233,121 @@
   "offlineDataClearFailed": "Couldn't clear all offline data. Please try again.",
   "@offlineDataClearFailed": {
     "description": "Shown when some saved copies could not be deleted."
+  },
+  "mapViewWorld": "World",
+  "@mapViewWorld": {
+    "description": "Map choice: every country, on a globe."
+  },
+  "mapViewUsStates": "US states",
+  "@mapViewUsStates": {
+    "description": "Map choice: the US states."
+  },
+  "mapViewUsCounties": "US counties",
+  "@mapViewUsCounties": {
+    "description": "Map choice: the US counties."
+  },
+  "mapViewSemanticLabel": "Map to show",
+  "@mapViewSemanticLabel": {
+    "description": "Screen reader label of the control that picks the map."
+  },
+  "visitLevelLived": "Lived",
+  "@visitLevelLived": {
+    "description": "Visit level: lived in the place."
+  },
+  "visitLevelStayedOvernight": "Stayed overnight",
+  "@visitLevelStayedOvernight": {
+    "description": "Visit level: spent at least one night."
+  },
+  "visitLevelVisited": "Visited",
+  "@visitLevelVisited": {
+    "description": "Visit level: spent time there."
+  },
+  "visitLevelPassedThrough": "Passed through",
+  "@visitLevelPassedThrough": {
+    "description": "Visit level: drove or rode through. Kept, does not count."
+  },
+  "visitLevelAirportOnly": "Airport only",
+  "@visitLevelAirportOnly": {
+    "description": "Visit level: only changed planes there. Kept, does not count."
+  },
+  "visitLevelCounts": "Counts as visited",
+  "@visitLevelCounts": {
+    "description": "Under a visit level that counts toward the totals."
+  },
+  "visitLevelDoesNotCount": "Kept, but doesn't count",
+  "@visitLevelDoesNotCount": {
+    "description": "Under a visit level that is saved but not counted."
+  },
+  "placeNotMarked": "Not marked",
+  "@placeNotMarked": {
+    "description": "A place that has no visit level."
+  },
+  "placeLevelFromInside": "{level}, from places inside it",
+  "@placeLevelFromInside": {
+    "description": "A place's level that rolls up from places inside it, not marked by hand.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSheetHeader": "How well do you know it?",
+  "@placeSheetHeader": {
+    "description": "Header above the visit levels in the sheet of one place."
+  },
+  "placeClearMark": "Clear mark",
+  "@placeClearMark": {
+    "description": "Button that removes the mark of a place."
+  },
+  "placesShowList": "Show list",
+  "@placesShowList": {
+    "description": "Button that shows the places as a list."
+  },
+  "placesShowMap": "Show map",
+  "@placesShowMap": {
+    "description": "Button that shows the places on a map."
+  },
+  "placesSearchLabel": "Search places",
+  "@placesSearchLabel": {
+    "description": "Label of the search field above the list of places."
+  },
+  "placesNoMatches": "No places match",
+  "@placesNoMatches": {
+    "description": "Shown when the search finds no place."
+  },
+  "placesVisitedSummary": "{count} of {total} visited",
+  "@placesVisitedSummary": {
+    "description": "How many places of the map count as visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "placesMapSemanticLabel": "Map of {map}. To mark places with a screen reader, show the list.",
+  "@placesMapSemanticLabel": {
+    "description": "Screen reader label of the map drawing.",
+    "placeholders": {
+      "map": {
+        "type": "String"
+      }
+    }
+  },
+  "placesLoadError": "Your places could not be loaded.",
+  "@placesLoadError": {
+    "description": "Shown when the map or the saved places cannot be read."
+  },
+  "placesRetry": "Try again",
+  "@placesRetry": {
+    "description": "Button that loads the places again."
+  },
+  "placesSaveError": "That change could not be saved.",
+  "@placesSaveError": {
+    "description": "Shown when marking or clearing a place failed."
   }
 }
