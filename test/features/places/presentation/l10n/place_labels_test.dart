@@ -11,6 +11,7 @@ import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
 import 'package:wherelog/features/places/presentation/l10n/places_failure_message.dart';
 import 'package:wherelog/features/places/presentation/l10n/us_state_postal.dart';
 import 'package:wherelog/l10n/gen/app_localizations_en.dart';
+import 'package:wherelog/l10n/gen/app_localizations_es.dart';
 
 import '../../../../helpers/places_fixtures.dart';
 
@@ -27,6 +28,15 @@ void main() {
     ]);
     expect(VisitLevel.lived.countsLabel(l10n), 'Counts as visited');
     expect(VisitLevel.airportOnly.countsLabel(l10n), "Kept, but doesn't count");
+  });
+
+  test("a country's regions are named after it", () {
+    final canada = MapView.regions(
+      countryOf('CA'),
+      const PlaceName(en: 'Canada', es: 'Canadá'),
+    );
+    expect(canada.label(l10n), 'Regions of Canada');
+    expect(canada.label(AppLocalizationsEs()), 'Regiones de Canadá');
   });
 
   test('every map has a name', () {

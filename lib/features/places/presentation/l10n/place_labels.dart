@@ -23,11 +23,14 @@ extension VisitLevelLabel on VisitLevel {
 
 /// The words for a map.
 extension MapViewLabel on MapView {
-  /// What the map is called.
+  /// What the map is called, in the language of [l10n].
   String label(AppLocalizations l10n) => switch (this) {
-    MapView.world => l10n.mapViewWorld,
-    MapView.usStates => l10n.mapViewUsStates,
-    MapView.usCounties => l10n.mapViewUsCounties,
+    WorldView() => l10n.mapViewWorld,
+    UsStatesView() => l10n.mapViewUsStates,
+    UsCountiesView() => l10n.mapViewUsCounties,
+    RegionsView(:final countryName) => l10n.mapViewRegionsOf(
+      countryName.inLocale(Locale(l10n.localeName)).$1,
+    ),
   };
 }
 

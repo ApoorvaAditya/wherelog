@@ -149,6 +149,7 @@ void main() {
               view: MapView.usStates,
               map: states,
               log: PlaceLog.of([recordOf(illinois, VisitLevel.lived)]),
+              regionCountries: const {},
               saveFailure: const None(),
             ),
             false,
@@ -159,6 +160,7 @@ void main() {
               view: MapView.usStates,
               map: states,
               log: PlaceLog.of([recordOf(illinois, VisitLevel.lived)]),
+              regionCountries: const {},
               saveFailure: const None(),
             ),
             true,
@@ -168,6 +170,20 @@ void main() {
             const PlacesState.error(
               MapView.world,
               PlacesLoadFailure.map(MapFailure.unreadable()),
+            ),
+            false,
+          ),
+          (
+            'regions',
+            PlacesState.loaded(
+              view: MapView.regions(
+                countryOf('CA'),
+                const PlaceName(en: 'Canada', es: 'Canadá'),
+              ),
+              map: states,
+              log: PlaceLog.empty,
+              regionCountries: const {},
+              saveFailure: const None(),
             ),
             false,
           ),

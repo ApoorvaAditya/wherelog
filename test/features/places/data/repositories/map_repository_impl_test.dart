@@ -6,6 +6,7 @@ import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
 import 'package:wherelog/features/places/data/repositories/map_repository_impl.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
+import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 
 class _MockSource extends Mock implements MapAssetSource;
@@ -57,4 +58,34 @@ void main() {
       ).called(1);
     });
   }
+
+  group('regionCountries', () {
+    test('decodes the index once and keeps it', () async {
+      when(source.readRegionIndex)
+          .thenAnswer((_) async => const Some('{"countries":["CA","FR"]}'));
+      final first = await repository.regionCountries();
+      final second = await repository.regionCountries();
+      expect(first.getRight().toNullable()?.map((code) => code.value), {
+        'CA',
+        'FR',
+      });
+      expect(second, first);
+      verify(source.readRegionIndex).called(1);
+    });
+
+    for (final read in <Option<String>>[
+      const None(),
+      const Some('{"countries":["US"]}'),
+      const Some('{"countries":["Canada"]}'),
+    ]) {
+      test('reports $read as unreadable', () async {
+        when(source.readRegionIndex).thenAnswer((_) async => read);
+        expect(
+          await repository.regionCountries(),
+          left<MapFailure, Set<CountryCode>>(const MapFailure.unreadable()),
+        );
+        verify(() => logger.error('Region index is unreadable')).called(1);
+      });
+    }
+  });
 }

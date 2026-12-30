@@ -73,5 +73,8 @@
   "statsNotCounted": "{count, plural, =1{1 más de paso o solo en el aeropuerto} other{{count} más de paso o solo en el aeropuerto}}",
   "statsRowSemanticLabel": "{kind}: {count} visitados {total}",
   "statsFootnote": "Cuentan Viví allí, Pasé la noche y Visité. Los territorios como Groenlandia y Washington D. C. se quedan en el mapa, pero no cuentan.",
-  "statsCount": "{count}"
+  "statsCount": "{count}",
+  "mapViewRegionsOf": "Regiones de {country}",
+  "mapViewBackToWorld": "Mundo",
+  "placeShowRegions": "Ver regiones"
 }

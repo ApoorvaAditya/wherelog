@@ -7,7 +7,9 @@ import 'package:wherelog/design_system/adaptive_segmented_control.dart';
 import 'package:wherelog/design_system/app_icon.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
 import 'package:wherelog/features/places/presentation/l10n/places_failure_message.dart';
@@ -69,12 +71,19 @@ class PlacesView extends HookWidget {
             PlacesError(:final failure) => _Error(
               message: failure.message(l10n),
             ),
-            PlacesLoaded(:final view, :final map, :final log) => _Loaded(
-              view: view,
-              map: map,
-              log: log,
-              showList: showList.value,
-            ),
+            PlacesLoaded(
+              :final view,
+              :final map,
+              :final log,
+              :final regionCountries,
+            ) =>
+              _Loaded(
+                view: view,
+                map: map,
+                log: log,
+                regionCountries: regionCountries,
+                showList: showList.value,
+              ),
           },
         ),
       ),
@@ -123,12 +132,14 @@ class _Loaded extends StatelessWidget {
     required this.view,
     required this.map,
     required this.log,
+    required this.regionCountries,
     required this.showList,
   });
 
   final MapView view;
   final PlaceMap map;
   final PlaceLog log;
+  final Set<CountryCode> regionCountries;
   final bool showList;
 
   void _open(BuildContext context, MapShape shape) {
@@ -154,6 +165,17 @@ class _Loaded extends StatelessWidget {
           bloc.add(PlacesEvent.cleared(shape.place));
           Navigator.pop(sheet);
         },
+        onShowRegions: switch (shape.place) {
+          CountryPlace(:final code) when regionCountries.contains(code) => Some(
+            () {
+              bloc.add(
+                PlacesEvent.viewChanged(MapView.regions(code, shape.name)),
+              );
+              Navigator.pop(sheet);
+            },
+          ),
+          _ => const None(),
+        },
       ),
     );
   }
@@ -177,14 +199,40 @@ class _Loaded extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(spacing.md, spacing.sm, spacing.md, 0),
-          child: AdaptiveSegmentedControl<MapView>(
-            values: MapView.values,
-            selected: view,
-            labelOf: (view) => view.label(l10n),
-            semanticLabel: l10n.mapViewSemanticLabel,
-            onChanged: (view) =>
-                context.read<PlacesBloc>().add(PlacesEvent.viewChanged(view)),
-          ),
+          child: switch (view) {
+            RegionsView() => Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: spacing.sm,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    view.label(l10n),
+                    style: context.textTheme.titleLarge,
+                  ),
+                ),
+                AdaptiveButton(
+                  label: l10n.mapViewBackToWorld,
+                  emphasis: ButtonEmphasis.subtle,
+                  onPressed: () => context.read<PlacesBloc>().add(
+                    const PlacesEvent.viewChanged(MapView.world),
+                  ),
+                ),
+              ],
+            ),
+            WorldView() ||
+            UsStatesView() ||
+            UsCountiesView() => AdaptiveSegmentedControl<_MapChoice>(
+              values: _MapChoice.values,
+              selected: _MapChoice.of(view),
+              labelOf: (choice) => choice.view.label(l10n),
+              semanticLabel: l10n.mapViewSemanticLabel,
+              onChanged: (choice) => context.read<PlacesBloc>().add(
+                PlacesEvent.viewChanged(choice.view),
+              ),
+            ),
+          },
         ),
         Padding(
           padding: EdgeInsets.all(spacing.md),
@@ -202,7 +250,7 @@ class _Loaded extends StatelessWidget {
               : Semantics(
                   label: l10n.placesMapSemanticLabel(view.label(l10n)),
                   child: switch (view) {
-                    MapView.world => GlobePlaceMap(
+                    WorldView() => GlobePlaceMap(
                       map: map,
                       fills: fills,
                       paper: inks.paper,
@@ -212,7 +260,9 @@ class _Loaded extends StatelessWidget {
                       borderWidth: inks.borderWidth,
                       onSelected: open,
                     ),
-                    MapView.usStates || MapView.usCounties => FlatPlaceMap(
+                    UsStatesView() ||
+                    UsCountiesView() ||
+                    RegionsView() => FlatPlaceMap(
                       map: map,
                       fills: fills,
                       paper: inks.paper,
@@ -226,4 +276,25 @@ class _Loaded extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The maps the segmented control offers, one segment each.
+enum _MapChoice {
+  world,
+  usStates,
+  usCounties;
+
+  /// The map this segment shows.
+  MapView get view => switch (this) {
+    world => MapView.world,
+    usStates => MapView.usStates,
+    usCounties => MapView.usCounties,
+  };
+
+  /// The segment of [view]; a country's regions keep the world's.
+  static _MapChoice of(MapView view) => switch (view) {
+    UsStatesView() => usStates,
+    UsCountiesView() => usCounties,
+    WorldView() || RegionsView() => world,
+  };
 }
