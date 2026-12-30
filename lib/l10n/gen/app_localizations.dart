@@ -556,6 +556,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show regions'**
   String get placeShowRegions;
+
+  /// Segment of the places screen that lists cities.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get mapViewCities;
+
+  /// How many cities count as visited, above the city list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 city visited} other{{count} cities visited}}'**
+  String placesCitiesVisitedSummary(int count);
 }
 
 class _AppLocalizationsDelegate

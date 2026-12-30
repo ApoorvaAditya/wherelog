@@ -368,5 +368,19 @@
   "placeShowRegions": "Show regions",
   "@placeShowRegions": {
     "description": "Button on a country's sheet that opens the map of its regions, such as Canada's provinces."
+  },
+  "mapViewCities": "Cities",
+  "@mapViewCities": {
+    "description": "Segment of the places screen that lists cities."
+  },
+  "placesCitiesVisitedSummary": "{count, plural, =1{1 city visited} other{{count} cities visited}}",
+  "@placesCitiesVisitedSummary": {
+    "description": "How many cities count as visited, above the city list.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

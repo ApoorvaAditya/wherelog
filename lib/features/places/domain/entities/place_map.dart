@@ -1,3 +1,4 @@
+import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
@@ -7,7 +8,8 @@ part 'place_map.freezed.dart';
 /// A ring of a shape: `x0, y0, x1, y1, ...`, closed by the reader.
 ///
 /// On the world map x and y are longitude and latitude in degrees; on the US
-/// maps they are points on a flat Albers USA map.
+/// maps they are points on a flat Albers USA map, and on a country's regions
+/// map points on a flat map of that country.
 typedef MapRing = List<double>;
 
 /// A polygon: its outline, then its holes.
@@ -20,7 +22,8 @@ abstract class PlaceName with _$PlaceName {
   const factory({required String en, required String es}) = _PlaceName;
 }
 
-/// One markable place on a map, with its outline.
+/// One markable place on a map, with its outline. A city has no outline,
+/// and [where] names what it is filed under, such as "Cook, Illinois".
 @freezed
 abstract class MapShape with _$MapShape {
   /// Creates a shape.
@@ -28,6 +31,7 @@ abstract class MapShape with _$MapShape {
     required PlaceRef place,
     required PlaceName name,
     required List<MapPolygon> polygons,
+    @Default(None()) Option<PlaceName> where,
   }) = _MapShape;
 }
 

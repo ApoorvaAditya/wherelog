@@ -2,6 +2,7 @@ import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 import 'package:wherelog/features/places/data/datasources/map_asset_source.dart';
+import 'package:wherelog/features/places/data/models/city_list_model.dart';
 import 'package:wherelog/features/places/data/models/place_map_model.dart';
 import 'package:wherelog/features/places/data/models/region_index_model.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
@@ -46,10 +47,15 @@ final class MapRepositoryImpl implements IMapRepository {
   Future<Either<MapFailure, PlaceMap>> load(MapView view) async {
     if (_loaded[view] case final PlaceMap map) return right(map);
     final map = (await _source.read(view)).flatMap(
-      (raw) => decodeJsonModel(
-        raw,
-        PlaceMapModel.fromJson,
-      ).flatMap((model) => model.toDomain(view)),
+      (raw) => view == MapView.cities
+          ? decodeJsonModel(
+              raw,
+              CityListModel.fromJson,
+            ).flatMap((model) => model.toDomain())
+          : decodeJsonModel(
+              raw,
+              PlaceMapModel.fromJson,
+            ).flatMap((model) => model.toDomain(view)),
     );
     return map.match<Either<MapFailure, PlaceMap>>(
       () {

@@ -39,6 +39,17 @@ void main() {
     verify(() => source.read(MapView.usStates)).called(1);
   });
 
+  test('reads the city list as a map of its own', () async {
+    when(() => source.read(MapView.cities)).thenAnswer(
+      (_) async => const Some(
+        '{"cities":[{"id":4887398,"en":"Chicago","in":"17031",'
+        '"where_en":"Cook, Illinois"}]}',
+      ),
+    );
+    final cities = await repository.load(MapView.cities);
+    expect(cities.getRight().toNullable()?.shapes, hasLength(1));
+  });
+
   for (final read in <Option<String>>[
     const None(),
     const Some('[]'),

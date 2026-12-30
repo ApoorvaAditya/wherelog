@@ -130,6 +130,7 @@ void main() {
   });
 
   for (final (view, shape) in [
+    (MapView.cities, {'code': 'FR', 'en': 'x', 'polygons': <dynamic>[]}),
     (canada, {'code': 'FR-IDF', 'en': 'x', 'polygons': <dynamic>[]}),
     (canada, {'code': 'ontario', 'en': 'x', 'polygons': <dynamic>[]}),
     (MapView.world, {'code': 'fr', 'en': 'x', 'polygons': <dynamic>[]}),

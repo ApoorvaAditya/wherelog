@@ -37,12 +37,13 @@ class PlacesView extends HookWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
-          AdaptiveIconButton(
-            icon: showList.value ? AppIcons.map : AppIcons.list,
-            label: showList.value ? l10n.placesShowMap : l10n.placesShowList,
-            emphasis: ButtonEmphasis.subtle,
-            onPressed: () => showList.value = !showList.value,
-          ),
+          if (!_showsCities(context))
+            AdaptiveIconButton(
+              icon: showList.value ? AppIcons.map : AppIcons.list,
+              label: showList.value ? l10n.placesShowMap : l10n.placesShowList,
+              emphasis: ButtonEmphasis.subtle,
+              onPressed: () => showList.value = !showList.value,
+            ),
           AdaptiveIconButton(
             icon: AppIcons.stats,
             label: l10n.statsOpenTooltip,
@@ -223,7 +224,8 @@ class _Loaded extends StatelessWidget {
             ),
             WorldView() ||
             UsStatesView() ||
-            UsCountiesView() => AdaptiveSegmentedControl<_MapChoice>(
+            UsCountiesView() ||
+            CitiesView() => AdaptiveSegmentedControl<_MapChoice>(
               values: _MapChoice.values,
               selected: _MapChoice.of(view),
               labelOf: (choice) => choice.view.label(l10n),
@@ -239,13 +241,15 @@ class _Loaded extends StatelessWidget {
           child: Semantics(
             liveRegion: true,
             child: Text(
-              l10n.placesVisitedSummary(visited, map.shapes.length),
+              view == MapView.cities
+                  ? l10n.placesCitiesVisitedSummary(visited)
+                  : l10n.placesVisitedSummary(visited, map.shapes.length),
               style: context.textTheme.titleMedium,
             ),
           ),
         ),
         Expanded(
-          child: showList
+          child: showList || view == MapView.cities
               ? PlaceList(map: map, log: log, onSelected: open)
               : Semantics(
                   label: l10n.placesMapSemanticLabel(view.label(l10n)),
@@ -262,7 +266,8 @@ class _Loaded extends StatelessWidget {
                     ),
                     UsStatesView() ||
                     UsCountiesView() ||
-                    RegionsView() => FlatPlaceMap(
+                    RegionsView() ||
+                    CitiesView() => FlatPlaceMap(
                       map: map,
                       fills: fills,
                       paper: inks.paper,
@@ -282,19 +287,32 @@ class _Loaded extends StatelessWidget {
 enum _MapChoice {
   world,
   usStates,
-  usCounties;
+  usCounties,
+  cities;
 
   /// The map this segment shows.
   MapView get view => switch (this) {
     world => MapView.world,
     usStates => MapView.usStates,
     usCounties => MapView.usCounties,
+    cities => MapView.cities,
   };
 
   /// The segment of [view]; a country's regions keep the world's.
   static _MapChoice of(MapView view) => switch (view) {
     UsStatesView() => usStates,
     UsCountiesView() => usCounties,
+    CitiesView() => cities,
     WorldView() || RegionsView() => world,
   };
 }
+
+/// Whether the places screen shows the city list, which has no map to
+/// switch to.
+bool _showsCities(BuildContext context) =>
+    switch (context.watch<PlacesBloc>().state) {
+      PlacesLoading(:final view) ||
+      PlacesLoaded(:final view) ||
+      PlacesError(:final view) => view == MapView.cities,
+      PlacesInitial() => false,
+    };
