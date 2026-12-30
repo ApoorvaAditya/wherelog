@@ -11,10 +11,11 @@ import 'package:app_permissions/src/permission_service.dart' as _i884;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppPermissionsPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     gh.lazySingleton<_i884.PermissionService>(
-        () => const _i5.PermissionHandlerService());
+      () => const _i5.PermissionHandlerService(),
+    );
   }
 }

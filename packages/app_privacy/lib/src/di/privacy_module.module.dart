@@ -14,7 +14,7 @@ import 'package:app_privacy/src/di/privacy_module.dart' as _i26;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppPrivacyPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) async {
     final privacyStorageModule = _$PrivacyStorageModule();
@@ -34,11 +34,12 @@ class AppPrivacyPackageModule extends _i526.MicroPackageModule {
       preResolve: true,
     );
     gh.lazySingleton<_i145.AccountDeletionFlow>(
-        () => _i145.DefaultAccountDeletionFlow(
-              gh<_i145.RemoteAccountDeleter>(),
-              gh<_i130.LocalDataEraser>(),
-              gh<_i130.AppLogger>(),
-            ));
+      () => _i145.DefaultAccountDeletionFlow(
+        gh<_i145.RemoteAccountDeleter>(),
+        gh<_i130.LocalDataEraser>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
   }
 }
 

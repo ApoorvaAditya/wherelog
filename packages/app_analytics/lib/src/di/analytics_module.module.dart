@@ -17,7 +17,7 @@ const String _staging = 'staging';
 const String _production = 'production';
 
 class AppAnalyticsPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     gh.factory<_i485.AnalyticsService>(
@@ -26,10 +26,7 @@ class AppAnalyticsPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i485.AnalyticsService>(
       () => const _i257.NoOpAnalytics(),
-      registerFor: {
-        _staging,
-        _production,
-      },
+      registerFor: {_staging, _production},
     );
   }
 }

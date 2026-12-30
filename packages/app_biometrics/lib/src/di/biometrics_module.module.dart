@@ -14,15 +14,17 @@ import 'package:app_core/app_core.dart' as _i130;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppBiometricsPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) async {
     final biometricsStorageModule = _$BiometricsStorageModule();
     gh.lazySingleton<_i427.BiometricAuthenticator>(
-        () => _i427.LocalAuthAuthenticator());
+      () => _i427.LocalAuthAuthenticator(),
+    );
     await gh.singletonAsync<_i130.KeyValueStorage>(
-      () => biometricsStorageModule
-          .openAppLock(gh<_i130.KeyValueStorageFactory>()),
+      () => biometricsStorageModule.openAppLock(
+        gh<_i130.KeyValueStorageFactory>(),
+      ),
       instanceName: 'biometrics_app_lock',
       preResolve: true,
     );

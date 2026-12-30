@@ -15,13 +15,14 @@ import 'package:app_purchases/src/store_purchase_service.dart' as _i1053;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppPurchasesPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) async {
     final purchasesStorageModule = _$PurchasesStorageModule();
     await gh.singletonAsync<_i130.KeyValueStorage>(
-      () => purchasesStorageModule
-          .openEntitlements(gh<_i130.KeyValueStorageFactory>()),
+      () => purchasesStorageModule.openEntitlements(
+        gh<_i130.KeyValueStorageFactory>(),
+      ),
       instanceName: 'purchases_entitlements',
       preResolve: true,
     );

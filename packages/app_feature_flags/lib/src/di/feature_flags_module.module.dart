@@ -10,10 +10,11 @@ import 'package:app_feature_flags/src/feature_flags.dart' as _i258;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AppFeatureFlagsPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     gh.lazySingleton<_i258.FeatureFlags>(
-        () => const _i258.StaticFeatureFlags.defaults());
+      () => const _i258.StaticFeatureFlags.defaults(),
+    );
   }
 }
