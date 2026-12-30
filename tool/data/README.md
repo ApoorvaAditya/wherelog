@@ -11,9 +11,17 @@ The shapes are Natural Earth v5.1.2 (public domain): countries at 1:50m
 mkdir -p /tmp/ne && cd /tmp/ne
 base=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson
 for f in ne_50m_admin_0_map_units ne_50m_admin_0_countries \
-         ne_50m_admin_1_states_provinces ne_10m_admin_2_counties; do
+         ne_50m_admin_1_states_provinces ne_10m_admin_2_counties \
+         ne_10m_admin_1_states_provinces; do
   curl -L -o $f.geojson $base/$f.geojson
 done
 cd -
 python3 tool/data/build_maps.py /tmp/ne assets/maps
+python3 tool/data/build_regions.py /tmp/ne assets/maps/world.json assets/maps/regions
 ```
+
+`build_regions.py` writes one map per country (but the US) with two
+first-level regions or more, from the 1:10m admin-1 layer, simplified to fit
+a phone screen, and `regions/index.json` listing them. Regions that the world
+map already has as places of their own (French Guiana, Réunion, Svalbard and
+a few more) are left out of their country's map.

@@ -17,6 +17,7 @@ class PlaceSheet extends StatelessWidget {
     required this.markedByHand,
     required this.onMarked,
     required this.onCleared,
+    this.onShowRegions = const None(),
     super.key,
   });
 
@@ -37,6 +38,9 @@ class PlaceSheet extends StatelessWidget {
 
   /// Called when the mark is removed.
   final VoidCallback onCleared;
+
+  /// Opens the map of the place's regions, for a country that has one.
+  final Option<VoidCallback> onShowRegions;
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +80,19 @@ class PlaceSheet extends StatelessWidget {
               ),
               child: Text(status, style: context.textTheme.bodyMedium),
             ),
+            if (onShowRegions case Some(value: final show))
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  spacing.md,
+                  0,
+                  spacing.md,
+                  spacing.md,
+                ),
+                child: AdaptiveButton(
+                  label: l10n.placeShowRegions,
+                  onPressed: show,
+                ),
+              ),
             GroupedSection(
               header: l10n.placeSheetHeader,
               children: [

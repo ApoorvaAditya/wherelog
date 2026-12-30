@@ -26,6 +26,8 @@ import 'package:wherelog/features/places/application/get_place_log.dart'
 import 'package:wherelog/features/places/application/get_place_stats.dart'
     as _i917;
 import 'package:wherelog/features/places/application/load_map.dart' as _i952;
+import 'package:wherelog/features/places/application/load_region_countries.dart'
+    as _i166;
 import 'package:wherelog/features/places/application/mark_place.dart' as _i555;
 import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
     as _i729;
@@ -248,6 +250,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i804.OfflineDataBloc(gh<_i655.ClearOfflineData>()),
     );
     gh.factory<_i952.LoadMap>(() => _i952.LoadMap(gh<_i863.IMapRepository>()));
+    gh.factory<_i166.LoadRegionCountries>(
+      () => _i166.LoadRegionCountries(gh<_i863.IMapRepository>()),
+    );
     gh.lazySingleton<_i130.LocalDataEraser>(
       () => dataErasureModule.localDataEraser(
         gh<_i130.KeyValueStorageFactory>(),
@@ -290,6 +295,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i211.GetPlaceLog>(),
         gh<_i555.MarkPlace>(),
         gh<_i608.ClearPlace>(),
+        gh<_i166.LoadRegionCountries>(),
       ),
     );
     gh.factory<_i815.SettingsBloc>(

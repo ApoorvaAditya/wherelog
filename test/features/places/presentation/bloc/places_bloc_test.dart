@@ -6,13 +6,16 @@ import 'package:mocktail/mocktail.dart';
 import 'package:wherelog/features/places/application/clear_place.dart';
 import 'package:wherelog/features/places/application/get_place_log.dart';
 import 'package:wherelog/features/places/application/load_map.dart';
+import 'package:wherelog/features/places/application/load_region_countries.dart';
 import 'package:wherelog/features/places/application/mark_place.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/entities/visit_record.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
 import 'package:wherelog/features/places/domain/failures/visit_failure.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/domain/value_objects/place_kind.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
@@ -27,11 +30,14 @@ class _MockMarkPlace extends Mock implements MarkPlace;
 
 class _MockClearPlace extends Mock implements ClearPlace;
 
+class _MockLoadRegionCountries extends Mock implements LoadRegionCountries;
+
 void main() {
   late _MockLoadMap loadMap;
   late _MockGetPlaceLog getPlaceLog;
   late _MockMarkPlace markPlace;
   late _MockClearPlace clearPlace;
+  late _MockLoadRegionCountries loadRegionCountries;
 
   const world = PlaceMap(view: MapView.world, shapes: [], backdrop: []);
   const states = PlaceMap(view: MapView.usStates, shapes: [], backdrop: []);
@@ -56,6 +62,9 @@ void main() {
     getPlaceLog = _MockGetPlaceLog();
     markPlace = _MockMarkPlace();
     clearPlace = _MockClearPlace();
+    loadRegionCountries = _MockLoadRegionCountries();
+    when(() => loadRegionCountries(any()))
+        .thenAnswer((_) async => left(const MapFailure.unreadable()));
     when(() => loadMap(MapView.world)).thenAnswer((_) async => right(world));
     when(() => loadMap(MapView.usStates))
         .thenAnswer((_) async => right(states));
@@ -63,13 +72,20 @@ void main() {
         .thenAnswer((_) async => right(PlaceLog.empty));
   });
 
-  PlacesBloc build() => PlacesBloc(loadMap, getPlaceLog, markPlace, clearPlace);
+  PlacesBloc build() => PlacesBloc(
+    loadMap,
+    getPlaceLog,
+    markPlace,
+    clearPlace,
+    loadRegionCountries,
+  );
 
   PlacesState loaded(PlaceMap map, PlaceLog log, [VisitFailure? failure]) =>
       PlacesState.loaded(
         view: map.view,
         map: map,
         log: log,
+        regionCountries: const {},
         saveFailure: Option.fromNullable(failure),
       );
 
@@ -80,6 +96,39 @@ void main() {
     expect: () => [
       const PlacesState.loading(MapView.world),
       loaded(world, PlaceLog.empty),
+    ],
+  );
+
+  blocTest<PlacesBloc, PlacesState>(
+    'opens the regions of a country that has them',
+    build: build,
+    setUp: () {
+      final canada = MapView.regions(
+        countryOf('CA'),
+        const PlaceName(en: 'Canada', es: 'Canadá'),
+      );
+      when(() => loadMap(canada)).thenAnswer(
+        (_) async => right(PlaceMap(view: canada, shapes: [], backdrop: [])),
+      );
+      when(() => loadRegionCountries(any())).thenAnswer(
+        (_) async => right<MapFailure, Set<CountryCode>>({countryOf('CA')}),
+      );
+    },
+    act: (bloc) => bloc.add(
+      PlacesEvent.viewChanged(
+        MapView.regions(
+          countryOf('CA'),
+          const PlaceName(en: 'Canada', es: 'Canadá'),
+        ),
+      ),
+    ),
+    skip: 1,
+    expect: () => [
+      isA<PlacesLoaded>()
+          .having((state) => state.view.kind, 'kind', PlaceKind.region)
+          .having((state) => state.regionCountries, 'regionCountries', {
+            countryOf('CA'),
+          }),
     ],
   );
 

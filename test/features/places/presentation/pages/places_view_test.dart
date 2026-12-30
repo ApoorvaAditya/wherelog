@@ -8,6 +8,7 @@ import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
 import 'package:wherelog/features/places/domain/failures/visit_failure.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
@@ -72,13 +73,40 @@ final PlaceMap _world = PlaceMap(
   ],
 );
 
-PlacesState _loaded(PlaceMap map, PlaceLog log, [VisitFailure? failure]) =>
-    PlacesState.loaded(
-      view: map.view,
-      map: map,
-      log: log,
-      saveFailure: Option.fromNullable(failure),
-    );
+PlacesState _loaded(
+  PlaceMap map,
+  PlaceLog log, [
+  VisitFailure? failure,
+  Set<CountryCode> regionCountries = const {},
+]) => PlacesState.loaded(
+  view: map.view,
+  map: map,
+  log: log,
+  regionCountries: regionCountries,
+  saveFailure: Option.fromNullable(failure),
+);
+
+final MapView _canada = MapView.regions(
+  countryOf('CA'),
+  const PlaceName(en: 'Canada', es: 'Canadá'),
+);
+
+/// Ontario on its own, as on Canada's regions map.
+final PlaceMap _ontario = PlaceMap(
+  view: _canada,
+  shapes: [
+    MapShape(
+      place: ontario,
+      name: const PlaceName(en: 'Ontario', es: 'Ontario'),
+      polygons: const [
+        [
+          [0, 0, 100, 0, 100, 100, 0, 100],
+        ],
+      ],
+    ),
+  ],
+  backdrop: const [],
+);
 
 /// The `CustomPaint` drawn by a painter of type [T].
 Finder _painted<T>() => find.byWidgetPredicate(
@@ -187,6 +215,52 @@ void main() {
     await tester.tapAt(tester.getCenter(globe));
     await tester.pumpAndSettle();
     expect(find.byType(PlaceSheet), findsNothing);
+  });
+
+  group('regions', () {
+    testWidgets('a country with regions offers to show them', (tester) async {
+      await pumpView(
+        tester,
+        _loaded(_world, PlaceLog.empty, null, {countryOf('FR')}),
+      );
+      await tester.tap(find.byTooltip('Show list'));
+      await tester.pump();
+      await tester.tap(find.text('France'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Show regions'));
+      await tester.pumpAndSettle();
+      verify(
+        () => bloc.add(
+          PlacesEvent.viewChanged(
+            MapView.regions(
+              countryOf('FR'),
+              const PlaceName(en: 'France', es: 'Francia'),
+            ),
+          ),
+        ),
+      ).called(1);
+      expect(find.byType(PlaceSheet), findsNothing);
+    });
+
+    testWidgets('a country without regions offers none', (tester) async {
+      await pumpView(tester, _loaded(_world, PlaceLog.empty));
+      await tester.tap(find.byTooltip('Show list'));
+      await tester.pump();
+      await tester.tap(find.text('France'));
+      await tester.pumpAndSettle();
+      expect(find.text('Show regions'), findsNothing);
+    });
+
+    testWidgets('a regions map is titled and goes back to the world', (
+      tester,
+    ) async {
+      await pumpView(tester, _loaded(_ontario, PlaceLog.empty));
+      expect(find.text('Regions of Canada'), findsOneWidget);
+      expect(find.byType(FlatPlaceMap), findsOneWidget);
+      await tester.tap(find.text('World'));
+      verify(() => bloc.add(const PlacesEvent.viewChanged(MapView.world)))
+          .called(1);
+    });
   });
 
   group('list', () {

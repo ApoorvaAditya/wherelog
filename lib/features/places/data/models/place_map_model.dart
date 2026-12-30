@@ -4,6 +4,7 @@ import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
+import 'package:wherelog/features/places/domain/value_objects/region_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/us_county_fips.dart';
 import 'package:wherelog/features/places/domain/value_objects/us_state_fips.dart';
 
@@ -50,7 +51,7 @@ abstract class PlaceMapModel with _$PlaceMapModel {
 ///
 /// A ring is a flat list of whole numbers: the first pair absolute, each next
 /// one relative to the pair before it. World maps count in hundredths of a
-/// degree, US maps in tenths of a point.
+/// degree, US and region maps in tenths of a point.
 @freezed
 abstract class MapShapeModel with _$MapShapeModel {
   /// Creates a model from raw fields.
@@ -70,27 +71,35 @@ abstract class MapShapeModel with _$MapShapeModel {
   /// The place this shape is on [view]: `Some(None())` for world land that no
   /// country code covers, `None` when the code is invalid or missing.
   Option<Option<PlaceRef>> placeOf(MapView view) => switch (view) {
-    MapView.world => switch (code) {
+    WorldView() => switch (code) {
       final String code => CountryCode.create(
         code,
       ).toOption().map((code) => Some(PlaceRef.country(code))),
       null => const Some(None()),
     },
-    MapView.usStates =>
+    UsStatesView() =>
       Option.fromNullable(fips)
           .flatMap((fips) => UsStateFips.create(fips).toOption())
           .map((fips) => Some(PlaceRef.usState(fips))),
-    MapView.usCounties =>
+    UsCountiesView() =>
       Option.fromNullable(fips)
           .flatMap((fips) => UsCountyFips.create(fips).toOption())
           .map((fips) => Some(PlaceRef.usCounty(fips))),
+    RegionsView(:final country) => switch (code) {
+      final String code =>
+        RegionCode.create(code)
+            .toOption()
+            .filter((region) => region.country == country)
+            .map((region) => Some(PlaceRef.region(region))),
+      null => const Some(None()),
+    },
   };
 
   /// The polygons as absolute coordinates.
   List<MapPolygon> decodedPolygons(MapView view) {
     final scale = switch (view) {
-      MapView.world => 100.0,
-      MapView.usStates || MapView.usCounties => 10.0,
+      WorldView() => 100.0,
+      UsStatesView() || UsCountiesView() || RegionsView() => 10.0,
     };
     MapRing decode(List<int> ring) {
       final out = List<double>.filled(ring.length - ring.length % 2, 0);

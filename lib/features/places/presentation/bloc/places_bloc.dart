@@ -7,12 +7,14 @@ import 'package:injectable/injectable.dart';
 import 'package:wherelog/features/places/application/clear_place.dart';
 import 'package:wherelog/features/places/application/get_place_log.dart';
 import 'package:wherelog/features/places/application/load_map.dart';
+import 'package:wherelog/features/places/application/load_region_countries.dart';
 import 'package:wherelog/features/places/application/mark_place.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/entities/visit_record.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
 import 'package:wherelog/features/places/domain/failures/visit_failure.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/value_objects/country_code.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
@@ -28,8 +30,13 @@ part 'places_state.dart';
 @injectable
 class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
   /// Creates the bloc.
-  new(this._loadMap, this._getPlaceLog, this._markPlace, this._clearPlace)
-    : super(const PlacesState.initial()) {
+  new(
+    this._loadMap,
+    this._getPlaceLog,
+    this._markPlace,
+    this._clearPlace,
+    this._loadRegionCountries,
+  ) : super(const PlacesState.initial()) {
     on<PlacesEvent>(_onEvent, transformer: sequential());
   }
 
@@ -40,6 +47,7 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
   final GetPlaceLog _getPlaceLog;
   final MarkPlace _markPlace;
   final ClearPlace _clearPlace;
+  final LoadRegionCountries _loadRegionCountries;
 
   Future<void> _onEvent(PlacesEvent event, Emitter<PlacesState> emit) =>
       switch (event) {
@@ -71,6 +79,9 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
     emit(PlacesState.loading(view));
     final map = await _loadMap(view);
     final log = await _getPlaceLog(const NoParams());
+    // Without the list, countries just offer no regions.
+    final regionCountries = (await _loadRegionCountries(const NoParams()))
+        .getOrElse((_) => const {});
     emit(switch ((map, log)) {
       (Left(value: final failure), _) => PlacesState.error(
         view,
@@ -84,6 +95,7 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
         view: view,
         map: map,
         log: log,
+        regionCountries: regionCountries,
         saveFailure: const None(),
       ),
     });

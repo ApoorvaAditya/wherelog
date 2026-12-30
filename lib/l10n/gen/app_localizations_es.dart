@@ -293,4 +293,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
     return '$countString';
   }
+
+  @override
+  String mapViewRegionsOf(String country) {
+    return 'Regiones de $country';
+  }
+
+  @override
+  String get mapViewBackToWorld => 'Mundo';
+
+  @override
+  String get placeShowRegions => 'Ver regiones';
 }

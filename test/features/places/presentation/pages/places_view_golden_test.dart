@@ -3,6 +3,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wherelog/features/places/domain/entities/place_map.dart';
 import 'package:wherelog/features/places/domain/failures/map_failure.dart';
 import 'package:wherelog/features/places/domain/services/place_log.dart';
 import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
@@ -30,6 +31,7 @@ PlacesState _loaded(MapView view) => PlacesState.loaded(
   view: view,
   map: bundledMap(view),
   log: _log,
+  regionCountries: const {},
   saveFailure: const None(),
 );
 
@@ -57,6 +59,17 @@ Future<void> main() async {
         GoldenTestScenario(
           name: 'world globe',
           child: _view(_loaded(MapView.world)),
+        ),
+        GoldenTestScenario(
+          name: 'regions of Canada',
+          child: _view(
+            _loaded(
+              MapView.regions(
+                countryOf('CA'),
+                const PlaceName(en: 'Canada', es: 'Canadá'),
+              ),
+            ),
+          ),
         ),
         GoldenTestScenario(
           name: 'US states',

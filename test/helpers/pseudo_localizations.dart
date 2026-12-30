@@ -253,4 +253,14 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String statsCount(int count) => pseudoLocalize(super.statsCount(count));
+
+  @override
+  String mapViewRegionsOf(String country) =>
+      pseudoLocalize(super.mapViewRegionsOf(country));
+
+  @override
+  String get mapViewBackToWorld => pseudoLocalize(super.mapViewBackToWorld);
+
+  @override
+  String get placeShowRegions => pseudoLocalize(super.placeShowRegions);
 }

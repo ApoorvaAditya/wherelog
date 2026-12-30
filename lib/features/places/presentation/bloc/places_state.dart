@@ -9,12 +9,14 @@ sealed class PlacesState with _$PlacesState {
   /// Loading [view].
   const factory loading(MapView view) = PlacesLoading;
 
-  /// [view]'s [map], with the levels of [log]. [saveFailure] is the last
-  /// change that could not be saved, if any.
+  /// [view]'s [map], with the levels of [log]. [regionCountries] can open a
+  /// map of their regions. [saveFailure] is the last change that could not
+  /// be saved, if any.
   const factory loaded({
     required MapView view,
     required PlaceMap map,
     required PlaceLog log,
+    required Set<CountryCode> regionCountries,
     required Option<VisitFailure> saveFailure,
   }) = PlacesLoaded;
 

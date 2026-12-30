@@ -538,6 +538,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}'**
   String statsCount(int count);
+
+  /// Title of the map of one country's first-level regions, such as 'Regions of Canada'.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions of {country}'**
+  String mapViewRegionsOf(String country);
+
+  /// Button on a country's regions map that goes back to the world map.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get mapViewBackToWorld;
+
+  /// Button on a country's sheet that opens the map of its regions, such as Canada's provinces.
+  ///
+  /// In en, this message translates to:
+  /// **'Show regions'**
+  String get placeShowRegions;
 }
 
 class _AppLocalizationsDelegate

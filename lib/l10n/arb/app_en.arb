@@ -351,5 +351,22 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "mapViewRegionsOf": "Regions of {country}",
+  "@mapViewRegionsOf": {
+    "description": "Title of the map of one country's first-level regions, such as 'Regions of Canada'.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "mapViewBackToWorld": "World",
+  "@mapViewBackToWorld": {
+    "description": "Button on a country's regions map that goes back to the world map."
+  },
+  "placeShowRegions": "Show regions",
+  "@placeShowRegions": {
+    "description": "Button on a country's sheet that opens the map of its regions, such as Canada's provinces."
   }
 }

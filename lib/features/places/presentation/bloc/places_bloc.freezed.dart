@@ -592,12 +592,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( MapView view)?  loading,TResult Function( MapView view,  PlaceMap map,  PlaceLog log,  Option<VisitFailure> saveFailure)?  loaded,TResult Function( MapView view,  PlacesLoadFailure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( MapView view)?  loading,TResult Function( MapView view,  PlaceMap map,  PlaceLog log,  Set<CountryCode> regionCountries,  Option<VisitFailure> saveFailure)?  loaded,TResult Function( MapView view,  PlacesLoadFailure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PlacesInitial() when initial != null:
 return initial();case PlacesLoading() when loading != null:
 return loading(_that.view);case PlacesLoaded() when loaded != null:
-return loaded(_that.view,_that.map,_that.log,_that.saveFailure);case PlacesError() when error != null:
+return loaded(_that.view,_that.map,_that.log,_that.regionCountries,_that.saveFailure);case PlacesError() when error != null:
 return error(_that.view,_that.failure);case _:
   return orElse();
 
@@ -616,12 +616,12 @@ return error(_that.view,_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( MapView view)  loading,required TResult Function( MapView view,  PlaceMap map,  PlaceLog log,  Option<VisitFailure> saveFailure)  loaded,required TResult Function( MapView view,  PlacesLoadFailure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( MapView view)  loading,required TResult Function( MapView view,  PlaceMap map,  PlaceLog log,  Set<CountryCode> regionCountries,  Option<VisitFailure> saveFailure)  loaded,required TResult Function( MapView view,  PlacesLoadFailure failure)  error,}) {final _that = this;
 switch (_that) {
 case PlacesInitial():
 return initial();case PlacesLoading():
 return loading(_that.view);case PlacesLoaded():
-return loaded(_that.view,_that.map,_that.log,_that.saveFailure);case PlacesError():
+return loaded(_that.view,_that.map,_that.log,_that.regionCountries,_that.saveFailure);case PlacesError():
 return error(_that.view,_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -636,12 +636,12 @@ return error(_that.view,_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( MapView view)?  loading,TResult? Function( MapView view,  PlaceMap map,  PlaceLog log,  Option<VisitFailure> saveFailure)?  loaded,TResult? Function( MapView view,  PlacesLoadFailure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( MapView view)?  loading,TResult? Function( MapView view,  PlaceMap map,  PlaceLog log,  Set<CountryCode> regionCountries,  Option<VisitFailure> saveFailure)?  loaded,TResult? Function( MapView view,  PlacesLoadFailure failure)?  error,}) {final _that = this;
 switch (_that) {
 case PlacesInitial() when initial != null:
 return initial();case PlacesLoading() when loading != null:
 return loading(_that.view);case PlacesLoaded() when loaded != null:
-return loaded(_that.view,_that.map,_that.log,_that.saveFailure);case PlacesError() when error != null:
+return loaded(_that.view,_that.map,_that.log,_that.regionCountries,_that.saveFailure);case PlacesError() when error != null:
 return error(_that.view,_that.failure);case _:
   return null;
 
@@ -754,12 +754,19 @@ as MapView,
 
 
 class PlacesLoaded implements PlacesState {
-  const PlacesLoaded({required this.view, required this.map, required this.log, required this.saveFailure});
+  const PlacesLoaded({required this.view, required this.map, required this.log, required  Set<CountryCode> regionCountries, required this.saveFailure}): _regionCountries = regionCountries;
   
 
  final  MapView view;
  final  PlaceMap map;
  final  PlaceLog log;
+ final  Set<CountryCode> _regionCountries;
+ Set<CountryCode> get regionCountries {
+  if (_regionCountries is EqualUnmodifiableSetView) return _regionCountries;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_regionCountries);
+}
+
  final  Option<VisitFailure> saveFailure;
 
 /// Create a copy of PlacesState
@@ -772,18 +779,18 @@ $PlacesLoadedCopyWith<PlacesLoaded> get copyWith => _$PlacesLoadedCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is PlacesLoaded&&(identical(other.view, view) || other.view == view)&&(identical(other.map, map) || other.map == map)&&(identical(other.log, log) || other.log == log)&&(identical(other.saveFailure, saveFailure) || other.saveFailure == saveFailure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PlacesLoaded&&(identical(other.view, view) || other.view == view)&&(identical(other.map, map) || other.map == map)&&(identical(other.log, log) || other.log == log)&&const DeepCollectionEquality().equals(other.regionCountries, _regionCountries)&&(identical(other.saveFailure, saveFailure) || other.saveFailure == saveFailure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,view,map,log,saveFailure);
+    return Object.hash(runtimeType,view,map,log,const DeepCollectionEquality().hash(_regionCountries),saveFailure);
 }
 
 @override
 String toString() {
-    return 'PlacesState.loaded(view: $view, map: $map, log: $log, saveFailure: $saveFailure)';
+    return 'PlacesState.loaded(view: $view, map: $map, log: $log, regionCountries: $regionCountries, saveFailure: $saveFailure)';
 }
 
 
@@ -794,7 +801,7 @@ abstract mixin class $PlacesLoadedCopyWith<$Res> implements $PlacesStateCopyWith
   factory $PlacesLoadedCopyWith(PlacesLoaded value, $Res Function(PlacesLoaded) _then) = _$PlacesLoadedCopyWithImpl;
 @useResult
 $Res call({
- MapView view, PlaceMap map, PlaceLog log, Option<VisitFailure> saveFailure
+ MapView view, PlaceMap map, PlaceLog log, Set<CountryCode> regionCountries, Option<VisitFailure> saveFailure
 });
 
 
@@ -811,12 +818,13 @@ class _$PlacesLoadedCopyWithImpl<$Res>
 
 /// Create a copy of PlacesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? view = null,Object? map = null,Object? log = null,Object? saveFailure = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? view = null,Object? map = null,Object? log = null,Object? regionCountries = null,Object? saveFailure = null,}) {
   return _then(PlacesLoaded(
 view: null == view ? _self.view : view // ignore: cast_nullable_to_non_nullable
 as MapView,map: null == map ? _self.map : map // ignore: cast_nullable_to_non_nullable
 as PlaceMap,log: null == log ? _self.log : log // ignore: cast_nullable_to_non_nullable
-as PlaceLog,saveFailure: null == saveFailure ? _self.saveFailure : saveFailure // ignore: cast_nullable_to_non_nullable
+as PlaceLog,regionCountries: null == regionCountries ? _self._regionCountries : regionCountries // ignore: cast_nullable_to_non_nullable
+as Set<CountryCode>,saveFailure: null == saveFailure ? _self.saveFailure : saveFailure // ignore: cast_nullable_to_non_nullable
 as Option<VisitFailure>,
   ));
 }
