@@ -12,6 +12,7 @@
 
 import 'package:app_core/app_core.dart' as _i130;
 import 'package:dio/dio.dart' as _i361;
+import 'package:flutter/services.dart' as _i281;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:wherelog/config/app_config.dart' as _i784;
@@ -40,14 +41,21 @@ import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bl
 import 'package:wherelog/features/places/application/clear_place.dart' as _i608;
 import 'package:wherelog/features/places/application/get_place_log.dart'
     as _i211;
+import 'package:wherelog/features/places/application/load_map.dart' as _i952;
 import 'package:wherelog/features/places/application/mark_place.dart' as _i555;
+import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
+    as _i729;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source.dart'
     as _i903;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source_impl.dart'
     as _i598;
 import 'package:wherelog/features/places/data/places_data_module.dart' as _i12;
+import 'package:wherelog/features/places/data/repositories/map_repository_impl.dart'
+    as _i345;
 import 'package:wherelog/features/places/data/repositories/visit_repository_impl.dart'
     as _i171;
+import 'package:wherelog/features/places/domain/repositories/i_map_repository.dart'
+    as _i863;
 import 'package:wherelog/features/places/domain/repositories/i_visit_repository.dart'
     as _i611;
 import 'package:wherelog/features/posts/application/get_posts.dart' as _i561;
@@ -116,6 +124,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final placesDataModule = _$PlacesDataModule();
     final appInfoModule = _$AppInfoModule();
     final offlineModule = _$OfflineModule();
     final sessionModule = _$SessionModule();
@@ -123,11 +132,11 @@ extension GetItInjectableX on _i174.GetIt {
     final reportingModule = _$ReportingModule();
     final settingsDataModule = _$SettingsDataModule();
     final loggingModule = _$LoggingModule();
-    final placesDataModule = _$PlacesDataModule();
     final counterDataModule = _$CounterDataModule();
     final dataErasureModule = _$DataErasureModule();
     final networkModule = _$NetworkModule();
     final postsDataModule = _$PostsDataModule();
+    gh.factory<_i281.AssetBundle>(() => placesDataModule.assetBundle);
     await gh.singletonAsync<_i130.AppInfo>(
       () => appInfoModule.appInfo(),
       preResolve: true,
@@ -190,6 +199,9 @@ extension GetItInjectableX on _i174.GetIt {
       instanceName: 'offline_cache',
       preResolve: true,
     );
+    gh.lazySingleton<_i729.MapAssetSource>(
+      () => _i729.BundleMapAssetSource(gh<_i281.AssetBundle>()),
+    );
     gh.lazySingleton<_i130.AccessTokenProvider>(
       () => _i641.SecureStorageAccessTokenProvider(gh<_i130.SecureStorage>()),
     );
@@ -250,6 +262,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.KeyValueStorage>(instanceName: 'counter'),
       ),
     );
+    gh.lazySingleton<_i863.IMapRepository>(
+      () => _i345.MapRepositoryImpl(
+        gh<_i729.MapAssetSource>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
     gh.factory<_i555.MarkPlace>(
       () => _i555.MarkPlace(
         gh<_i611.IVisitRepository>(),
@@ -266,6 +284,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i804.OfflineDataBloc>(
       () => _i804.OfflineDataBloc(gh<_i655.ClearOfflineData>()),
     );
+    gh.factory<_i952.LoadMap>(() => _i952.LoadMap(gh<_i863.IMapRepository>()));
     gh.lazySingleton<_i130.LocalDataEraser>(
       () => dataErasureModule.localDataEraser(
         gh<_i130.KeyValueStorageFactory>(),
@@ -351,6 +370,8 @@ extension GetItInjectableX on _i174.GetIt {
   }
 }
 
+class _$PlacesDataModule extends _i12.PlacesDataModule {}
+
 class _$AppInfoModule extends _i43.AppInfoModule {}
 
 class _$OfflineModule extends _i396.OfflineModule {}
@@ -364,8 +385,6 @@ class _$ReportingModule extends _i237.ReportingModule {}
 class _$SettingsDataModule extends _i709.SettingsDataModule {}
 
 class _$LoggingModule extends _i547.LoggingModule {}
-
-class _$PlacesDataModule extends _i12.PlacesDataModule {}
 
 class _$CounterDataModule extends _i489.CounterDataModule {}
 

@@ -1,0 +1,29 @@
+import 'package:flutter/services.dart' show AssetBundle;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:wherelog/features/places/data/datasources/map_asset_source.dart';
+import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+
+class _MockBundle extends Mock implements AssetBundle;
+
+void main() {
+  late _MockBundle bundle;
+  late BundleMapAssetSource source;
+
+  setUp(() {
+    bundle = _MockBundle();
+    source = BundleMapAssetSource(bundle);
+  });
+
+  test('reads the file of the view', () async {
+    when(() => bundle.loadString('assets/maps/us_states.json'))
+        .thenAnswer((_) async => '{}');
+    expect(await source.read(MapView.usStates), const Some('{}'));
+  });
+
+  test('a missing file is None, not a throw', () async {
+    when(() => bundle.loadString(any())).thenThrow(StateError('missing'));
+    expect(await source.read(MapView.world), const None());
+  });
+}

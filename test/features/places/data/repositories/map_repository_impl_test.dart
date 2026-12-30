@@ -1,0 +1,60 @@
+import 'package:app_core/app_core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:wherelog/features/places/data/datasources/map_asset_source.dart';
+import 'package:wherelog/features/places/data/repositories/map_repository_impl.dart';
+import 'package:wherelog/features/places/domain/entities/place_map.dart';
+import 'package:wherelog/features/places/domain/failures/map_failure.dart';
+import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+
+class _MockSource extends Mock implements MapAssetSource;
+
+class _MockLogger extends Mock implements AppLogger;
+
+void main() {
+  const raw =
+      '{"shapes":[{"fips":"17","en":"Illinois","polygons":[[[0,0,1,0,0,1]]]}]}';
+
+  late _MockSource source;
+  late _MockLogger logger;
+  late MapRepositoryImpl repository;
+
+  setUpAll(() => registerFallbackValue(MapView.world));
+
+  setUp(() {
+    source = _MockSource();
+    logger = _MockLogger();
+    repository = MapRepositoryImpl(source, logger);
+  });
+
+  test('decodes the map once and keeps it', () async {
+    when(() => source.read(MapView.usStates))
+        .thenAnswer((_) async => const Some(raw));
+    final first = await repository.load(MapView.usStates);
+    final second = await repository.load(MapView.usStates);
+    expect(first.getRight().toNullable()?.shapes, hasLength(1));
+    expect(second, first);
+    verify(() => source.read(MapView.usStates)).called(1);
+  });
+
+  for (final read in <Option<String>>[
+    const None(),
+    const Some('[]'),
+    const Some('{"shapes":[{"en":"x","polygons":[]}]}'),
+  ]) {
+    test('reports $read as unreadable', () async {
+      when(() => source.read(any())).thenAnswer((_) async => read);
+      expect(
+        await repository.load(MapView.usStates),
+        left<MapFailure, PlaceMap>(const MapFailure.unreadable()),
+      );
+      verify(
+        () => logger.error(
+          'Map data is unreadable',
+          fields: {'view': 'usStates'},
+        ),
+      ).called(1);
+    });
+  }
+}

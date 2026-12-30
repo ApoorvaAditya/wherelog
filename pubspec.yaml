@@ -98,6 +98,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/maps/
 
 # Debug-symbol upload for obfuscated release builds (tool/build_release.dart).
 # Credentials come from the environment, never from this file:
