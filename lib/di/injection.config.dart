@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:app_auth/app_auth.dart' as _i267;
 import 'package:app_core/app_core.dart' as _i130;
 import 'package:app_share/app_share.dart' as _i288;
 import 'package:dio/dio.dart' as _i361;
@@ -44,8 +45,6 @@ import 'package:wherelog/features/places/data/datasources/geolocator_location_so
     as _i841;
 import 'package:wherelog/features/places/data/datasources/map_asset_source.dart'
     as _i729;
-import 'package:wherelog/features/places/data/datasources/no_sync_remote.dart'
-    as _i489;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source.dart'
     as _i903;
 import 'package:wherelog/features/places/data/datasources/visit_local_data_source_impl.dart'
@@ -120,6 +119,8 @@ import 'package:wherelog/infrastructure/storage/flutter_secure_storage_impl.dart
     as _i456;
 import 'package:wherelog/infrastructure/storage/hive_key_value_storage_factory.dart'
     as _i210;
+import 'package:wherelog/infrastructure/sync/sync_module.dart' as _i510;
+import 'package:wherelog/infrastructure/sync/sync_server.dart' as _i623;
 import 'package:wherelog/infrastructure/time/time_module.dart' as _i642;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -138,7 +139,9 @@ extension GetItInjectableX on _i174.GetIt {
     final reportingModule = _$ReportingModule();
     final settingsDataModule = _$SettingsDataModule();
     final loggingModule = _$LoggingModule();
+    final syncServerModule = _$SyncServerModule();
     final dataErasureModule = _$DataErasureModule();
+    final syncModule = _$SyncModule();
     final networkModule = _$NetworkModule();
     gh.factory<_i281.AssetBundle>(() => placesDataModule.assetBundle);
     await gh.singletonAsync<_i130.AppInfo>(
@@ -158,7 +161,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i130.SessionExpiryListener>(
       () => const _i686.NoSessionExpiryListener(),
     );
-    gh.lazySingleton<_i317.ISyncRemote>(() => const _i489.NoSyncRemote());
     gh.factory<_i783.SharePrint>(
       () => _i783.SharePrint(gh<_i288.ShareService>()),
     );
@@ -208,6 +210,13 @@ extension GetItInjectableX on _i174.GetIt {
     await gh.singletonAsync<_i130.KeyValueStorage>(
       () => offlineModule.offlineCacheStore(gh<_i130.KeyValueStorageFactory>()),
       instanceName: 'offline_cache',
+      preResolve: true,
+    );
+    await gh.singletonAsync<_i623.SyncServer>(
+      () => syncServerModule.syncServer(
+        gh<_i784.AppConfig>(),
+        gh<_i130.SecureStorage>(),
+      ),
       preResolve: true,
     );
     gh.lazySingleton<_i729.MapAssetSource>(
@@ -307,15 +316,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i804.OfflineDataBloc>(
       () => _i804.OfflineDataBloc(gh<_i655.ClearOfflineData>()),
     );
-    gh.factory<_i914.SyncVisits>(
-      () => _i914.SyncVisits(
-        gh<_i611.IVisitRepository>(),
-        gh<_i317.ISyncRemote>(),
-      ),
-    );
     gh.factory<_i952.LoadMap>(() => _i952.LoadMap(gh<_i863.IMapRepository>()));
     gh.factory<_i166.LoadRegionCountries>(
       () => _i166.LoadRegionCountries(gh<_i863.IMapRepository>()),
+    );
+    gh.lazySingleton<_i267.AuthService>(
+      () =>
+          syncModule.authService(gh<_i623.SyncServer>(), gh<_i130.AppLogger>()),
+    );
+    gh.lazySingleton<_i317.ISyncRemote>(
+      () =>
+          syncModule.syncRemote(gh<_i623.SyncServer>(), gh<_i130.AppLogger>()),
     );
     gh.lazySingleton<_i130.LocalDataEraser>(
       () => dataErasureModule.localDataEraser(
@@ -389,6 +400,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i783.SharePrint>(),
       ),
     );
+    gh.factory<_i914.SyncVisits>(
+      () => _i914.SyncVisits(
+        gh<_i611.IVisitRepository>(),
+        gh<_i317.ISyncRemote>(),
+      ),
+    );
     gh.factory<_i815.SettingsBloc>(
       () => _i815.SettingsBloc(
         gh<_i845.GetSettings>(),
@@ -432,6 +449,10 @@ class _$SettingsDataModule extends _i709.SettingsDataModule {}
 
 class _$LoggingModule extends _i547.LoggingModule {}
 
+class _$SyncServerModule extends _i623.SyncServerModule {}
+
 class _$DataErasureModule extends _i1030.DataErasureModule {}
+
+class _$SyncModule extends _i510.SyncModule {}
 
 class _$NetworkModule extends _i255.NetworkModule {}

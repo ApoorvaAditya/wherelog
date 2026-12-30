@@ -14,10 +14,12 @@ void main() {
     String appEnv = '',
     String apiBaseUrl = '',
     String sentryDsn = '',
+    String syncUrl = '',
   }) => AppConfig.parse(
     appEnv: appEnv,
     apiBaseUrl: apiBaseUrl,
     sentryDsn: sentryDsn,
+    syncUrl: syncUrl,
   );
 
   test('defaults to development with a localhost API', () {
@@ -50,6 +52,7 @@ void main() {
       appEnv: 'staging',
       apiBaseUrl: 'https://staging.example.com',
       sentryDsn: '',
+      syncUrl: '',
       flavor: const Some('staging'),
     );
     expect(matching.isRight(), isTrue);
@@ -58,6 +61,7 @@ void main() {
       appEnv: '',
       apiBaseUrl: '',
       sentryDsn: '',
+      syncUrl: '',
       flavor: const Some('production'),
     );
     expect(
@@ -101,12 +105,44 @@ void main() {
     );
   });
 
+  test('no sync server keeps marks on the device', () {
+    expect(
+      parse().map((c) => c.syncUrl),
+      right<ConfigFailure, Option<HttpUrl>>(const None()),
+    );
+  });
+
+  test('a sync server must use https outside development', () {
+    expect(
+      parse(
+        appEnv: 'production',
+        apiBaseUrl: 'https://api.example.com',
+        syncUrl: 'http://sync.example.com',
+      ),
+      left<ConfigFailure, AppConfig>(
+        const ConfigFailure.invalid('SYNC_URL', 'http://sync.example.com'),
+      ),
+    );
+    expect(parse(syncUrl: 'http://127.0.0.1:8090').isRight(), isTrue);
+    expect(
+      parse(syncUrl: 'not a url'),
+      left<ConfigFailure, AppConfig>(
+        const ConfigFailure.invalid('SYNC_URL', 'not a url'),
+      ),
+    );
+  });
+
   test('parses a full production config', () {
     final config = parse(
       appEnv: 'production',
       apiBaseUrl: 'https://api.example.com',
       sentryDsn: 'https://key@sentry.example.com/1',
+      syncUrl: 'https://sync.example.com',
     ).getOrElse((f) => fail('$f'));
+    expect(
+      config.syncUrl.map((url) => url.uri.host),
+      const Some('sync.example.com'),
+    );
     expect(config.environment, AppEnvironment.production);
     expect(config.apiBaseUrl.uri.host, 'api.example.com');
     expect(config.sentryDsn.isSome(), isTrue);
@@ -122,6 +158,7 @@ void main() {
         appEnv: json['APP_ENV'] ?? '',
         apiBaseUrl: json['API_BASE_URL'] ?? '',
         sentryDsn: json['SENTRY_DSN'] ?? '',
+        syncUrl: json['SYNC_URL'] ?? '',
       );
       expect(
         result.map((c) => c.environment),

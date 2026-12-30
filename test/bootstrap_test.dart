@@ -26,6 +26,7 @@ AppConfig _config() => AppConfig.parse(
   appEnv: 'development',
   apiBaseUrl: 'https://api.example.com',
   sentryDsn: '',
+  syncUrl: '',
 ).getOrElse((f) => fail('$f'));
 
 void main() {

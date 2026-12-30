@@ -15,6 +15,7 @@ API keys, tokens or passwords here. A Sentry DSN and public API URLs are fine.
 | `APP_ENV` | yes (`development` when omitted) | `development`, `staging` or `production` |
 | `API_BASE_URL` | staging/production | Absolute `http(s)` base URL of the backend |
 | `SENTRY_DSN` | no | Empty disables crash reporting |
+| `SYNC_URL` | no | The PocketBase server marks sync with (`https` outside development); empty keeps marks on the device and hides sign-in |
 
 `AppConfig.fromEnvironment()` validates these at startup; invalid config shows
 the startup error screen instead of running with bad values.
