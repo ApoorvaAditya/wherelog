@@ -13,6 +13,7 @@ import 'package:wherelog/features/places/domain/value_objects/place_ref.dart';
 import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
 import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
 import 'package:wherelog/features/places/presentation/l10n/places_failure_message.dart';
+import 'package:wherelog/features/places/presentation/routes/print_route.dart';
 import 'package:wherelog/features/places/presentation/routes/stats_route.dart';
 import 'package:wherelog/features/places/presentation/widgets/flat_place_map.dart';
 import 'package:wherelog/features/places/presentation/widgets/globe_place_map.dart';
@@ -49,6 +50,12 @@ class PlacesView extends HookWidget {
             label: l10n.statsOpenTooltip,
             emphasis: ButtonEmphasis.subtle,
             onPressed: () => const StatsRoute().push<void>(context),
+          ),
+          AdaptiveIconButton(
+            icon: AppIcons.share,
+            label: l10n.printOpenTooltip,
+            emphasis: ButtonEmphasis.subtle,
+            onPressed: () => const PrintRoute().push<void>(context),
           ),
           AdaptiveIconButton(
             icon: AppIcons.settings,

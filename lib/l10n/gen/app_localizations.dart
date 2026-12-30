@@ -682,6 +682,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every county in a state'**
   String get milestoneEveryCountyOfAState;
+
+  /// Title of the screen that previews and shares a map image.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a print'**
+  String get printTitle;
+
+  /// Button on the places screen that opens the share print screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a print'**
+  String get printOpenTooltip;
+
+  /// Headline printed on the shared map image.
+  ///
+  /// In en, this message translates to:
+  /// **'Where I\'ve been'**
+  String get printHeadline;
+
+  /// Button that opens the share sheet with the map image.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get printShare;
+
+  /// Text shared along with the map image.
+  ///
+  /// In en, this message translates to:
+  /// **'Where I\'ve been, marked in Wherelog'**
+  String get printShareText;
+
+  /// Shown when sharing the map image fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the share sheet. Try again.'**
+  String get printShareError;
+
+  /// Screen reader label for the print preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Print of the {map} map'**
+  String printSemanticLabel(String map);
 }
 
 class _AppLocalizationsDelegate

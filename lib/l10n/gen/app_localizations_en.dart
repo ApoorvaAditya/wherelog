@@ -435,4 +435,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get milestoneEveryCountyOfAState => 'Every county in a state';
+
+  @override
+  String get printTitle => 'Share a print';
+
+  @override
+  String get printOpenTooltip => 'Share a print';
+
+  @override
+  String get printHeadline => 'Where I\'ve been';
+
+  @override
+  String get printShare => 'Share';
+
+  @override
+  String get printShareText => 'Where I\'ve been, marked in Wherelog';
+
+  @override
+  String get printShareError => 'Couldn\'t open the share sheet. Try again.';
+
+  @override
+  String printSemanticLabel(String map) {
+    return 'Print of the $map map';
+  }
 }

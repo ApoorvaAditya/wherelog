@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:wherelog/app/not_found_page.dart';
 import 'package:wherelog/features/places/presentation/routes/milestones_route.dart';
 import 'package:wherelog/features/places/presentation/routes/places_route.dart';
+import 'package:wherelog/features/places/presentation/routes/print_route.dart';
 import 'package:wherelog/features/places/presentation/routes/stats_route.dart';
 import 'package:wherelog/features/settings/presentation/routes/settings_route.dart';
 
@@ -29,7 +30,13 @@ GoRouter createAppRouter({
   refreshListenable: refreshListenable,
   redirect: (_, state) =>
       policy.redirect(session.state, state.uri).toNullable(),
-  routes: [$placesRoute, $statsRoute, $milestonesRoute, $settingsRoute],
+  routes: [
+    $placesRoute,
+    $statsRoute,
+    $milestonesRoute,
+    $printRoute,
+    $settingsRoute,
+  ],
   errorBuilder: (_, _) => const NotFoundPage(),
   // Keeps native Liquid Glass views below sheets and dialogs pushed on top.
   observers: [CNTabBarRouteObserver()],

@@ -433,4 +433,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get milestoneEveryCountyOfAState => 'Todos los condados de un estado';
+
+  @override
+  String get printTitle => 'Compartir una lámina';
+
+  @override
+  String get printOpenTooltip => 'Compartir una lámina';
+
+  @override
+  String get printHeadline => 'Donde he estado';
+
+  @override
+  String get printShare => 'Compartir';
+
+  @override
+  String get printShareText => 'Donde he estado, marcado en Wherelog';
+
+  @override
+  String get printShareError =>
+      'No se pudo abrir el menú para compartir. Inténtalo de nuevo.';
+
+  @override
+  String printSemanticLabel(String map) {
+    return 'Lámina del mapa $map';
+  }
 }

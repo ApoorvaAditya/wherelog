@@ -97,5 +97,12 @@
   "milestoneWestCoast": "Costa oeste",
   "milestoneFourCorners": "Four Corners",
   "milestoneUsCounties": "{count} condados",
-  "milestoneEveryCountyOfAState": "Todos los condados de un estado"
+  "milestoneEveryCountyOfAState": "Todos los condados de un estado",
+  "printTitle": "Compartir una lámina",
+  "printOpenTooltip": "Compartir una lámina",
+  "printHeadline": "Donde he estado",
+  "printShare": "Compartir",
+  "printShareText": "Donde he estado, marcado en Wherelog",
+  "printShareError": "No se pudo abrir el menú para compartir. Inténtalo de nuevo.",
+  "printSemanticLabel": "Lámina del mapa {map}"
 }
