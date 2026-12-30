@@ -26,6 +26,7 @@ import 'package:wherelog/features/places/presentation/pages/milestones_view.dart
 import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/features/places/presentation/pages/print_view.dart';
 import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
+import 'package:wherelog/features/places/presentation/widgets/review_sheet.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
 import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wherelog/features/settings/presentation/pages/settings_page.dart';
@@ -33,6 +34,9 @@ import 'package:wherelog/l10n/l10n.dart';
 import 'package:wherelog/theme/app_theme.dart';
 
 import '../../tool/pseudo_localizations.dart';
+import '../features/places/presentation/widgets/review_sheet_test.dart'
+    show sampleReview;
+import '../helpers/detection.dart';
 import '../helpers/places_fixtures.dart';
 import '../helpers/places_maps.dart';
 import '../helpers/pseudo.dart';
@@ -211,9 +215,11 @@ void main() {
             );
             await _pump(
               tester,
-              BlocProvider<PlacesBloc>.value(
-                value: bloc,
-                child: const PlacesView(),
+              withDetection(
+                BlocProvider<PlacesBloc>.value(
+                  value: bloc,
+                  child: const PlacesView(),
+                ),
               ),
               scale: 2,
               direction: direction,
@@ -308,6 +314,22 @@ void main() {
             BlocProvider<PrintBloc>.value(
               value: bloc,
               child: const PrintView(),
+            ),
+            scale: 2,
+            direction: direction,
+          );
+          expect(tester.takeException(), isNull, reason: 'no overflow');
+          expect(_unlocalized(tester), isEmpty);
+        });
+
+        testWidgets('ReviewSheet', (tester) async {
+          await _pump(
+            tester,
+            Scaffold(
+              body: withDetection(
+                const ReviewSheet(),
+                bloc: detectionBlocIn(sampleReview),
+              ),
             ),
             scale: 2,
             direction: direction,

@@ -724,6 +724,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Print of the {map} map'**
   String printSemanticLabel(String map);
+
+  /// App bar button that opens the places found from the phone's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Places from your location'**
+  String get reviewOpenTooltip;
+
+  /// Title of the sheet with places found from the phone's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Places from your location'**
+  String get reviewTitle;
+
+  /// Switch that turns finding places from the phone's location on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Find places as I travel'**
+  String get reviewSwitch;
+
+  /// Explains the switch that finds places from the phone's location.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks roughly where you are after you move a few kilometers. Nothing is marked until you confirm it here.'**
+  String get reviewSwitchHint;
+
+  /// Shown when location is allowed only while the app is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Places are found only while Wherelog is open. To find them in the background, allow location all the time in your phone\'s settings.'**
+  String get reviewAccessWhileOpen;
+
+  /// Shown when location access was not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is off. You can allow it in your phone\'s settings.'**
+  String get reviewAccessDenied;
+
+  /// Shown when the device has no location, or it is turned off.
+  ///
+  /// In en, this message translates to:
+  /// **'Location isn\'t available on this device right now.'**
+  String get reviewAccessUnavailable;
+
+  /// Header of the list of places waiting to be confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get reviewWaiting;
+
+  /// Shown when no found places are waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review.'**
+  String get reviewNothing;
+
+  /// When a found place was first seen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen {date}'**
+  String reviewSeenOn(DateTime date);
+
+  /// A found place's state or country, then when it was seen.
+  ///
+  /// In en, this message translates to:
+  /// **'{where} · {seen}'**
+  String reviewWhereSeen(String where, String seen);
+
+  /// Button that removes a found place from the list without marking it.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss {place}'**
+  String reviewDismiss(String place);
+
+  /// Banner on the places screen when found places are waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place to review} other{{count} places to review}}'**
+  String reviewBanner(int count);
+
+  /// Button on the banner that opens the found places.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewBannerAction;
+
+  /// Title of the Android notification shown while places are found in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'Wherelog is finding places'**
+  String get reviewNoticeTitle;
+
+  /// Text of the Android notification shown while places are found in the background.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this off under Places from your location.'**
+  String get reviewNoticeText;
 }
 
 class _AppLocalizationsDelegate

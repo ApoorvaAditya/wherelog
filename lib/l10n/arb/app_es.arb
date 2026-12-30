@@ -104,5 +104,21 @@
   "printShare": "Compartir",
   "printShareText": "Donde he estado, marcado en Wherelog",
   "printShareError": "No se pudo abrir el menú para compartir. Inténtalo de nuevo.",
-  "printSemanticLabel": "Lámina del mapa {map}"
+  "printSemanticLabel": "Lámina del mapa {map}",
+  "reviewOpenTooltip": "Lugares según tu ubicación",
+  "reviewTitle": "Lugares según tu ubicación",
+  "reviewSwitch": "Encontrar lugares mientras viajo",
+  "reviewSwitchHint": "Revisa más o menos dónde estás cuando te mueves unos kilómetros. No se marca nada hasta que lo confirmes aquí.",
+  "reviewAccessWhileOpen": "Solo se encuentran lugares con Wherelog abierto. Para encontrarlos en segundo plano, permite la ubicación siempre en los ajustes del teléfono.",
+  "reviewAccessDenied": "El acceso a la ubicación está desactivado. Puedes permitirlo en los ajustes del teléfono.",
+  "reviewAccessUnavailable": "La ubicación no está disponible en este dispositivo ahora.",
+  "reviewWaiting": "Por revisar",
+  "reviewNothing": "Nada por revisar.",
+  "reviewSeenOn": "Visto el {date}",
+  "reviewWhereSeen": "{where} · {seen}",
+  "reviewDismiss": "Descartar {place}",
+  "reviewBanner": "{count, plural, =1{1 lugar por revisar} other{{count} lugares por revisar}}",
+  "reviewBannerAction": "Revisar",
+  "reviewNoticeTitle": "Wherelog está buscando lugares",
+  "reviewNoticeText": "Desactívalo en Lugares según tu ubicación."
 }

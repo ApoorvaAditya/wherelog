@@ -553,5 +553,96 @@
         "example": "World"
       }
     }
+  },
+  "reviewOpenTooltip": "Places from your location",
+  "@reviewOpenTooltip": {
+    "description": "App bar button that opens the places found from the phone's location."
+  },
+  "reviewTitle": "Places from your location",
+  "@reviewTitle": {
+    "description": "Title of the sheet with places found from the phone's location."
+  },
+  "reviewSwitch": "Find places as I travel",
+  "@reviewSwitch": {
+    "description": "Switch that turns finding places from the phone's location on or off."
+  },
+  "reviewSwitchHint": "Checks roughly where you are after you move a few kilometers. Nothing is marked until you confirm it here.",
+  "@reviewSwitchHint": {
+    "description": "Explains the switch that finds places from the phone's location."
+  },
+  "reviewAccessWhileOpen": "Places are found only while Wherelog is open. To find them in the background, allow location all the time in your phone's settings.",
+  "@reviewAccessWhileOpen": {
+    "description": "Shown when location is allowed only while the app is open."
+  },
+  "reviewAccessDenied": "Location access is off. You can allow it in your phone's settings.",
+  "@reviewAccessDenied": {
+    "description": "Shown when location access was not allowed."
+  },
+  "reviewAccessUnavailable": "Location isn't available on this device right now.",
+  "@reviewAccessUnavailable": {
+    "description": "Shown when the device has no location, or it is turned off."
+  },
+  "reviewWaiting": "To review",
+  "@reviewWaiting": {
+    "description": "Header of the list of places waiting to be confirmed."
+  },
+  "reviewNothing": "Nothing to review.",
+  "@reviewNothing": {
+    "description": "Shown when no found places are waiting."
+  },
+  "reviewSeenOn": "Seen {date}",
+  "@reviewSeenOn": {
+    "description": "When a found place was first seen.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "reviewWhereSeen": "{where} · {seen}",
+  "@reviewWhereSeen": {
+    "description": "A found place's state or country, then when it was seen.",
+    "placeholders": {
+      "where": {
+        "type": "String",
+        "example": "Illinois, United States"
+      },
+      "seen": {
+        "type": "String",
+        "example": "Seen Dec 30"
+      }
+    }
+  },
+  "reviewDismiss": "Dismiss {place}",
+  "@reviewDismiss": {
+    "description": "Button that removes a found place from the list without marking it.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Chicago"
+      }
+    }
+  },
+  "reviewBanner": "{count, plural, =1{1 place to review} other{{count} places to review}}",
+  "@reviewBanner": {
+    "description": "Banner on the places screen when found places are waiting.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBannerAction": "Review",
+  "@reviewBannerAction": {
+    "description": "Button on the banner that opens the found places."
+  },
+  "reviewNoticeTitle": "Wherelog is finding places",
+  "@reviewNoticeTitle": {
+    "description": "Title of the Android notification shown while places are found in the background."
+  },
+  "reviewNoticeText": "Turn this off under Places from your location.",
+  "@reviewNoticeText": {
+    "description": "Text of the Android notification shown while places are found in the background."
   }
 }

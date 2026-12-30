@@ -66,6 +66,10 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
           ),
         ),
         PlacesCleared(:final place) => _save(emit, () => _clearPlace(place)),
+        PlacesLogChanged(:final log) => _save(
+          emit,
+          () => Future.syncValue(right(log)),
+        ),
       };
 
   static MapView _viewOf(PlacesState state) => switch (state) {

@@ -21,6 +21,8 @@ _CityModel _$CityModelFromJson(Map<String, dynamic> json) => _CityModel(
   en: json['en'] as String,
   filedUnder: json['in'] as String,
   whereEn: json['where_en'] as String,
+  lat: (json['lat'] as num).toDouble(),
+  lon: (json['lon'] as num).toDouble(),
   es: json['es'] as String?,
   whereEs: json['where_es'] as String?,
 );
@@ -31,6 +33,8 @@ Map<String, dynamic> _$CityModelToJson(_CityModel instance) =>
       'en': instance.en,
       'in': instance.filedUnder,
       'where_en': instance.whereEn,
+      'lat': instance.lat,
+      'lon': instance.lon,
       'es': instance.es,
       'where_es': instance.whereEs,
     };

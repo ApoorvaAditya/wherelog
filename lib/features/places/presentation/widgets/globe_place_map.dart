@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
+import 'package:wherelog/features/places/domain/services/geometry.dart';
 import 'package:wherelog/features/places/presentation/widgets/globe_projection.dart';
 
 /// The world on a globe: drag to turn it, tap a country.
