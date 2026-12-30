@@ -8,7 +8,7 @@ part 'counter_route.g.dart';
 ///
 /// Navigate with `const CounterRoute().go(context)`; never with string paths.
 /// The generated `$counterRoute` is registered in `app/app_router.dart`.
-@TypedGoRoute<CounterRoute>(path: '/')
+@TypedGoRoute<CounterRoute>(path: '/counter')
 class CounterRoute extends GoRouteData with $CounterRoute {
   /// Creates the route.
   const new();

@@ -69,6 +69,20 @@ abstract final class AppIcons {
     sfSymbol: 'checkmark',
   );
 
+  /// Show places on a map.
+  static const AppIcon map = AppIcon._(
+    material: Icons.map_outlined,
+    cupertino: CupertinoIcons.map,
+    sfSymbol: 'map',
+  );
+
+  /// Show places as a list.
+  static const AppIcon list = AppIcon._(
+    material: Icons.format_list_bulleted,
+    cupertino: CupertinoIcons.list_bullet,
+    sfSymbol: 'list.bullet',
+  );
+
   /// Choose from a list.
   static const AppIcon choose = AppIcon._(
     material: Icons.unfold_more,

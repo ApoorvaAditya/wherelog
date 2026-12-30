@@ -3,12 +3,21 @@ import 'dart:io';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/app/not_found_page.dart';
+import 'package:wherelog/design_system/adaptive_buttons.dart';
 import 'package:wherelog/features/counter/domain/failures/counter_failure.dart';
 import 'package:wherelog/features/counter/presentation/bloc/counter_bloc.dart';
 import 'package:wherelog/features/counter/presentation/pages/counter_view.dart';
 import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wherelog/features/places/domain/entities/place_map.dart';
+import 'package:wherelog/features/places/domain/failures/map_failure.dart';
+import 'package:wherelog/features/places/domain/services/place_log.dart';
+import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/domain/value_objects/visit_level.dart';
+import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/pages/places_view.dart';
 import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
 import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wherelog/features/settings/presentation/pages/settings_page.dart';
@@ -18,6 +27,7 @@ import 'package:wherelog/theme/app_theme.dart';
 // The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';
 import '../helpers/fixtures.dart';
+import '../helpers/places_fixtures.dart';
 import '../helpers/pseudo.dart';
 
 class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
@@ -25,6 +35,9 @@ class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
+
+class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
+    implements PlacesBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -133,6 +146,76 @@ void main() {
               scale: 2,
               direction: direction,
             );
+            expect(tester.takeException(), isNull, reason: 'no overflow');
+            expect(_unlocalized(tester), isEmpty);
+          });
+        }
+
+        final states = PlaceMap(
+          view: MapView.usStates,
+          shapes: [
+            MapShape(
+              place: illinois,
+              name: const PlaceName(en: 'Illinois', es: 'Illinois'),
+              polygons: const [
+                [
+                  [0, 0, 100, 0, 100, 100, 0, 100],
+                ],
+              ],
+            ),
+          ],
+          backdrop: const [],
+        );
+        for (final (name, state, showList) in [
+          (
+            'map',
+            PlacesState.loaded(
+              view: MapView.usStates,
+              map: states,
+              log: PlaceLog.of([recordOf(illinois, VisitLevel.lived)]),
+              saveFailure: const None(),
+            ),
+            false,
+          ),
+          (
+            'list',
+            PlacesState.loaded(
+              view: MapView.usStates,
+              map: states,
+              log: PlaceLog.of([recordOf(illinois, VisitLevel.lived)]),
+              saveFailure: const None(),
+            ),
+            true,
+          ),
+          (
+            'error',
+            const PlacesState.error(
+              MapView.world,
+              PlacesLoadFailure.map(MapFailure.unreadable()),
+            ),
+            false,
+          ),
+        ]) {
+          testWidgets('PlacesView ($name)', (tester) async {
+            final bloc = _MockPlacesBloc();
+            whenListen(
+              bloc,
+              const Stream<PlacesState>.empty(),
+              initialState: state,
+            );
+            await _pump(
+              tester,
+              BlocProvider<PlacesBloc>.value(
+                value: bloc,
+                child: const PlacesView(),
+              ),
+              scale: 2,
+              direction: direction,
+            );
+            if (showList) {
+              await tester.tap(find.byType(AdaptiveIconButton).first);
+              await tester.pump();
+            }
             expect(tester.takeException(), isNull, reason: 'no overflow');
             expect(_unlocalized(tester), isEmpty);
           });

@@ -210,4 +210,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineDataClearFailed =>
       'Couldn\'t clear all offline data. Please try again.';
+
+  @override
+  String get mapViewWorld => 'World';
+
+  @override
+  String get mapViewUsStates => 'US states';
+
+  @override
+  String get mapViewUsCounties => 'US counties';
+
+  @override
+  String get mapViewSemanticLabel => 'Map to show';
+
+  @override
+  String get visitLevelLived => 'Lived';
+
+  @override
+  String get visitLevelStayedOvernight => 'Stayed overnight';
+
+  @override
+  String get visitLevelVisited => 'Visited';
+
+  @override
+  String get visitLevelPassedThrough => 'Passed through';
+
+  @override
+  String get visitLevelAirportOnly => 'Airport only';
+
+  @override
+  String get visitLevelCounts => 'Counts as visited';
+
+  @override
+  String get visitLevelDoesNotCount => 'Kept, but doesn\'t count';
+
+  @override
+  String get placeNotMarked => 'Not marked';
+
+  @override
+  String placeLevelFromInside(String level) {
+    return '$level, from places inside it';
+  }
+
+  @override
+  String get placeSheetHeader => 'How well do you know it?';
+
+  @override
+  String get placeClearMark => 'Clear mark';
+
+  @override
+  String get placesShowList => 'Show list';
+
+  @override
+  String get placesShowMap => 'Show map';
+
+  @override
+  String get placesSearchLabel => 'Search places';
+
+  @override
+  String get placesNoMatches => 'No places match';
+
+  @override
+  String placesVisitedSummary(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString of $totalString visited';
+  }
+
+  @override
+  String placesMapSemanticLabel(String map) {
+    return 'Map of $map. To mark places with a screen reader, show the list.';
+  }
+
+  @override
+  String get placesLoadError => 'Your places could not be loaded.';
+
+  @override
+  String get placesRetry => 'Try again';
+
+  @override
+  String get placesSaveError => 'That change could not be saved.';
 }

@@ -182,4 +182,83 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String get offlineDataClearFailed =>
       pseudoLocalize(super.offlineDataClearFailed);
+
+  @override
+  String get mapViewWorld => pseudoLocalize(super.mapViewWorld);
+
+  @override
+  String get mapViewUsStates => pseudoLocalize(super.mapViewUsStates);
+
+  @override
+  String get mapViewUsCounties => pseudoLocalize(super.mapViewUsCounties);
+
+  @override
+  String get mapViewSemanticLabel => pseudoLocalize(super.mapViewSemanticLabel);
+
+  @override
+  String get visitLevelLived => pseudoLocalize(super.visitLevelLived);
+
+  @override
+  String get visitLevelStayedOvernight =>
+      pseudoLocalize(super.visitLevelStayedOvernight);
+
+  @override
+  String get visitLevelVisited => pseudoLocalize(super.visitLevelVisited);
+
+  @override
+  String get visitLevelPassedThrough =>
+      pseudoLocalize(super.visitLevelPassedThrough);
+
+  @override
+  String get visitLevelAirportOnly =>
+      pseudoLocalize(super.visitLevelAirportOnly);
+
+  @override
+  String get visitLevelCounts => pseudoLocalize(super.visitLevelCounts);
+
+  @override
+  String get visitLevelDoesNotCount =>
+      pseudoLocalize(super.visitLevelDoesNotCount);
+
+  @override
+  String get placeNotMarked => pseudoLocalize(super.placeNotMarked);
+
+  @override
+  String placeLevelFromInside(String level) =>
+      pseudoLocalize(super.placeLevelFromInside(level));
+
+  @override
+  String get placeSheetHeader => pseudoLocalize(super.placeSheetHeader);
+
+  @override
+  String get placeClearMark => pseudoLocalize(super.placeClearMark);
+
+  @override
+  String get placesShowList => pseudoLocalize(super.placesShowList);
+
+  @override
+  String get placesShowMap => pseudoLocalize(super.placesShowMap);
+
+  @override
+  String get placesSearchLabel => pseudoLocalize(super.placesSearchLabel);
+
+  @override
+  String get placesNoMatches => pseudoLocalize(super.placesNoMatches);
+
+  @override
+  String placesVisitedSummary(int count, int total) =>
+      pseudoLocalize(super.placesVisitedSummary(count, total));
+
+  @override
+  String placesMapSemanticLabel(String map) =>
+      pseudoLocalize(super.placesMapSemanticLabel(map));
+
+  @override
+  String get placesLoadError => pseudoLocalize(super.placesLoadError);
+
+  @override
+  String get placesRetry => pseudoLocalize(super.placesRetry);
+
+  @override
+  String get placesSaveError => pseudoLocalize(super.placesSaveError);
 }

@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:injectable/injectable.dart';
 import 'package:wherelog/infrastructure/storage/app_storage_namespace.dart';
 
@@ -16,4 +17,7 @@ abstract class PlacesDataModule {
   Future<KeyValueStorage> placesKeyValueStorage(
     KeyValueStorageFactory factory,
   ) => factory.open(AppStorageNamespace.places);
+
+  /// The bundle the app's map files ship in.
+  AssetBundle get assetBundle => rootBundle;
 }
