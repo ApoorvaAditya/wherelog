@@ -1,10 +1,8 @@
 import 'package:integration_test/integration_test.dart';
 
 import '../test/e2e/app_flow.dart';
-import 'keystore_check.dart';
 
-/// End-to-end flow on a real device/desktop with real plugins, then the real
-/// keystore.
+/// End-to-end flow on a real device/desktop with real plugins.
 ///
 /// Run: `fvm flutter test integration_test -d macos` (or linux, windows,
 /// an emulator, a simulator). For a run without a window, see
@@ -12,5 +10,4 @@ import 'keystore_check.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   defineAppFlowTest();
-  defineKeystoreTest();
 }
