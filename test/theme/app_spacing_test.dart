@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template/theme/app_spacing.dart';
+import 'package:wherelog/theme/app_spacing.dart';
 
 void main() {
   const a = AppSpacing.regular;

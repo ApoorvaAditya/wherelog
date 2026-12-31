@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/app_theme.dart';
 
 /// Phone-sized frame for screen goldens.
 const Size goldenPhoneSize = Size(390, 720);

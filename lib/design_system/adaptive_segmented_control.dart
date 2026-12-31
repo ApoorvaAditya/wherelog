@@ -2,7 +2,7 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNSegmentedControl, PlatformVersion;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/ui_style.dart';
+import 'package:wherelog/design_system/ui_style.dart';
 
 /// Single choice among the values of an enum: a native (Liquid Glass)
 /// segmented control on Apple platforms, a Material `SegmentedButton`
@@ -40,12 +40,16 @@ class AdaptiveSegmentedControl<T extends Enum> extends StatelessWidget {
   /// Native controls are 32pt. The package's Cupertino fallback (iOS < 26)
   /// needs 48pt or it overflows at the default height. Mirrors the
   /// package's own native-vs-fallback decision.
-  static double get _appleHeight => appleHeight(
-    nativeControls:
-        PlatformVersion.shouldUseNativeControls &&
-        (defaultTargetPlatform == TargetPlatform.iOS ||
-            defaultTargetPlatform == TargetPlatform.macOS),
-  );
+  ///
+  /// Both conditions are read up front, so every line runs on any test host
+  /// (a short-circuit left the platform check unrun on Linux CI).
+  static double get _appleHeight {
+    final applePlatform =
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+    final nativeControls = PlatformVersion.shouldUseNativeControls;
+    return appleHeight(nativeControls: nativeControls && applePlatform);
+  }
 
   /// The control height for native glass ([nativeControls]) or the fallback.
   @visibleForTesting

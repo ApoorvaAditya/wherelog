@@ -5,18 +5,21 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/app.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/infrastructure/session/no_session_status.dart';
+import 'package:wherelog/app/app.dart';
+import 'package:wherelog/di/injection.dart';
+import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/sync_bloc.dart';
+import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
+import 'package:wherelog/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wherelog/infrastructure/session/no_session_status.dart';
 
 import '../features/settings/helpers.dart';
+import '../helpers/detection.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
+    implements PlacesBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -45,11 +48,13 @@ void main() {
   setUp(() {
     session = _Session();
     addTearDown(session.controller.close);
-    final counterBloc = _MockCounterBloc();
-    when(() => counterBloc.state).thenReturn(const CounterState.loading());
+    final placesBloc = _MockPlacesBloc();
+    when(() => placesBloc.state).thenReturn(const PlacesState.initial());
     settingsBloc = _MockSettingsBloc();
     getIt
-      ..registerFactory<CounterBloc>(() => counterBloc)
+      ..registerFactory<DetectionBloc>(detectionBlocIn)
+      ..registerFactory<SyncBloc>(syncBlocIn)
+      ..registerFactory<PlacesBloc>(() => placesBloc)
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
       ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open);
@@ -68,13 +73,17 @@ void main() {
     tester,
   ) async {
     var created = 0;
-    await getIt.unregister<CounterBloc>();
+    await getIt.unregister<PlacesBloc>();
+    await getIt.unregister<DetectionBloc>();
+    await getIt.unregister<SyncBloc>();
     await getIt.unregister<SessionStatus>();
     getIt
-      ..registerFactory<CounterBloc>(() {
+      ..registerFactory<DetectionBloc>(detectionBlocIn)
+      ..registerFactory<SyncBloc>(syncBlocIn)
+      ..registerFactory<PlacesBloc>(() {
         created++;
-        final bloc = _MockCounterBloc();
-        when(() => bloc.state).thenReturn(const CounterState.loading());
+        final bloc = _MockPlacesBloc();
+        when(() => bloc.state).thenReturn(const PlacesState.initial());
         return bloc;
       })
       ..registerSingleton<SessionStatus>(session);
@@ -106,6 +115,6 @@ void main() {
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.dark);
     expect(app.locale, const Locale('es'));
-    expect(find.text('Contador'), findsOneWidget);
+    expect(find.byTooltip('Ver lista'), findsOneWidget);
   });
 }

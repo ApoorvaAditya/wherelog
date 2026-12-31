@@ -8,18 +8,18 @@ android.apply {
     productFlavors {
         create("development") {
             dimension = "flavor-type"
-            applicationId = "com.template.template.development"
-            resValue(type = "string", name = "app_name", value = "Template Dev")
+            applicationId = "com.apoorvaaditya.wherelog.development"
+            resValue(type = "string", name = "app_name", value = "Wherelog Dev")
         }
         create("staging") {
             dimension = "flavor-type"
-            applicationId = "com.template.template.staging"
-            resValue(type = "string", name = "app_name", value = "Template Staging")
+            applicationId = "com.apoorvaaditya.wherelog.staging"
+            resValue(type = "string", name = "app_name", value = "Wherelog Staging")
         }
         create("production") {
             dimension = "flavor-type"
-            applicationId = "com.template.template"
-            resValue(type = "string", name = "app_name", value = "Template")
+            applicationId = "com.apoorvaaditya.wherelog"
+            resValue(type = "string", name = "app_name", value = "Wherelog")
         }
     }
 
