@@ -3,10 +3,13 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNTabBarRouteObserver;
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
-import 'package:template/app/not_found_page.dart';
-import 'package:template/features/counter/presentation/routes/counter_route.dart';
-import 'package:template/features/posts/presentation/routes/posts_route.dart';
-import 'package:template/features/settings/presentation/routes/settings_route.dart';
+import 'package:wherelog/app/not_found_page.dart';
+import 'package:wherelog/features/account/presentation/routes/account_route.dart';
+import 'package:wherelog/features/places/presentation/routes/milestones_route.dart';
+import 'package:wherelog/features/places/presentation/routes/places_route.dart';
+import 'package:wherelog/features/places/presentation/routes/print_route.dart';
+import 'package:wherelog/features/places/presentation/routes/stats_route.dart';
+import 'package:wherelog/features/settings/presentation/routes/settings_route.dart';
 
 /// Builds the app's router.
 ///
@@ -24,11 +27,18 @@ GoRouter createAppRouter({
   Listenable? refreshListenable,
   String? initialLocation,
 }) => GoRouter(
-  initialLocation: initialLocation ?? const CounterRoute().location,
+  initialLocation: initialLocation ?? const PlacesRoute().location,
   refreshListenable: refreshListenable,
   redirect: (_, state) =>
       policy.redirect(session.state, state.uri).toNullable(),
-  routes: [$counterRoute, $settingsRoute, $postsRoute],
+  routes: [
+    $placesRoute,
+    $statsRoute,
+    $milestonesRoute,
+    $printRoute,
+    $settingsRoute,
+    $accountRoute,
+  ],
   errorBuilder: (_, _) => const NotFoundPage(),
   // Keeps native Liquid Glass views below sheets and dialogs pushed on top.
   observers: [CNTabBarRouteObserver()],

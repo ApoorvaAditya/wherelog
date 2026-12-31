@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:template/theme/app_spacing.dart';
+import 'package:wherelog/theme/app_spacing.dart';
+import 'package:wherelog/theme/map_inks.dart';
 
 /// Single source of truth for the app's look on every platform.
 ///
@@ -11,7 +12,7 @@ import 'package:template/theme/app_spacing.dart';
 /// - High-contrast variants are provided for the OS accessibility setting.
 abstract final class AppTheme {
   /// Brand seed colour. Change this to re-skin the whole app.
-  static const Color seedColor = Color(0xFF3F51B5);
+  static const Color seedColor = Color(0xFF1D2BD0);
 
   /// Light theme.
   static ThemeData light() => _build(Brightness.light);
@@ -36,7 +37,7 @@ abstract final class AppTheme {
     return ThemeData(
       colorScheme: colorScheme,
       visualDensity: VisualDensity.adaptivePlatformDensity,
-      extensions: const [AppSpacing.regular],
+      extensions: const [AppSpacing.regular, MapInks.riso],
     );
   }
 }

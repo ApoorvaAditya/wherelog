@@ -4,10 +4,10 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/design_system/ui_style.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wherelog/design_system/adaptive_buttons.dart';
+import 'package:wherelog/design_system/ui_style.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/theme_context.dart';
 
 /// Lets the user pick a day from [first] to [last]: Apple's wheels on a sheet
 /// called [title], or Material's date picker. `null` when they close it

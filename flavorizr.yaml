@@ -8,31 +8,31 @@
 flavors:
   development:
     app:
-      name: "Template Dev"
+      name: "Wherelog Dev"
     android:
-      applicationId: "com.template.template.development"
+      applicationId: "com.apoorvaaditya.wherelog.development"
     ios:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorvaaditya.wherelog.development"
     macos:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorvaaditya.wherelog.development"
   staging:
     app:
-      name: "Template Staging"
+      name: "Wherelog Staging"
     android:
-      applicationId: "com.template.template.staging"
+      applicationId: "com.apoorvaaditya.wherelog.staging"
     ios:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorvaaditya.wherelog.staging"
     macos:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorvaaditya.wherelog.staging"
   production:
     app:
-      name: "Template"
+      name: "Wherelog"
     android:
-      applicationId: "com.template.template"
+      applicationId: "com.apoorvaaditya.wherelog"
     ios:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorvaaditya.wherelog"
     macos:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorvaaditya.wherelog"
 
 instructions:
   - android:flavorizrGradle

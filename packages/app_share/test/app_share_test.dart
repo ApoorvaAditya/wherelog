@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:app_core/app_core.dart';
 import 'package:app_share/app_share.dart';
 import 'package:flutter/widgets.dart';
@@ -20,6 +22,9 @@ class _FakePlatform extends SharePlatform {
     return ShareResult('', status);
   }
 }
+
+/// The PNG signature and one more byte: enough to pass as a PNG.
+final Uint8List _png = Uint8List.fromList([137, 80, 78, 71, 13, 10, 26, 10, 0]);
 
 ShareAnchor anchor() =>
     ShareAnchor.fromRect(const Rect.fromLTWH(10, 20, 30, 40))!;
@@ -45,6 +50,49 @@ void main() {
       expect(ShareText.create('x', subject: const Some(' ')).isLeft(), isTrue);
       expect(ShareText.create('x', subject: Some('a' * 201)).isLeft(), isTrue);
       expect(ShareText.create('x', subject: Some('a' * 200)).isRight(), isTrue);
+    });
+  });
+
+  group('ShareImage', () {
+    test('needs PNG bytes and a plain .png file name', () {
+      expect(ShareImage.create(_png, fileName: 'print.png').isRight(), isTrue);
+      expect(
+        ShareImage.create(Uint8List.fromList([1, 2, 3]), fileName: 'x.png'),
+        isA<Left<ValueFailure<String>, ShareImage>>(),
+      );
+      for (final name in ['print.jpg', '../print.png', '.png', 'a b.png']) {
+        expect(
+          ShareImage.create(_png, fileName: name).isLeft(),
+          isTrue,
+          reason: name,
+        );
+      }
+    });
+
+    test('optional text is trimmed, non-blank, at most 10000', () {
+      expect(
+        ShareImage.create(
+          _png,
+          fileName: 'x.png',
+          text: const Some('  '),
+        ).isLeft(),
+        isTrue,
+      );
+      expect(
+        ShareImage.create(
+          _png,
+          fileName: 'x.png',
+          text: Some('a' * 10001),
+        ).isLeft(),
+        isTrue,
+      );
+      expect(
+        ShareImage.create(
+          _png,
+          fileName: 'x.png',
+        ).getOrElse((f) => fail('$f')).text,
+        const None(),
+      );
     });
   });
 
@@ -142,6 +190,20 @@ void main() {
       await service.shareLink(link, anchor());
       expect(platform.shared.single.uri, Uri.parse('https://example.com/x'));
       expect(platform.shared.single.text, isNull);
+    });
+
+    test('shares a PNG with its name and text', () async {
+      final image = ShareImage.create(
+        _png,
+        fileName: 'wherelog-print.png',
+        text: const Some(' Where I have been '),
+      ).getOrElse((f) => fail('$f'));
+      await service.shareImage(image, anchor());
+      final params = platform.shared.single;
+      expect(params.files?.single.mimeType, 'image/png');
+      expect(params.fileNameOverrides, ['wherelog-print.png']);
+      expect(params.text, 'Where I have been');
+      expect(params.sharePositionOrigin, anchor().rect);
     });
 
     test('maps every outcome', () async {

@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wherelog/design_system/adaptive_buttons.dart';
+import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/theme_context.dart';
 
 /// The "Offline data" block of the settings screen: what it is, and a button
 /// that clears it. Expects an [OfflineDataBloc] above it. Tells the user how

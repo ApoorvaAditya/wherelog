@@ -40,4 +40,11 @@ abstract interface class ShareService {
     ShareLink link,
     ShareAnchor anchor,
   );
+
+  /// Shares [image], pointing the sheet at [anchor].
+  @useResult
+  Future<Either<ShareFailure, ShareOutcome>> shareImage(
+    ShareImage image,
+    ShareAnchor anchor,
+  );
 }

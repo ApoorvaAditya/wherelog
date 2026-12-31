@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/features/counter/presentation/routes/counter_route.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wherelog/design_system/adaptive_buttons.dart';
+import 'package:wherelog/features/places/presentation/routes/places_route.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/theme_context.dart';
 
 /// Shown for unknown routes (bad deep links, typed web URLs) instead of a
 /// crash or blank screen.
@@ -30,7 +30,7 @@ class NotFoundPage extends StatelessWidget {
                 SizedBox(height: context.spacing.md),
                 AdaptiveButton(
                   label: l10n.goHomeButtonLabel,
-                  onPressed: () => const CounterRoute().go(context),
+                  onPressed: () => const PlacesRoute().go(context),
                 ),
               ],
             ),

@@ -5,7 +5,7 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter/services.dart' show appFlavor;
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:template/config/config_failure.dart';
+import 'package:wherelog/config/config_failure.dart';
 
 part 'app_config.freezed.dart';
 
@@ -27,6 +27,10 @@ abstract class AppConfig with _$AppConfig {
     required AppEnvironment environment,
     required HttpUrl apiBaseUrl,
     required Option<HttpUrl> sentryDsn,
+
+    /// The PocketBase server that marks sync with. `None` builds an app
+    /// that keeps marks on the device only.
+    required Option<HttpUrl> syncUrl,
   }) = _AppConfig;
 
   /// Reads and validates the values compiled in with
@@ -35,6 +39,7 @@ abstract class AppConfig with _$AppConfig {
     appEnv: const String.fromEnvironment('APP_ENV'),
     apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
     sentryDsn: const String.fromEnvironment('SENTRY_DSN'),
+    syncUrl: const String.fromEnvironment('SYNC_URL'),
     flavor: Option.fromNullable(appFlavor),
   );
 
@@ -50,6 +55,7 @@ abstract class AppConfig with _$AppConfig {
     required String appEnv,
     required String apiBaseUrl,
     required String sentryDsn,
+    required String syncUrl,
     Option<String> flavor = const None(),
   }) {
     final environment = appEnv.isEmpty
@@ -82,12 +88,27 @@ abstract class AppConfig with _$AppConfig {
                         ConfigFailure.invalid('API_BASE_URL', api.toString()),
                   )
                   .flatMap(
-                    (api) => _optionalHttpUrl('SENTRY_DSN', sentryDsn).map(
-                      (dsn) => AppConfig._internal(
-                        environment: env,
-                        apiBaseUrl: api,
-                        sentryDsn: dsn,
-                      ),
+                    (api) => _optionalHttpUrl('SENTRY_DSN', sentryDsn).flatMap(
+                      (dsn) => _optionalHttpUrl('SYNC_URL', syncUrl)
+                          .filterOrElse(
+                            // Marks and passwords never go over cleartext
+                            // outside local development.
+                            (sync) => sync.match(
+                              () => true,
+                              (url) =>
+                                  env == AppEnvironment.development ||
+                                  url.uri.isScheme('https'),
+                            ),
+                            (_) => ConfigFailure.invalid('SYNC_URL', syncUrl),
+                          )
+                          .map(
+                            (sync) => AppConfig._internal(
+                              environment: env,
+                              apiBaseUrl: api,
+                              sentryDsn: dsn,
+                              syncUrl: sync,
+                            ),
+                          ),
                     ),
                   ),
         );

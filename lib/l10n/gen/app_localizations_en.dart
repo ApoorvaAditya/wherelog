@@ -10,69 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'DDD Template';
-
-  @override
-  String get counterAppBarTitle => 'Counter';
-
-  @override
-  String get counterValueLabel => 'Current value';
-
-  @override
-  String counterValue(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return '$valueString';
-  }
-
-  @override
-  String counterValueSemanticLabel(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return 'Current value: $valueString';
-  }
-
-  @override
-  String get counterIncrementTooltip => 'Increase counter';
-
-  @override
-  String get counterDecrementTooltip => 'Decrease counter';
-
-  @override
-  String get counterKeyboardHint =>
-      'Use the arrow keys or + and − to change the value';
-
-  @override
-  String get counterErrorStorage =>
-      'Couldn\'t access saved data. Please try again.';
-
-  @override
-  String get counterErrorCorruptedData =>
-      'Saved counter data couldn\'t be read.';
-
-  @override
-  String counterErrorBelowMinimum(int min) {
-    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String minString = minNumberFormat.format(min);
-
-    return 'The counter can\'t go below $minString.';
-  }
-
-  @override
-  String counterErrorAboveMaximum(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String maxString = maxNumberFormat.format(max);
-
-    return 'The counter can\'t go above $maxString.';
-  }
+  String get appTitle => 'Wherelog';
 
   @override
   String get loadingSemanticLabel => 'Loading';
@@ -178,23 +116,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your saved settings couldn\'t be read, so defaults are in use.';
 
   @override
-  String get postsTitle => 'Posts';
-
-  @override
-  String get postsEmpty => 'There are no posts yet.';
-
-  @override
-  String get postsOpenTooltip => 'Open posts';
-
-  @override
-  String postsOfflineNotice(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'You\'re offline. Showing posts saved on $dateString.';
-  }
-
-  @override
   String get offlineDataSection => 'Offline data';
 
   @override
@@ -210,4 +131,490 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineDataClearFailed =>
       'Couldn\'t clear all offline data. Please try again.';
+
+  @override
+  String get mapViewWorld => 'World';
+
+  @override
+  String get mapViewUsStates => 'US states';
+
+  @override
+  String get mapViewUsCounties => 'US counties';
+
+  @override
+  String get mapViewSemanticLabel => 'Map to show';
+
+  @override
+  String get visitLevelLived => 'Lived';
+
+  @override
+  String get visitLevelStayedOvernight => 'Stayed overnight';
+
+  @override
+  String get visitLevelVisited => 'Visited';
+
+  @override
+  String get visitLevelPassedThrough => 'Passed through';
+
+  @override
+  String get visitLevelAirportOnly => 'Airport only';
+
+  @override
+  String get visitLevelCounts => 'Counts as visited';
+
+  @override
+  String get visitLevelDoesNotCount => 'Kept, but doesn\'t count';
+
+  @override
+  String get placeNotMarked => 'Not marked';
+
+  @override
+  String placeLevelFromInside(String level) {
+    return '$level, from places inside it';
+  }
+
+  @override
+  String get placeSheetHeader => 'How well do you know it?';
+
+  @override
+  String get placeClearMark => 'Clear mark';
+
+  @override
+  String get placesShowList => 'Show list';
+
+  @override
+  String get placesShowMap => 'Show map';
+
+  @override
+  String get placesSearchLabel => 'Search places';
+
+  @override
+  String get placesNoMatches => 'No places match';
+
+  @override
+  String placesVisitedSummary(int count, int total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$countString of $totalString visited';
+  }
+
+  @override
+  String placesMapSemanticLabel(String map) {
+    return 'Map of $map. To mark places with a screen reader, show the list.';
+  }
+
+  @override
+  String get placesLoadError => 'Your places could not be loaded.';
+
+  @override
+  String get placesRetry => 'Try again';
+
+  @override
+  String get placesSaveError => 'That change could not be saved.';
+
+  @override
+  String get statsTitle => 'Stats';
+
+  @override
+  String get statsOpenTooltip => 'Open stats';
+
+  @override
+  String get placeKindCountries => 'Countries';
+
+  @override
+  String get placeKindUsStates => 'US states';
+
+  @override
+  String get placeKindUsCounties => 'US counties';
+
+  @override
+  String get placeKindRegions => 'Regions';
+
+  @override
+  String get placeKindCities => 'Cities';
+
+  @override
+  String statsOfTotal(int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'of $totalString';
+  }
+
+  @override
+  String get statsMarked => 'marked';
+
+  @override
+  String statsShare(double share) {
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$shareString';
+  }
+
+  @override
+  String statsNotCounted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString more passed through or airport only',
+      one: '1 more passed through or airport only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsRowSemanticLabel(String kind, int count, String total) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$kind: $countString visited $total';
+  }
+
+  @override
+  String get statsFootnote =>
+      'Counts lived, stayed overnight and visited. Territories such as Greenland, and Washington, DC, stay on the map but are not counted.';
+
+  @override
+  String statsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
+
+  @override
+  String mapViewRegionsOf(String country) {
+    return 'Regions of $country';
+  }
+
+  @override
+  String get mapViewBackToWorld => 'World';
+
+  @override
+  String get placeShowRegions => 'Show regions';
+
+  @override
+  String get mapViewCities => 'Cities';
+
+  @override
+  String placesCitiesVisitedSummary(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString cities visited',
+      one: '1 city visited',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get milestonesTitle => 'Milestones';
+
+  @override
+  String get milestonesOpenTooltip => 'Open milestones';
+
+  @override
+  String milestonesEarnedCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString earned';
+  }
+
+  @override
+  String milestonesNextUp(String milestone, int have, int need) {
+    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String haveString = haveNumberFormat.format(have);
+    final intl.NumberFormat needNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String needString = needNumberFormat.format(need);
+
+    return 'Next up: $milestone, $haveString of $needString';
+  }
+
+  @override
+  String get milestonesAllEarned => 'Every milestone is earned.';
+
+  @override
+  String milestoneProgress(int have, int need) {
+    final intl.NumberFormat haveNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String haveString = haveNumberFormat.format(have);
+    final intl.NumberFormat needNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String needString = needNumberFormat.format(need);
+
+    return '$haveString of $needString';
+  }
+
+  @override
+  String get milestoneEarned => 'Earned';
+
+  @override
+  String milestoneSemanticLabel(String milestone, String status) {
+    return '$milestone: $status';
+  }
+
+  @override
+  String milestoneCountries(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString countries';
+  }
+
+  @override
+  String milestoneContinents(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString continents';
+  }
+
+  @override
+  String get milestoneEveryContinent => 'Every continent';
+
+  @override
+  String milestoneUsStates(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString states';
+  }
+
+  @override
+  String get milestoneHalfTheStates => 'Half the states';
+
+  @override
+  String get milestoneAllStates => 'All 50 states';
+
+  @override
+  String get milestoneGreatLakes => 'Great Lakes states';
+
+  @override
+  String get milestoneWestCoast => 'West Coast';
+
+  @override
+  String get milestoneFourCorners => 'Four Corners';
+
+  @override
+  String milestoneUsCounties(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString counties';
+  }
+
+  @override
+  String get milestoneEveryCountyOfAState => 'Every county in a state';
+
+  @override
+  String get printTitle => 'Share a print';
+
+  @override
+  String get printOpenTooltip => 'Share a print';
+
+  @override
+  String get printHeadline => 'Where I\'ve been';
+
+  @override
+  String get printShare => 'Share';
+
+  @override
+  String get printShareText => 'Where I\'ve been, marked in Wherelog';
+
+  @override
+  String get printShareError => 'Couldn\'t open the share sheet. Try again.';
+
+  @override
+  String printSemanticLabel(String map) {
+    return 'Print of the $map map';
+  }
+
+  @override
+  String get reviewOpenTooltip => 'Places from your location';
+
+  @override
+  String get reviewTitle => 'Places from your location';
+
+  @override
+  String get reviewSwitch => 'Find places as I travel';
+
+  @override
+  String get reviewSwitchHint =>
+      'Checks roughly where you are after you move a few kilometers. Nothing is marked until you confirm it here.';
+
+  @override
+  String get reviewAccessWhileOpen =>
+      'Places are found only while Wherelog is open. To find them in the background, allow location all the time in your phone\'s settings.';
+
+  @override
+  String get reviewAccessDenied =>
+      'Location access is off. You can allow it in your phone\'s settings.';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Location isn\'t available on this device right now.';
+
+  @override
+  String get reviewWaiting => 'To review';
+
+  @override
+  String get reviewNothing => 'Nothing to review.';
+
+  @override
+  String reviewSeenOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Seen $dateString';
+  }
+
+  @override
+  String reviewWhereSeen(String where, String seen) {
+    return '$where · $seen';
+  }
+
+  @override
+  String reviewDismiss(String place) {
+    return 'Dismiss $place';
+  }
+
+  @override
+  String reviewBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places to review',
+      one: '1 place to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewBannerAction => 'Review';
+
+  @override
+  String get reviewNoticeTitle => 'Wherelog is finding places';
+
+  @override
+  String get reviewNoticeText =>
+      'Turn this off under Places from your location.';
+
+  @override
+  String get accountSection => 'Sync';
+
+  @override
+  String get accountOpen => 'Sync across devices';
+
+  @override
+  String get accountOpenHint =>
+      'Sign in to keep your places on all your devices.';
+
+  @override
+  String get accountTitle => 'Sync';
+
+  @override
+  String get accountUnavailable =>
+      'Sync isn\'t set up in this version of Wherelog, so your places stay on this device.';
+
+  @override
+  String get accountIntro =>
+      'Sign in to keep your places on all your devices. Everything also works without an account.';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountPasswordHint => 'At least 8 characters';
+
+  @override
+  String get accountSignIn => 'Sign in';
+
+  @override
+  String get accountSignUp => 'Create account';
+
+  @override
+  String get accountForgot => 'Forgot password';
+
+  @override
+  String accountSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get accountSignedInNoEmail => 'Signed in';
+
+  @override
+  String get accountSyncing => 'Your places sync whenever they change.';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String accountConfirmSent(String email) {
+    return 'Check $email for a link to confirm your account, then sign in.';
+  }
+
+  @override
+  String accountResetSent(String email) {
+    return 'If $email has an account, a link to choose a new password is on its way.';
+  }
+
+  @override
+  String get accountErrorCredentials =>
+      'That email and password don\'t match an account.';
+
+  @override
+  String get accountErrorNotConfirmed =>
+      'Confirm your email first, using the link we sent.';
+
+  @override
+  String get accountErrorTaken =>
+      'That email already has an account. Try signing in.';
+
+  @override
+  String get accountErrorWeakPassword => 'Choose a longer password.';
+
+  @override
+  String get accountErrorRateLimited =>
+      'Too many tries. Wait a minute, then try again.';
+
+  @override
+  String get accountErrorUnavailable =>
+      'The sync server can\'t be reached right now. Try again later.';
+
+  @override
+  String get accountErrorFailed => 'That didn\'t work. Try again.';
 }
