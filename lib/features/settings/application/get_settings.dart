@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/repositories/i_settings_repository.dart';
+import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
+import 'package:wherelog/features/settings/domain/failures/settings_failure.dart';
+import 'package:wherelog/features/settings/domain/repositories/i_settings_repository.dart';
 
 /// Loads the saved settings.
 @injectable

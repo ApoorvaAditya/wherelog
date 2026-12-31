@@ -6,9 +6,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/infrastructure/network/network_module.dart';
-import 'package:template/infrastructure/network/no_token_refresher.dart';
+import 'package:wherelog/config/app_config.dart';
+import 'package:wherelog/infrastructure/network/network_module.dart';
+import 'package:wherelog/infrastructure/network/no_token_refresher.dart';
 
 class _MockTokens extends Mock implements AccessTokenProvider;
 
@@ -56,6 +56,7 @@ void main() {
         appEnv: 'development',
         apiBaseUrl: 'https://api.example.com/v1/',
         sentryDsn: '',
+        syncUrl: '',
       ).getOrElse((f) => fail('$f')),
       tokens,
       const NoTokenRefresher(),

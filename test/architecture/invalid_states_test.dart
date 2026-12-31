@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 const _immutableAllowlist = <String, String>{
   'AppIcon': 'const-only constants; identity is enough',
   'AppSpacing': 'a ThemeExtension: the framework dictates copyWith/lerp',
+  'MapInks': 'a ThemeExtension: the framework dictates copyWith/lerp',
   'AnalyticsValue': 'variants carry the invariant and stay publicly matchable',
   'ImageSemantics': 'variants carry the invariant and stay publicly matchable',
 };

@@ -2,5 +2,5 @@
 #include "Warnings.xcconfig"
 
 ASSET_PREFIX=production
-BUNDLE_NAME=Template
-BUNDLE_DISPLAY_NAME=Template
+BUNDLE_NAME=Wherelog
+BUNDLE_DISPLAY_NAME=Wherelog

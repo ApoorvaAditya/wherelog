@@ -1,10 +1,10 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template/infrastructure/app/flutter_app_lifecycle.dart';
-import 'package:template/infrastructure/logging/crash_reporting_app_logger.dart';
-import 'package:template/infrastructure/network/connectivity_plus_service.dart';
-import 'package:template/infrastructure/storage/flutter_secure_storage_impl.dart';
+import 'package:wherelog/infrastructure/app/flutter_app_lifecycle.dart';
+import 'package:wherelog/infrastructure/logging/crash_reporting_app_logger.dart';
+import 'package:wherelog/infrastructure/network/connectivity_plus_service.dart';
+import 'package:wherelog/infrastructure/storage/flutter_secure_storage_impl.dart';
 
 void main() {
   test('production factories build without touching the platform', () {
