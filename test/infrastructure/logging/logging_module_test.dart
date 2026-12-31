@@ -2,8 +2,8 @@ import 'package:app_core/app_core.dart';
 import 'package:app_core/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/infrastructure/logging/logging_module.dart';
+import 'package:wherelog/config/app_config.dart';
+import 'package:wherelog/infrastructure/logging/logging_module.dart';
 
 class _MockReporter extends Mock implements CrashReporter;
 
@@ -13,6 +13,7 @@ AppConfig configFor(AppEnvironment environment) => AppConfig.parse(
   appEnv: environment.name,
   apiBaseUrl: 'https://api.example.com',
   sentryDsn: '',
+  syncUrl: '',
 ).getOrElse((f) => fail('$f'));
 
 void main() {

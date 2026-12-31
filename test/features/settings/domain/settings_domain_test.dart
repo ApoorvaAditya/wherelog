@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/features/settings/data/models/settings_model.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/value_objects/app_language.dart';
-import 'package:template/features/settings/domain/value_objects/locale_preference.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/l10n/l10n.dart';
+import 'package:wherelog/features/settings/data/models/settings_model.dart';
+import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
+import 'package:wherelog/features/settings/domain/value_objects/app_language.dart';
+import 'package:wherelog/features/settings/domain/value_objects/locale_preference.dart';
+import 'package:wherelog/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wherelog/l10n/l10n.dart';
 
 void main() {
   group('AppLanguage', () {

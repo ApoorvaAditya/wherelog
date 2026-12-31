@@ -1,76 +1,8 @@
 {
   "@@locale": "en",
-  "appTitle": "DDD Template",
+  "appTitle": "Wherelog",
   "@appTitle": {
     "description": "Application name shown in the OS task switcher and browser tab."
-  },
-  "counterAppBarTitle": "Counter",
-  "@counterAppBarTitle": {
-    "description": "Title of the counter screen app bar."
-  },
-  "counterValueLabel": "Current value",
-  "@counterValueLabel": {
-    "description": "Caption shown above the counter number."
-  },
-  "counterValue": "{value}",
-  "@counterValue": {
-    "description": "The counter number, formatted for the current locale.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterValueSemanticLabel": "Current value: {value}",
-  "@counterValueSemanticLabel": {
-    "description": "Screen reader text for the counter number.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterIncrementTooltip": "Increase counter",
-  "@counterIncrementTooltip": {
-    "description": "Tooltip and screen reader label for the increase button."
-  },
-  "counterDecrementTooltip": "Decrease counter",
-  "@counterDecrementTooltip": {
-    "description": "Tooltip and screen reader label for the decrease button."
-  },
-  "counterKeyboardHint": "Use the arrow keys or + and − to change the value",
-  "@counterKeyboardHint": {
-    "description": "Screen reader hint describing keyboard shortcuts on the counter screen."
-  },
-  "counterErrorStorage": "Couldn't access saved data. Please try again.",
-  "@counterErrorStorage": {
-    "description": "Error shown when local storage fails."
-  },
-  "counterErrorCorruptedData": "Saved counter data couldn't be read.",
-  "@counterErrorCorruptedData": {
-    "description": "Error shown when stored counter data is invalid."
-  },
-  "counterErrorBelowMinimum": "The counter can't go below {min}.",
-  "@counterErrorBelowMinimum": {
-    "description": "Error shown when a change would go under the minimum.",
-    "placeholders": {
-      "min": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterErrorAboveMaximum": "The counter can't go above {max}.",
-  "@counterErrorAboveMaximum": {
-    "description": "Error shown when a change would go over the maximum.",
-    "placeholders": {
-      "max": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
   },
   "loadingSemanticLabel": "Loading",
   "@loadingSemanticLabel": {
@@ -192,28 +124,6 @@
   "@settingsErrorCorruptedData": {
     "description": "Shown when stored settings are invalid."
   },
-  "postsTitle": "Posts",
-  "@postsTitle": {
-    "description": "Title of the posts screen."
-  },
-  "postsEmpty": "There are no posts yet.",
-  "@postsEmpty": {
-    "description": "Shown when the posts list is empty."
-  },
-  "postsOpenTooltip": "Open posts",
-  "@postsOpenTooltip": {
-    "description": "Tooltip and screen reader label for the posts button."
-  },
-  "postsOfflineNotice": "You're offline. Showing posts saved on {date}.",
-  "@postsOfflineNotice": {
-    "description": "Banner above the posts list when it is a saved copy because the server could not be reached.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMMMd"
-      }
-    }
-  },
   "offlineDataSection": "Offline data",
   "@offlineDataSection": {
     "description": "Section title on the settings screen for saved copies of data."
@@ -233,5 +143,624 @@
   "offlineDataClearFailed": "Couldn't clear all offline data. Please try again.",
   "@offlineDataClearFailed": {
     "description": "Shown when some saved copies could not be deleted."
+  },
+  "mapViewWorld": "World",
+  "@mapViewWorld": {
+    "description": "Map choice: every country, on a globe."
+  },
+  "mapViewUsStates": "US states",
+  "@mapViewUsStates": {
+    "description": "Map choice: the US states."
+  },
+  "mapViewUsCounties": "US counties",
+  "@mapViewUsCounties": {
+    "description": "Map choice: the US counties."
+  },
+  "mapViewSemanticLabel": "Map to show",
+  "@mapViewSemanticLabel": {
+    "description": "Screen reader label of the control that picks the map."
+  },
+  "visitLevelLived": "Lived",
+  "@visitLevelLived": {
+    "description": "Visit level: lived in the place."
+  },
+  "visitLevelStayedOvernight": "Stayed overnight",
+  "@visitLevelStayedOvernight": {
+    "description": "Visit level: spent at least one night."
+  },
+  "visitLevelVisited": "Visited",
+  "@visitLevelVisited": {
+    "description": "Visit level: spent time there."
+  },
+  "visitLevelPassedThrough": "Passed through",
+  "@visitLevelPassedThrough": {
+    "description": "Visit level: drove or rode through. Kept, does not count."
+  },
+  "visitLevelAirportOnly": "Airport only",
+  "@visitLevelAirportOnly": {
+    "description": "Visit level: only changed planes there. Kept, does not count."
+  },
+  "visitLevelCounts": "Counts as visited",
+  "@visitLevelCounts": {
+    "description": "Under a visit level that counts toward the totals."
+  },
+  "visitLevelDoesNotCount": "Kept, but doesn't count",
+  "@visitLevelDoesNotCount": {
+    "description": "Under a visit level that is saved but not counted."
+  },
+  "placeNotMarked": "Not marked",
+  "@placeNotMarked": {
+    "description": "A place that has no visit level."
+  },
+  "placeLevelFromInside": "{level}, from places inside it",
+  "@placeLevelFromInside": {
+    "description": "A place's level that rolls up from places inside it, not marked by hand.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSheetHeader": "How well do you know it?",
+  "@placeSheetHeader": {
+    "description": "Header above the visit levels in the sheet of one place."
+  },
+  "placeClearMark": "Clear mark",
+  "@placeClearMark": {
+    "description": "Button that removes the mark of a place."
+  },
+  "placesShowList": "Show list",
+  "@placesShowList": {
+    "description": "Button that shows the places as a list."
+  },
+  "placesShowMap": "Show map",
+  "@placesShowMap": {
+    "description": "Button that shows the places on a map."
+  },
+  "placesSearchLabel": "Search places",
+  "@placesSearchLabel": {
+    "description": "Label of the search field above the list of places."
+  },
+  "placesNoMatches": "No places match",
+  "@placesNoMatches": {
+    "description": "Shown when the search finds no place."
+  },
+  "placesVisitedSummary": "{count} of {total} visited",
+  "@placesVisitedSummary": {
+    "description": "How many places of the map count as visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "placesMapSemanticLabel": "Map of {map}. To mark places with a screen reader, show the list.",
+  "@placesMapSemanticLabel": {
+    "description": "Screen reader label of the map drawing.",
+    "placeholders": {
+      "map": {
+        "type": "String"
+      }
+    }
+  },
+  "placesLoadError": "Your places could not be loaded.",
+  "@placesLoadError": {
+    "description": "Shown when the map or the saved places cannot be read."
+  },
+  "placesRetry": "Try again",
+  "@placesRetry": {
+    "description": "Button that loads the places again."
+  },
+  "placesSaveError": "That change could not be saved.",
+  "@placesSaveError": {
+    "description": "Shown when marking or clearing a place failed."
+  },
+  "statsTitle": "Stats",
+  "@statsTitle": {
+    "description": "Title of the stats screen."
+  },
+  "statsOpenTooltip": "Open stats",
+  "@statsOpenTooltip": {
+    "description": "Button on the places screen that opens the stats screen."
+  },
+  "placeKindCountries": "Countries",
+  "@placeKindCountries": {
+    "description": "Stats row for countries."
+  },
+  "placeKindUsStates": "US states",
+  "@placeKindUsStates": {
+    "description": "Stats row for the 50 US states."
+  },
+  "placeKindUsCounties": "US counties",
+  "@placeKindUsCounties": {
+    "description": "Stats row for US counties."
+  },
+  "placeKindRegions": "Regions",
+  "@placeKindRegions": {
+    "description": "Stats row for first-level regions of countries other than the US, such as Ontario."
+  },
+  "placeKindCities": "Cities",
+  "@placeKindCities": {
+    "description": "Stats row for cities and towns."
+  },
+  "statsOfTotal": "of {total}",
+  "@statsOfTotal": {
+    "description": "Next to a count of visited places: how many there are in all.",
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMarked": "marked",
+  "@statsMarked": {
+    "description": "Next to a count of visited places when there is no total, such as cities."
+  },
+  "statsShare": "{share}",
+  "@statsShare": {
+    "description": "The share of places visited, as a percentage.",
+    "placeholders": {
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "statsNotCounted": "{count, plural, =1{1 more passed through or airport only} other{{count} more passed through or airport only}}",
+  "@statsNotCounted": {
+    "description": "Under a stats row: places saved at levels that do not count as visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsRowSemanticLabel": "{kind}: {count} visited {total}",
+  "@statsRowSemanticLabel": {
+    "description": "Screen reader text for one stats row, such as 'Countries: 12 visited of 195'.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "statsFootnote": "Counts lived, stayed overnight and visited. Territories such as Greenland, and Washington, DC, stay on the map but are not counted.",
+  "@statsFootnote": {
+    "description": "Note at the bottom of the stats screen saying which levels and places count."
+  },
+  "statsCount": "{count}",
+  "@statsCount": {
+    "description": "How many places of a kind count as visited, set large.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mapViewRegionsOf": "Regions of {country}",
+  "@mapViewRegionsOf": {
+    "description": "Title of the map of one country's first-level regions, such as 'Regions of Canada'.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "mapViewBackToWorld": "World",
+  "@mapViewBackToWorld": {
+    "description": "Button on a country's regions map that goes back to the world map."
+  },
+  "placeShowRegions": "Show regions",
+  "@placeShowRegions": {
+    "description": "Button on a country's sheet that opens the map of its regions, such as Canada's provinces."
+  },
+  "mapViewCities": "Cities",
+  "@mapViewCities": {
+    "description": "Segment of the places screen that lists cities."
+  },
+  "placesCitiesVisitedSummary": "{count, plural, =1{1 city visited} other{{count} cities visited}}",
+  "@placesCitiesVisitedSummary": {
+    "description": "How many cities count as visited, above the city list.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestonesTitle": "Milestones",
+  "@milestonesTitle": {
+    "description": "Title of the milestones screen."
+  },
+  "milestonesOpenTooltip": "Open milestones",
+  "@milestonesOpenTooltip": {
+    "description": "Button on the stats screen that opens the milestones screen."
+  },
+  "milestonesEarnedCount": "{count} earned",
+  "@milestonesEarnedCount": {
+    "description": "How many milestones are earned, under the title.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestonesNextUp": "Next up: {milestone}, {have} of {need}",
+  "@milestonesNextUp": {
+    "description": "The milestone closest to being earned.",
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      },
+      "have": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "need": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestonesAllEarned": "Every milestone is earned.",
+  "@milestonesAllEarned": {
+    "description": "Shown when no milestone is left to earn."
+  },
+  "milestoneProgress": "{have} of {need}",
+  "@milestoneProgress": {
+    "description": "How far along a milestone is.",
+    "placeholders": {
+      "have": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "need": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneEarned": "Earned",
+  "@milestoneEarned": {
+    "description": "On a milestone that is earned."
+  },
+  "milestoneSemanticLabel": "{milestone}: {status}",
+  "@milestoneSemanticLabel": {
+    "description": "Screen reader text for one milestone, such as '10 countries: Earned'.",
+    "placeholders": {
+      "milestone": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneCountries": "{count} countries",
+  "@milestoneCountries": {
+    "description": "Milestone: this many countries visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneContinents": "{count} continents",
+  "@milestoneContinents": {
+    "description": "Milestone: countries visited on this many continents.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneEveryContinent": "Every continent",
+  "@milestoneEveryContinent": {
+    "description": "Milestone: a country visited on each of the six inhabited continents."
+  },
+  "milestoneUsStates": "{count} states",
+  "@milestoneUsStates": {
+    "description": "Milestone: this many US states visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneHalfTheStates": "Half the states",
+  "@milestoneHalfTheStates": {
+    "description": "Milestone: 25 of the 50 US states visited."
+  },
+  "milestoneAllStates": "All 50 states",
+  "@milestoneAllStates": {
+    "description": "Milestone: every US state visited."
+  },
+  "milestoneGreatLakes": "Great Lakes states",
+  "@milestoneGreatLakes": {
+    "description": "Milestone: the 8 US states on the Great Lakes visited."
+  },
+  "milestoneWestCoast": "West Coast",
+  "@milestoneWestCoast": {
+    "description": "Milestone: California, Oregon and Washington visited."
+  },
+  "milestoneFourCorners": "Four Corners",
+  "@milestoneFourCorners": {
+    "description": "Milestone: Arizona, Colorado, New Mexico and Utah visited."
+  },
+  "milestoneUsCounties": "{count} counties",
+  "@milestoneUsCounties": {
+    "description": "Milestone: this many US counties visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "milestoneEveryCountyOfAState": "Every county in a state",
+  "@milestoneEveryCountyOfAState": {
+    "description": "Milestone: every county of one US state visited."
+  },
+  "printTitle": "Share a print",
+  "@printTitle": {
+    "description": "Title of the screen that previews and shares a map image."
+  },
+  "printOpenTooltip": "Share a print",
+  "@printOpenTooltip": {
+    "description": "Button on the places screen that opens the share print screen."
+  },
+  "printHeadline": "Where I've been",
+  "@printHeadline": {
+    "description": "Headline printed on the shared map image."
+  },
+  "printShare": "Share",
+  "@printShare": {
+    "description": "Button that opens the share sheet with the map image."
+  },
+  "printShareText": "Where I've been, marked in Wherelog",
+  "@printShareText": {
+    "description": "Text shared along with the map image."
+  },
+  "printShareError": "Couldn't open the share sheet. Try again.",
+  "@printShareError": {
+    "description": "Shown when sharing the map image fails."
+  },
+  "printSemanticLabel": "Print of the {map} map",
+  "@printSemanticLabel": {
+    "description": "Screen reader label for the print preview.",
+    "placeholders": {
+      "map": {
+        "type": "String",
+        "example": "World"
+      }
+    }
+  },
+  "reviewOpenTooltip": "Places from your location",
+  "@reviewOpenTooltip": {
+    "description": "App bar button that opens the places found from the phone's location."
+  },
+  "reviewTitle": "Places from your location",
+  "@reviewTitle": {
+    "description": "Title of the sheet with places found from the phone's location."
+  },
+  "reviewSwitch": "Find places as I travel",
+  "@reviewSwitch": {
+    "description": "Switch that turns finding places from the phone's location on or off."
+  },
+  "reviewSwitchHint": "Checks roughly where you are after you move a few kilometers. Nothing is marked until you confirm it here.",
+  "@reviewSwitchHint": {
+    "description": "Explains the switch that finds places from the phone's location."
+  },
+  "reviewAccessWhileOpen": "Places are found only while Wherelog is open. To find them in the background, allow location all the time in your phone's settings.",
+  "@reviewAccessWhileOpen": {
+    "description": "Shown when location is allowed only while the app is open."
+  },
+  "reviewAccessDenied": "Location access is off. You can allow it in your phone's settings.",
+  "@reviewAccessDenied": {
+    "description": "Shown when location access was not allowed."
+  },
+  "reviewAccessUnavailable": "Location isn't available on this device right now.",
+  "@reviewAccessUnavailable": {
+    "description": "Shown when the device has no location, or it is turned off."
+  },
+  "reviewWaiting": "To review",
+  "@reviewWaiting": {
+    "description": "Header of the list of places waiting to be confirmed."
+  },
+  "reviewNothing": "Nothing to review.",
+  "@reviewNothing": {
+    "description": "Shown when no found places are waiting."
+  },
+  "reviewSeenOn": "Seen {date}",
+  "@reviewSeenOn": {
+    "description": "When a found place was first seen.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "reviewWhereSeen": "{where} · {seen}",
+  "@reviewWhereSeen": {
+    "description": "A found place's state or country, then when it was seen.",
+    "placeholders": {
+      "where": {
+        "type": "String",
+        "example": "Illinois, United States"
+      },
+      "seen": {
+        "type": "String",
+        "example": "Seen Dec 30"
+      }
+    }
+  },
+  "reviewDismiss": "Dismiss {place}",
+  "@reviewDismiss": {
+    "description": "Button that removes a found place from the list without marking it.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Chicago"
+      }
+    }
+  },
+  "reviewBanner": "{count, plural, =1{1 place to review} other{{count} places to review}}",
+  "@reviewBanner": {
+    "description": "Banner on the places screen when found places are waiting.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBannerAction": "Review",
+  "@reviewBannerAction": {
+    "description": "Button on the banner that opens the found places."
+  },
+  "reviewNoticeTitle": "Wherelog is finding places",
+  "@reviewNoticeTitle": {
+    "description": "Title of the Android notification shown while places are found in the background."
+  },
+  "reviewNoticeText": "Turn this off under Places from your location.",
+  "@reviewNoticeText": {
+    "description": "Text of the Android notification shown while places are found in the background."
+  },
+  "accountSection": "Sync",
+  "@accountSection": {
+    "description": "Settings section about syncing marks across devices."
+  },
+  "accountOpen": "Sync across devices",
+  "@accountOpen": {
+    "description": "Settings row that opens the sign-in for sync."
+  },
+  "accountOpenHint": "Sign in to keep your places on all your devices.",
+  "@accountOpenHint": {
+    "description": "Explains the sync settings row."
+  },
+  "accountTitle": "Sync",
+  "@accountTitle": {
+    "description": "Title of the sign-in for sync screen."
+  },
+  "accountUnavailable": "Sync isn't set up in this version of Wherelog, so your places stay on this device.",
+  "@accountUnavailable": {
+    "description": "Shown when the build has no sync server."
+  },
+  "accountIntro": "Sign in to keep your places on all your devices. Everything also works without an account.",
+  "@accountIntro": {
+    "description": "Explains signing in, above the form."
+  },
+  "accountEmail": "Email",
+  "@accountEmail": {
+    "description": "Email field label."
+  },
+  "accountPassword": "Password",
+  "@accountPassword": {
+    "description": "Password field label."
+  },
+  "accountPasswordHint": "At least 8 characters",
+  "@accountPasswordHint": {
+    "description": "Below the password field."
+  },
+  "accountSignIn": "Sign in",
+  "@accountSignIn": {
+    "description": "Button that signs in."
+  },
+  "accountSignUp": "Create account",
+  "@accountSignUp": {
+    "description": "Button that makes an account."
+  },
+  "accountForgot": "Forgot password",
+  "@accountForgot": {
+    "description": "Button that emails a link to choose a new password."
+  },
+  "accountSignedInAs": "Signed in as {email}",
+  "@accountSignedInAs": {
+    "description": "Who is signed in.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "apoorva@example.com"
+      }
+    }
+  },
+  "accountSignedInNoEmail": "Signed in",
+  "@accountSignedInNoEmail": {
+    "description": "Shown when the signed-in account has no email."
+  },
+  "accountSyncing": "Your places sync whenever they change.",
+  "@accountSyncing": {
+    "description": "Explains sync when signed in."
+  },
+  "accountSignOut": "Sign out",
+  "@accountSignOut": {
+    "description": "Button that signs out."
+  },
+  "accountConfirmSent": "Check {email} for a link to confirm your account, then sign in.",
+  "@accountConfirmSent": {
+    "description": "Shown after making an account that needs a confirmed email.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "apoorva@example.com"
+      }
+    }
+  },
+  "accountResetSent": "If {email} has an account, a link to choose a new password is on its way.",
+  "@accountResetSent": {
+    "description": "Shown after asking for a password reset.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "apoorva@example.com"
+      }
+    }
+  },
+  "accountErrorCredentials": "That email and password don't match an account.",
+  "@accountErrorCredentials": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorNotConfirmed": "Confirm your email first, using the link we sent.",
+  "@accountErrorNotConfirmed": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorTaken": "That email already has an account. Try signing in.",
+  "@accountErrorTaken": {
+    "description": "Sign-up failure."
+  },
+  "accountErrorWeakPassword": "Choose a longer password.",
+  "@accountErrorWeakPassword": {
+    "description": "Sign-up failure."
+  },
+  "accountErrorRateLimited": "Too many tries. Wait a minute, then try again.",
+  "@accountErrorRateLimited": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorUnavailable": "The sync server can't be reached right now. Try again later.",
+  "@accountErrorUnavailable": {
+    "description": "Sign-in failure."
+  },
+  "accountErrorFailed": "That didn't work. Try again.",
+  "@accountErrorFailed": {
+    "description": "Any other sign-in failure."
   }
 }

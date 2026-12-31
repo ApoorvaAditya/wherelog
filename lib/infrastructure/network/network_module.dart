@@ -1,10 +1,10 @@
 import 'package:app_core/app_core.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/infrastructure/network/interceptors/auth_interceptor.dart';
-import 'package:template/infrastructure/network/interceptors/logging_interceptor.dart';
-import 'package:template/infrastructure/network/interceptors/token_refresh_interceptor.dart';
+import 'package:wherelog/config/app_config.dart';
+import 'package:wherelog/infrastructure/network/interceptors/auth_interceptor.dart';
+import 'package:wherelog/infrastructure/network/interceptors/logging_interceptor.dart';
+import 'package:wherelog/infrastructure/network/interceptors/token_refresh_interceptor.dart';
 
 /// Provides the app's single configured [Dio].
 ///

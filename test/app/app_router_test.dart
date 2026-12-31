@@ -5,27 +5,48 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/app_router.dart';
-import 'package:template/app/not_found_page.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
-import 'package:template/features/counter/presentation/routes/counter_route.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/features/posts/presentation/bloc/posts_bloc.dart';
-import 'package:template/features/posts/presentation/pages/posts_page.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/pages/settings_page.dart';
-import 'package:template/infrastructure/session/no_session_status.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wherelog/app/app_router.dart';
+import 'package:wherelog/app/not_found_page.dart';
+import 'package:wherelog/di/injection.dart';
+import 'package:wherelog/features/account/presentation/bloc/account_bloc.dart';
+import 'package:wherelog/features/account/presentation/pages/account_view.dart';
+import 'package:wherelog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
+import 'package:wherelog/features/places/presentation/bloc/detection_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/milestones_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/places_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/print_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/stats_bloc.dart';
+import 'package:wherelog/features/places/presentation/bloc/sync_bloc.dart';
+import 'package:wherelog/features/places/presentation/pages/milestones_view.dart';
+import 'package:wherelog/features/places/presentation/pages/places_view.dart';
+import 'package:wherelog/features/places/presentation/pages/print_view.dart';
+import 'package:wherelog/features/places/presentation/pages/stats_view.dart';
+import 'package:wherelog/features/places/presentation/routes/places_route.dart';
+import 'package:wherelog/features/places/presentation/routes/stats_route.dart';
+import 'package:wherelog/features/settings/domain/entities/app_settings.dart';
+import 'package:wherelog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wherelog/features/settings/presentation/pages/settings_page.dart';
+import 'package:wherelog/infrastructure/session/no_session_status.dart';
+import 'package:wherelog/l10n/l10n.dart';
+import 'package:wherelog/theme/app_theme.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+import '../helpers/detection.dart';
 
-class _MockPostsBloc extends MockBloc<PostsEvent, PostsState>
-    implements PostsBloc;
+class _MockPlacesBloc extends MockBloc<PlacesEvent, PlacesState>
+    implements PlacesBloc;
+
+class _MockAccountBloc extends MockBloc<AccountEvent, AccountState>
+    implements AccountBloc;
+
+class _MockPrintBloc extends MockBloc<PrintEvent, PrintState>
+    implements PrintBloc;
+
+class _MockStatsBloc extends MockBloc<StatsEvent, StatsState>
+    implements StatsBloc;
+
+class _MockMilestonesBloc extends MockBloc<MilestonesEvent, MilestonesState>
+    implements MilestonesBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -40,10 +61,36 @@ void main() {
     settingsBloc = _MockSettingsBloc();
     when(() => settingsBloc.state)
         .thenReturn(const SettingsState.ready(AppSettings.defaults));
-    final bloc = _MockCounterBloc();
-    when(() => bloc.state).thenReturn(const CounterState.loading());
     getIt
-      ..registerFactory<CounterBloc>(() => bloc)
+      ..registerFactory<DetectionBloc>(detectionBlocIn)
+      ..registerFactory<SyncBloc>(syncBlocIn)
+      ..registerFactory<AccountBloc>(() {
+        final account = _MockAccountBloc();
+        when(() => account.state).thenReturn(const AccountState.unavailable());
+        return account;
+      })
+      ..registerFactory<PlacesBloc>(() {
+        final places = _MockPlacesBloc();
+        when(() => places.state).thenReturn(const PlacesState.initial());
+        return places;
+      })
+      ..registerFactory<StatsBloc>(() {
+        final stats = _MockStatsBloc();
+        when(() => stats.state).thenReturn(const StatsState.loading());
+        return stats;
+      })
+      ..registerFactory<MilestonesBloc>(() {
+        final milestones = _MockMilestonesBloc();
+        when(() => milestones.state)
+            .thenReturn(const MilestonesState.loading());
+        return milestones;
+      })
+      ..registerFactory<PrintBloc>(() {
+        final print = _MockPrintBloc();
+        when(() => print.state)
+            .thenReturn(const PrintState.loading(MapView.world));
+        return print;
+      })
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
         when(() => offline.state).thenReturn(const OfflineDataState.idle());
@@ -74,13 +121,40 @@ void main() {
     );
   }
 
-  test('CounterRoute resolves to the root path', () {
-    expect(const CounterRoute().location, '/');
+  test('the places screen is at the root, stats below it', () {
+    expect(const PlacesRoute().location, '/');
+    expect(const StatsRoute().location, '/stats');
   });
 
-  testWidgets('starts on the counter screen', (tester) async {
+  testWidgets("the stats screen's milestones button opens milestones", (
+    tester,
+  ) async {
+    await pumpRouter(tester, initialLocation: '/stats');
+    await tester.tap(find.byTooltip('Open milestones'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(MilestonesView), findsOneWidget);
+  });
+
+  testWidgets('the share button opens the print screen', (tester) async {
     await pumpRouter(tester);
-    expect(find.byType(CounterView), findsOneWidget);
+    await tester.tap(find.byTooltip('Share a print'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(PrintView), findsOneWidget);
+  });
+
+  testWidgets('the stats button opens the stats screen', (tester) async {
+    await pumpRouter(tester);
+    await tester.tap(find.byTooltip('Open stats'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(StatsView), findsOneWidget);
+  });
+
+  testWidgets('starts on the places screen', (tester) async {
+    await pumpRouter(tester);
+    expect(find.byType(PlacesView), findsOneWidget);
   });
 
   testWidgets('unknown locations show NotFoundPage and can go home', (
@@ -93,19 +167,15 @@ void main() {
     // Not pumpAndSettle: the loading spinner animates forever.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(CounterView), findsOneWidget);
+    expect(find.byType(PlacesView), findsOneWidget);
   });
 
-  testWidgets('the posts button opens PostsPage', (tester) async {
-    final postsBloc = _MockPostsBloc();
-    when(() => postsBloc.state).thenReturn(const PostsState.empty());
-    getIt.registerFactory<PostsBloc>(() => postsBloc);
-
-    await pumpRouter(tester);
-    await tester.tap(find.byTooltip('Open posts'));
+  testWidgets('the settings sync row opens the account screen', (tester) async {
+    await pumpRouter(tester, initialLocation: '/settings');
+    await tester.tap(find.text('Sync across devices'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(PostsPage), findsOneWidget);
+    expect(find.byType(AccountView), findsOneWidget);
   });
 
   testWidgets('the settings button opens SettingsPage', (tester) async {
@@ -118,7 +188,7 @@ void main() {
 
   group('auth gate', () {
     final policy = AuthRoutePolicy.gated(
-      signInLocation: '/posts',
+      signInLocation: '/settings',
       homeLocation: '/',
     ).getOrElse(() => fail('valid policy'));
 
@@ -127,11 +197,6 @@ void main() {
     ) async {
       when(() => settingsBloc.state)
           .thenReturn(const SettingsState.ready(AppSettings.defaults));
-      getIt.registerFactory<PostsBloc>(() {
-        final posts = _MockPostsBloc();
-        when(() => posts.state).thenReturn(const PostsState.loading());
-        return posts;
-      });
       final router = createAppRouter(
         session: const NoSessionStatus(),
         policy: policy,
@@ -149,8 +214,9 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.byType(CounterView), findsNothing);
-      expect(find.byType(PostsPage), findsOneWidget);
+      // The settings screen stands in for a sign-in screen here.
+      expect(find.byType(PlacesView), findsNothing);
+      expect(find.byType(SettingsPage), findsOneWidget);
     });
   });
 }

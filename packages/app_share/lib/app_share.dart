@@ -1,5 +1,6 @@
-/// Shares text and links through the system share sheet, with validated
-/// content, a required anchor (iPad) and a service that never throws.
+/// Shares text, links and PNG images through the system share sheet, with
+/// validated content, a required anchor (iPad) and a service that never
+/// throws.
 library;
 
 export 'src/di/share_module.dart';
