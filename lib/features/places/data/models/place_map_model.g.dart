@@ -11,10 +11,11 @@ _PlaceMapModel _$PlaceMapModelFromJson(Map<String, dynamic> json) =>
       shapes: (json['shapes'] as List<dynamic>)
           .map((e) => MapShapeModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      scale: (json['scale'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$PlaceMapModelToJson(_PlaceMapModel instance) =>
-    <String, dynamic>{'shapes': instance.shapes};
+    <String, dynamic>{'shapes': instance.shapes, 'scale': instance.scale};
 
 _MapShapeModel _$MapShapeModelFromJson(Map<String, dynamic> json) =>
     _MapShapeModel(

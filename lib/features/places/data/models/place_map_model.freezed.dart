@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlaceMapModel {
 
- List<MapShapeModel> get shapes;
+ List<MapShapeModel> get shapes; int? get scale;
 /// Create a copy of PlaceMapModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PlaceMapModelCopyWith<PlaceMapModel> get copyWith => _$PlaceMapModelCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as PlaceMapModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceMapModel&&const DeepCollectionEquality().equals(other.shapes, _this.shapes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceMapModel&&const DeepCollectionEquality().equals(other.shapes, _this.shapes)&&(identical(other.scale, _this.scale) || other.scale == _this.scale));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PlaceMapModel;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shapes));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shapes),_this.scale);
 }
 
 @override
 String toString() {
   final _this = this as PlaceMapModel;
-  return 'PlaceMapModel(shapes: ${_this.shapes})';
+  return 'PlaceMapModel(shapes: ${_this.shapes}, scale: ${_this.scale})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PlaceMapModelCopyWith<$Res>  {
   factory $PlaceMapModelCopyWith(PlaceMapModel value, $Res Function(PlaceMapModel) _then) = _$PlaceMapModelCopyWithImpl;
 @useResult
 $Res call({
- List<MapShapeModel> shapes
+ List<MapShapeModel> shapes, int? scale
 });
 
 
@@ -71,10 +71,11 @@ class _$PlaceMapModelCopyWithImpl<$Res>
 
 /// Create a copy of PlaceMapModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? shapes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? shapes = null,Object? scale = freezed,}) {
   return _then(PlaceMapModel(
 shapes: null == shapes ? _self.shapes : shapes // ignore: cast_nullable_to_non_nullable
-as List<MapShapeModel>,
+as List<MapShapeModel>,scale: freezed == scale ? _self.scale : scale // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<MapShapeModel> shapes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<MapShapeModel> shapes,  int? scale)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlaceMapModel() when $default != null:
-return $default(_that.shapes);case _:
+return $default(_that.shapes,_that.scale);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.shapes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<MapShapeModel> shapes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<MapShapeModel> shapes,  int? scale)  $default,) {final _that = this;
 switch (_that) {
 case _PlaceMapModel():
-return $default(_that.shapes);case _:
+return $default(_that.shapes,_that.scale);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +201,10 @@ return $default(_that.shapes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<MapShapeModel> shapes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<MapShapeModel> shapes,  int? scale)?  $default,) {final _that = this;
 switch (_that) {
 case _PlaceMapModel() when $default != null:
-return $default(_that.shapes);case _:
+return $default(_that.shapes,_that.scale);case _:
   return null;
 
 }
@@ -215,7 +216,7 @@ return $default(_that.shapes);case _:
 @JsonSerializable()
 
 class _PlaceMapModel extends PlaceMapModel {
-  const _PlaceMapModel({required  List<MapShapeModel> shapes}): _shapes = shapes,super._();
+  const _PlaceMapModel({required  List<MapShapeModel> shapes, this.scale}): _shapes = shapes,super._();
   factory _PlaceMapModel.fromJson(Map<String, dynamic> json) => _$PlaceMapModelFromJson(json);
 
  final  List<MapShapeModel> _shapes;
@@ -225,6 +226,7 @@ class _PlaceMapModel extends PlaceMapModel {
   return EqualUnmodifiableListView(_shapes);
 }
 
+@override final  int? scale;
 
 /// Create a copy of PlaceMapModel
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceMapModel&&const DeepCollectionEquality().equals(other.shapes, _shapes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceMapModel&&const DeepCollectionEquality().equals(other.shapes, _shapes)&&(identical(other.scale, scale) || other.scale == scale));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_shapes));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_shapes),scale);
 }
 
 @override
 String toString() {
-    return 'PlaceMapModel(shapes: $shapes)';
+    return 'PlaceMapModel(shapes: $shapes, scale: $scale)';
 }
 
 
@@ -261,7 +263,7 @@ abstract mixin class _$PlaceMapModelCopyWith<$Res> implements $PlaceMapModelCopy
   factory _$PlaceMapModelCopyWith(_PlaceMapModel value, $Res Function(_PlaceMapModel) _then) = __$PlaceMapModelCopyWithImpl;
 @override @useResult
 $Res call({
- List<MapShapeModel> shapes
+ List<MapShapeModel> shapes, int? scale
 });
 
 
@@ -278,10 +280,11 @@ class __$PlaceMapModelCopyWithImpl<$Res>
 
 /// Create a copy of PlaceMapModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? shapes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? shapes = null,Object? scale = freezed,}) {
   return _then(_PlaceMapModel(
 shapes: null == shapes ? _self._shapes : shapes // ignore: cast_nullable_to_non_nullable
-as List<MapShapeModel>,
+as List<MapShapeModel>,scale: freezed == scale ? _self.scale : scale // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

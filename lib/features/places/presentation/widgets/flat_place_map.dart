@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
+import 'package:wherelog/features/places/presentation/widgets/flat_projection.dart';
 
-/// A flat map (the US maps): pinch to zoom, drag to move, tap a place.
+/// A flat map (the US and a country's regions): pinch to zoom, drag to
+/// move, tap a place.
 class FlatPlaceMap extends HookWidget {
   /// Creates the map.
   const new({
@@ -38,10 +40,10 @@ class FlatPlaceMap extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final paths = useMemoized(
-      () => [for (final shape in map.shapes) pathOfPolygons(shape.polygons)],
-      [map],
-    );
+    final paths = useMemoized(() {
+      final projection = FlatProjection.of(map);
+      return [for (final shape in map.shapes) projection.pathOf(shape)];
+    }, [map]);
     final bounds = useMemoized(
       () => paths
           .map((path) => path.getBounds())
@@ -87,24 +89,6 @@ class FlatPlaceMap extends HookWidget {
       ),
     );
   }
-}
-
-/// [polygons] as one path, holes cut out.
-Path pathOfPolygons(List<MapPolygon> polygons) {
-  final path = Path()..fillType = PathFillType.evenOdd;
-  for (final polygon in polygons) {
-    for (final ring in polygon) {
-      for (var i = 0; i + 1 < ring.length; i += 2) {
-        if (i == 0) {
-          path.moveTo(ring[i], ring[i + 1]);
-        } else {
-          path.lineTo(ring[i], ring[i + 1]);
-        }
-      }
-      path.close();
-    }
-  }
-  return path;
 }
 
 /// Paints [paths] in their [fills], scaled to fit.

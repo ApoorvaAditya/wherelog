@@ -8,9 +8,8 @@ part 'place_map.freezed.dart';
 
 /// A ring of a shape: `x0, y0, x1, y1, ...`, closed by the reader.
 ///
-/// On the world map x and y are longitude and latitude in degrees; on the US
-/// maps they are points on a flat Albers USA map, and on a country's regions
-/// map points on a flat map of that country.
+/// On every map x and y are longitude and latitude in degrees. A longitude
+/// can pass 180 where a country runs across the antimeridian.
 typedef MapRing = List<double>;
 
 /// A polygon: its outline, then its holes.

@@ -12,10 +12,14 @@ part 'place_map_model.freezed.dart';
 part 'place_map_model.g.dart';
 
 /// A map file written by `tool/data/build_maps.py`. Raw and unvalidated.
+///
+/// [scale] is how many units of a ring make a degree: 100 on the world map
+/// (which leaves it out), 1,000 on the US and region maps.
 @freezed
 abstract class PlaceMapModel with _$PlaceMapModel {
   /// Creates a model from raw fields.
-  const factory({required List<MapShapeModel> shapes}) = _PlaceMapModel;
+  const factory({required List<MapShapeModel> shapes, int? scale}) =
+      _PlaceMapModel;
 
   const new _();
 
@@ -27,7 +31,7 @@ abstract class PlaceMapModel with _$PlaceMapModel {
     final shapes = <MapShape>[];
     final backdrop = <MapPolygon>[];
     for (final model in this.shapes) {
-      final polygons = model.decodedPolygons(view);
+      final polygons = model.decodedPolygons(scale ?? 100);
       switch (model.placeOf(view)) {
         case Some(value: Some(value: final place)):
           shapes.add(
@@ -50,8 +54,8 @@ abstract class PlaceMapModel with _$PlaceMapModel {
 /// One entry of `shapes`. Raw and unvalidated.
 ///
 /// A ring is a flat list of whole numbers: the first pair absolute, each next
-/// one relative to the pair before it. World maps count in hundredths of a
-/// degree, US and region maps in tenths of a point.
+/// one relative to the pair before it, x a longitude and y a latitude in
+/// units of the file's scale.
 @freezed
 abstract class MapShapeModel with _$MapShapeModel {
   /// Creates a model from raw fields.
@@ -97,15 +101,8 @@ abstract class MapShapeModel with _$MapShapeModel {
     },
   };
 
-  /// The polygons as absolute coordinates.
-  List<MapPolygon> decodedPolygons(MapView view) {
-    final scale = switch (view) {
-      WorldView() => 100.0,
-      UsStatesView() ||
-      UsCountiesView() ||
-      RegionsView() ||
-      CitiesView() => 10.0,
-    };
+  /// The polygons in degrees, from rings in [scale] units to a degree.
+  List<MapPolygon> decodedPolygons(int scale) {
     MapRing decode(List<int> ring) {
       final out = List<double>.filled(ring.length - ring.length % 2, 0);
       var x = 0;

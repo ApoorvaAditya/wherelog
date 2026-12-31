@@ -10,10 +10,11 @@ Usage:
 <world.json> is the app's world map, for the countries that get a file.
 
 Output, for every country but the US with two regions or more:
-  <CC>.json  x, y = tenths of a point on a map whose longer side is 1,000
-             points: longitude scaled by the cosine of the middle latitude,
-             north up. Rings as in build_maps.py. shapes[]: code (ISO
-             3166-2, or null for land with no valid code: drawn, not
+  <CC>.json  x, y = longitude, latitude in thousandths of a degree
+             ("scale": 1000), simplified to about a 1,500th of the
+             country's size. A country across the antimeridian keeps its
+             longitudes past 180. Rings as in build_maps.py. shapes[]: code
+             (ISO 3166-2, or null for land with no valid code: drawn, not
              markable), en, es, polygons.
   index.json  {"countries": [CC, ...]}: the countries that have a file.
 """
@@ -26,6 +27,7 @@ import sys
 
 FRAME = 1000
 SCALE = 10
+OUT_SCALE = 1000
 CODE = re.compile(r"^([A-Z]{2})-[A-Z0-9]{1,3}$")
 # Regions far from their country that the world map already has as places
 # of their own (French Guiana is GF there, Svalbard SJ, Bonaire BQ): left
@@ -72,6 +74,19 @@ def simplify(points, eps):
 
 def area(ring):
     return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))) / 2
+
+
+def to_lonlat(q, unit, k, x0, y1):
+    """Frame points (tenths of a point) back to thousandths of a degree."""
+    out = []
+    for x, y in q:
+        pt = (round((x / SCALE / unit + x0) / k * OUT_SCALE),
+              round((y1 - y / SCALE / unit) * OUT_SCALE))
+        if not out or out[-1] != pt:
+            out.append(pt)
+    if len(out) > 1 and out[0] == out[-1]:
+        out.pop()
+    return out
 
 
 def encode(ring):
@@ -139,6 +154,11 @@ def main(ne_dir, world_path, out_dir):
                     if i == 0:
                         return []
                     continue
+                q = to_lonlat(q, unit, k, x0, y1)
+                if len(q) < 3:
+                    if i == 0:
+                        return []
+                    continue
                 out.append(encode(q))
             return out
 
@@ -148,13 +168,13 @@ def main(ne_dir, world_path, out_dir):
             if not polys:
                 # Too small to see at this size: keep its largest part.
                 biggest = max(s["polygons"], key=lambda p: area([(lon(x) * k, y) for x, y in p[0]]))
-                pts = [(round((lon(x) * k - x0) * unit * SCALE), round((y1 - y) * unit * SCALE)) for x, y in biggest[0]]
+                pts = [(round(lon(x) * OUT_SCALE), round(y * OUT_SCALE)) for x, y in biggest[0]]
                 polys = [[encode(pts[:-1] if pts[0] == pts[-1] else pts)]]
             shapes.append({"code": code, "en": s["en"], "es": s["es"], "polygons": polys})
         backdrop = [r for r in (project(p) for p in entry["backdrop"]) if r]
         if backdrop:
             shapes.append({"code": None, "en": "", "polygons": backdrop})
-        text = json.dumps({"shapes": shapes}, ensure_ascii=False, separators=(",", ":"))
+        text = json.dumps({"scale": OUT_SCALE, "shapes": shapes}, ensure_ascii=False, separators=(",", ":"))
         with open(os.path.join(out_dir, f"{country}.json"), "w") as out:
             out.write(text)
         total += len(text)

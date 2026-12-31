@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wherelog/features/places/domain/entities/place_map.dart';
@@ -9,6 +7,7 @@ import 'package:wherelog/features/places/domain/value_objects/map_view.dart';
 import 'package:wherelog/features/places/domain/value_objects/place_kind.dart';
 import 'package:wherelog/features/places/presentation/l10n/place_labels.dart';
 import 'package:wherelog/features/places/presentation/widgets/flat_place_map.dart';
+import 'package:wherelog/features/places/presentation/widgets/flat_projection.dart';
 import 'package:wherelog/features/places/presentation/widgets/map_ink.dart';
 import 'package:wherelog/l10n/l10n.dart';
 import 'package:wherelog/theme/map_inks.dart';
@@ -152,28 +151,16 @@ class _PrintMap extends StatelessWidget {
 
 /// The paths of [map] for a flat print, each with its ink from [fills].
 ///
-/// The world is in degrees with north up, so it is flipped to screen
-/// coordinates, and Antarctica (every shape south of 60°S) is left out.
-List<(Path, Color)> printShapesOf(PlaceMap map, List<Color> fills) => [
-  for (final (index, shape) in map.shapes.indexed)
-    if (_printPathOf(map.view, shape) case Some(:final value))
-      (value, fills[index]),
-];
-
-Option<Path> _printPathOf(MapView view, MapShape shape) => switch (view) {
-  WorldView() => Option.of(
-    pathOfPolygons(shape.polygons).transform(_flip),
-  ).filter((path) => path.getBounds().top < 60),
-  UsStatesView() ||
-  UsCountiesView() ||
-  RegionsView() ||
-  CitiesView() => Option.of(pathOfPolygons(shape.polygons)),
-};
-
-/// Turns north up into screen coordinates.
-final Float64List _flip = Float64List.fromList([
-  1, 0, 0, 0, //
-  0, -1, 0, 0, //
-  0, 0, 1, 0, //
-  0, 0, 0, 1, //
-]);
+/// Each map is laid out by its [FlatProjection]; on the world, Antarctica
+/// (every shape south of 60°S) is left out.
+List<(Path, Color)> printShapesOf(PlaceMap map, List<Color> fills) {
+  final projection = FlatProjection.of(map);
+  return [
+    for (final (index, shape) in map.shapes.indexed)
+      if (Option.of(projection.pathOf(shape)).filter(
+            (path) => map.view != MapView.world || path.getBounds().top < 60,
+          )
+          case Some(:final value))
+        (value, fills[index]),
+  ];
+}

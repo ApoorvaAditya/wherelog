@@ -18,10 +18,14 @@ deltas; the first ring of a polygon is its outline, the others are holes):
                   shapes[]: code (ISO 3166-1 alpha-2, or null for land that
                   no country code covers: drawn, not markable), en, es,
                   polygons.
-  us_states.json  x, y = tenths of a point on a 975 x 610 Albers USA map
-                  (Alaska and Hawaii moved into insets), like d3's
-                  geoAlbersUsa. shapes[]: fips (2 digits), en, es, polygons.
-  us_counties.json  the same frame. shapes[]: fips (5 digits), en, polygons.
+  us_states.json  x, y = longitude, latitude in thousandths of a degree
+                  ("scale": 1000), simplified to about 500 m.
+                  shapes[]: fips (2 digits), en, es, polygons.
+  us_counties.json  the same units, simplified to about 150 m.
+                  shapes[]: fips (5 digits), en, polygons.
+
+Every map is in longitude and latitude, so one globe draws them all; the app
+projects the US onto Albers USA itself where it prints a flat US map.
 """
 
 import json
@@ -30,9 +34,10 @@ import os
 import sys
 
 WORLD_SCALE = 100
-US_SCALE = 10
-US_WIDTH, US_HEIGHT = 975, 610
-# 50 states and DC: Albers USA has no frame for the territories.
+US_SCALE = 1000
+STATE_EPS = 0.005  # degrees
+COUNTY_EPS = 0.0015
+# 50 states and DC; the territories are places on the world map.
 US_STATES = {
     "01", "02", "04", "05", "06", "08", "09", "10", "11", "12", "13", "15",
     "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27",
@@ -42,49 +47,35 @@ US_STATES = {
 }
 
 
-# --- Albers USA, as d3-geo's geoAlbersUsa (scale 1070, translate 480, 250,
-# here moved by 7.5, 55 so the frame is 975 x 610 like us-atlas).
-
-def conic_equal_area(parallels):
-    y0, y1 = (math.radians(p) for p in parallels)
-    sy0 = math.sin(y0)
-    n = (sy0 + math.sin(y1)) / 2
-    c = 1 + sy0 * (2 * n - sy0)
-    r0 = math.sqrt(c) / n
-
-    def raw(lam, phi):
-        r = math.sqrt(max(c - 2 * n * math.sin(phi), 0)) / n
-        lam *= n
-        return r * math.sin(lam), r0 - r * math.cos(lam)
-
-    return raw
+# --- Simplification
 
 
-def projection(rotate, center, parallels, scale, translate):
-    raw = conic_equal_area(parallels)
-    cx, cy = raw(math.radians(center[0]), math.radians(center[1]))
-    dx = translate[0] - cx * scale
-    dy = translate[1] + cy * scale
-
-    def project(lng, lat):
-        lam = math.radians(((lng + rotate + 180) % 360) - 180)
-        x, y = raw(lam, math.radians(lat))
-        return x * scale + dx, dy - y * scale
-
-    return project
-
-
-K = 1070
-T = (480 + 7.5, 250 + 55)
-LOWER48 = projection(96, (-0.6, 38.7), (29.5, 45.5), K, T)
-ALASKA = projection(154, (-2, 58.5), (55, 65), 0.35 * K,
-                    (T[0] - 0.307 * K, T[1] + 0.201 * K))
-HAWAII = projection(157, (-3, 19.9), (8, 18), K,
-                    (T[0] - 0.205 * K, T[1] + 0.212 * K))
-
-
-def albers_usa(state):
-    return {"02": ALASKA, "15": HAWAII}.get(state, LOWER48)
+def simplify(points, eps):
+    """Douglas-Peucker on a closed ring, keeping its first point."""
+    if len(points) < 4:
+        return points
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        ax, ay = points[a]
+        bx, by = points[b]
+        dx, dy = bx - ax, by - ay
+        length = math.hypot(dx, dy)
+        best, index = -1.0, -1
+        for i in range(a + 1, b):
+            px, py = points[i]
+            if length == 0:
+                d = math.hypot(px - ax, py - ay)
+            else:
+                d = abs(dy * px - dx * py + bx * ay - by * ax) / length
+            if d > best:
+                best, index = d, i
+        if best > eps:
+            keep[index] = True
+            stack += [(a, index), (index, b)]
+    return [p for p, k in zip(points, keep) if k]
 
 
 # --- Rings
@@ -97,7 +88,9 @@ def polygons_of(geometry):
     raise ValueError(geometry["type"])
 
 
-def encode_ring(ring, to_point):
+def encode_ring(ring, to_point, eps=0):
+    if eps:
+        ring = simplify(ring, eps)
     points = []
     for lng, lat in ring:
         point = to_point(lng, lat)
@@ -113,10 +106,10 @@ def encode_ring(ring, to_point):
     return flat
 
 
-def encode_polygons(geometry, to_point):
+def encode_polygons(geometry, to_point, eps=0):
     out = []
     for polygon in polygons_of(geometry):
-        rings = [encode_ring(ring, to_point) for ring in polygon]
+        rings = [encode_ring(ring, to_point, eps) for ring in polygon]
         if rings[0] is None:
             continue
         out.append([ring for ring in rings if ring is not None])
@@ -127,14 +120,8 @@ def world_point(lng, lat):
     return round(lng * WORLD_SCALE), round(lat * WORLD_SCALE)
 
 
-def us_point(state):
-    project = albers_usa(state)
-
-    def point(lng, lat):
-        x, y = project(lng, lat)
-        return round(x * US_SCALE), round(y * US_SCALE)
-
-    return point
+def us_point(lng, lat):
+    return round(lng * US_SCALE), round(lat * US_SCALE)
 
 
 def load(ne_dir, name):
@@ -180,11 +167,11 @@ def build_states(ne_dir):
             "fips": fips,
             "en": p["name_en"] or p["name"],
             "es": p["name_es"] or p["name"],
-            "polygons": encode_polygons(feature["geometry"], us_point(fips)),
+            "polygons": encode_polygons(feature["geometry"], us_point, STATE_EPS),
         })
     if {s["fips"] for s in shapes} != US_STATES:
         raise ValueError("missing states")
-    return {"width": US_WIDTH, "height": US_HEIGHT,
+    return {"scale": US_SCALE,
             "shapes": sorted(shapes, key=lambda s: s["fips"])}
 
 
@@ -195,11 +182,12 @@ def build_counties(ne_dir):
         fips = p["CODE_LOCAL"]
         if fips[:2] not in US_STATES:
             continue
-        polygons = encode_polygons(feature["geometry"], us_point(fips[:2]))
+        polygons = (encode_polygons(feature["geometry"], us_point, COUNTY_EPS)
+                    or encode_polygons(feature["geometry"], us_point))
         if polygons:
             shapes.append({"fips": fips, "en": p["NAME_EN"] or p["NAME"],
                            "polygons": polygons})
-    return {"width": US_WIDTH, "height": US_HEIGHT,
+    return {"scale": US_SCALE,
             "shapes": sorted(shapes, key=lambda s: s["fips"])}
 
 
